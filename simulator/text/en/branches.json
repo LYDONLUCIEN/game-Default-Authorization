@@ -1,0 +1,12 @@
+{
+  "int": "Intelligence",
+  "spr": "Reach",
+  "eva": "Evasion",
+  "und": "Understanding",
+  "sense": "Perception",
+  "spec": "Specialisation",
+  "safe": "Reliability",
+  "robot": "Embodiment",
+  "bci": "Neural Interface",
+  "sci": "Science"
+}

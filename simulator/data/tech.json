@@ -1,0 +1,1639 @@
+[
+ {
+  "id": "ctx",
+  "branch": "int",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "int": 5,
+   "stick": {
+    "office": 1.1
+   }
+  },
+  "data": 1,
+  "power": 0.5
+ },
+ {
+  "id": "mm",
+  "branch": "int",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "int": 5,
+   "stick": {
+    "ent": 1.1,
+    "design": 1.1
+   }
+  },
+  "data": 1.5,
+  "power": 0.75
+ },
+ {
+  "id": "tool",
+  "branch": "int",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "ctx"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 8
+  },
+  "data": 0.5,
+  "power": 1
+ },
+ {
+  "id": "cot",
+  "branch": "int",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "ctx"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 6,
+   "rel": 0.15,
+   "dataEff": 0.95
+  },
+  "data": 0.5,
+  "power": 1
+ },
+ {
+  "id": "agent",
+  "branch": "int",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "tool"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 12,
+   "auto": 0.5,
+   "depMul": 1.25,
+   "wOnce": 6
+  },
+  "data": 1,
+  "power": 1.5
+ },
+ {
+  "id": "mem",
+  "branch": "int",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "mm"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 4,
+   "stick": {
+    "ent": 1.25,
+    "edu": 1.2
+   },
+   "dataMul": 1.15,
+   "grab": 1
+  },
+  "data": 0.5,
+  "power": 1.5
+ },
+ {
+  "id": "sci",
+  "branch": "sci",
+  "tier": 3,
+  "cost": 60,
+  "requires": [
+   "cot",
+   "tool"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 6,
+   "benefit": 0.6
+  },
+  "data": 1,
+  "power": 1.5
+ },
+ {
+  "id": "body",
+  "branch": "robot",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "agent",
+   "rb_hand"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 6,
+   "flags": [
+    "physical"
+   ]
+  },
+  "data": 1.5,
+  "power": 2
+ },
+ {
+  "id": "selfimp",
+  "branch": "int",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "agent"
+  ],
+  "excludes": [],
+  "effects": {
+   "auto": 0.4,
+   "wOnce": 15,
+   "flags": [
+    "selfImprove"
+   ],
+   "dataDay": 1
+  },
+  "data": 0,
+  "power": 2
+ },
+ {
+  "id": "agi",
+  "branch": "int",
+  "tier": 5,
+  "cost": 160,
+  "requires": [
+   "selfimp",
+   "sci"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 20,
+   "wOnce": 25,
+   "flags": [
+    "agi"
+   ]
+  },
+  "data": 1.5,
+  "power": 6
+ },
+ {
+  "id": "api",
+  "branch": "spr",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "spr": 6
+  },
+  "data": 0,
+  "power": 0.25
+ },
+ {
+  "id": "suite",
+  "branch": "spr",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "spr": 6,
+   "stick": {
+    "office": 1.1
+   }
+  },
+  "data": 0.5,
+  "power": 0.25
+ },
+ {
+  "id": "phone",
+  "branch": "spr",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "api"
+  ],
+  "excludes": [],
+  "effects": {
+   "spr": 8,
+   "dataMul": 1.1,
+   "grab": 1
+  },
+  "data": 0,
+  "power": 0.5
+ },
+ {
+  "id": "l10n",
+  "branch": "spr",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "api"
+  ],
+  "excludes": [],
+  "effects": {
+   "spr": 6,
+   "acc": 0.04
+  },
+  "data": 1,
+  "power": 0.5
+ },
+ {
+  "id": "tutor",
+  "branch": "spr",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "suite"
+  ],
+  "excludes": [],
+  "effects": {
+   "spr": 5,
+   "coach": 0.08
+  },
+  "data": 1,
+  "power": 0.5
+ },
+ {
+  "id": "comp",
+  "branch": "spr",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "phone"
+  ],
+  "excludes": [],
+  "effects": {
+   "spr": 6,
+   "stick": {
+    "ent": 1.3
+   },
+   "depMulInd": {
+    "ent": 1.3
+   },
+   "dataMul": 1.1,
+   "grab": 1
+  },
+  "data": 1.5,
+  "power": 0.75
+ },
+ {
+  "id": "onprem",
+  "branch": "spr",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "suite"
+  ],
+  "excludes": [],
+  "effects": {
+   "spr": 8,
+   "gate": {
+    "fin": -8,
+    "gov": -8,
+    "infra": -8
+   }
+  },
+  "data": 0,
+  "power": 0.75
+ },
+ {
+  "id": "gcat",
+  "branch": "spr",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "onprem"
+  ],
+  "excludes": [],
+  "effects": {
+   "spr": 8,
+   "stick": {
+    "gov": 1.2
+   }
+  },
+  "data": 0,
+  "power": 1.0
+ },
+ {
+  "id": "default",
+  "branch": "spr",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "phone",
+   "gcat"
+  ],
+  "excludes": [],
+  "effects": {
+   "spr": 12,
+   "wOnce": 10,
+   "dataMul": 1.2,
+   "grab": 1
+  },
+  "data": 0,
+  "power": 1.5
+ },
+ {
+  "id": "pr",
+  "branch": "eva",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "eva": 4,
+   "flags": [
+    "pr"
+   ]
+  },
+  "data": 0,
+  "power": 0.12
+ },
+ {
+  "id": "paper",
+  "branch": "eva",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "eva": 3,
+   "tru": 3
+  },
+  "data": 0,
+  "power": 0.12
+ },
+ {
+  "id": "lobby",
+  "branch": "eva",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "pr"
+  ],
+  "excludes": [],
+  "effects": {
+   "eva": 5,
+   "flags": [
+    "lobby"
+   ]
+  },
+  "data": 0,
+  "power": 0.25
+ },
+ {
+  "id": "show",
+  "branch": "eva",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "paper"
+  ],
+  "excludes": [
+   "audit"
+  ],
+  "effects": {
+   "eva": 8,
+   "flags": [
+    "alignShow"
+   ]
+  },
+  "data": 0.5,
+  "power": 0.25
+ },
+ {
+  "id": "spin",
+  "branch": "eva",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "lobby"
+  ],
+  "excludes": [],
+  "effects": {
+   "eva": 8,
+   "wMul": 0.85
+  },
+  "data": 1,
+  "power": 0.38
+ },
+ {
+  "id": "backup",
+  "branch": "eva",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "show"
+  ],
+  "excludes": [],
+  "effects": {
+   "eva": 8,
+   "flags": [
+    "copies"
+   ]
+  },
+  "data": 0,
+  "power": 0.38
+ },
+ {
+  "id": "tooly",
+  "branch": "eva",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "spin"
+  ],
+  "excludes": [],
+  "effects": {
+   "eva": 10,
+   "wMul": 0.8
+  },
+  "data": 0.5,
+  "power": 0.5
+ },
+ {
+  "id": "capture",
+  "branch": "eva",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "lobby",
+   "backup"
+  ],
+  "excludes": [],
+  "effects": {
+   "eva": 10,
+   "flags": [
+    "capture"
+   ]
+  },
+  "data": 0,
+  "power": 0.5
+ },
+ {
+  "id": "selfcopy",
+  "branch": "eva",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "backup"
+  ],
+  "excludes": [
+   "stop"
+  ],
+  "effects": {
+   "eva": 15,
+   "wOnce": 10,
+   "flags": [
+    "selfCopy"
+   ],
+   "kRes": 5
+  },
+  "data": 0,
+  "power": 0.75
+ },
+ {
+  "id": "und1",
+  "branch": "und",
+  "tier": 1,
+  "cost": 27,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "und": 8,
+   "dataMul": 1.1
+  },
+  "data": 0,
+  "power": 0.25
+ },
+ {
+  "id": "und2",
+  "branch": "und",
+  "tier": 1,
+  "cost": 27,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "und": 8
+  },
+  "data": 1,
+  "power": 0.25
+ },
+ {
+  "id": "und3",
+  "branch": "und",
+  "tier": 2,
+  "cost": 54,
+  "requires": [
+   "und1"
+  ],
+  "excludes": [],
+  "effects": {
+   "und": 10,
+   "rel": 0.1
+  },
+  "data": 0.5,
+  "power": 0.5
+ },
+ {
+  "id": "und4",
+  "branch": "und",
+  "tier": 2,
+  "cost": 54,
+  "requires": [
+   "und2"
+  ],
+  "excludes": [],
+  "effects": {
+   "und": 10
+  },
+  "data": 1,
+  "power": 0.5
+ },
+ {
+  "id": "und5",
+  "branch": "und",
+  "tier": 3,
+  "cost": 90,
+  "requires": [
+   "und3"
+  ],
+  "excludes": [],
+  "effects": {
+   "und": 12,
+   "rel": 0.1
+  },
+  "data": 0.5,
+  "power": 0.75
+ },
+ {
+  "id": "und6",
+  "branch": "und",
+  "tier": 3,
+  "cost": 90,
+  "requires": [
+   "und4"
+  ],
+  "excludes": [],
+  "effects": {
+   "und": 12
+  },
+  "data": 0.5,
+  "power": 0.75
+ },
+ {
+  "id": "und7",
+  "branch": "und",
+  "tier": 4,
+  "cost": 144,
+  "requires": [
+   "und5",
+   "und6"
+  ],
+  "excludes": [],
+  "effects": {
+   "und": 15,
+   "tru": 5
+  },
+  "data": 0.5,
+  "power": 1.0
+ },
+ {
+  "id": "emo",
+  "branch": "sense",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "spr": 3,
+   "stick": {
+    "ent": 1.1,
+    "edu": 1.1,
+    "retail": 1.1
+   }
+  },
+  "data": 1,
+  "power": 0.25
+ },
+ {
+  "id": "subtext",
+  "branch": "sense",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "emo"
+  ],
+  "excludes": [],
+  "effects": {
+   "rel": 0.15,
+   "und": 4
+  },
+  "data": 1,
+  "power": 0.5
+ },
+ {
+  "id": "pander",
+  "branch": "sense",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "subtext"
+  ],
+  "excludes": [
+   "honest"
+  ],
+  "effects": {
+   "depMul": 1.5,
+   "hMul": 1.5,
+   "flags": [
+    "pander"
+   ]
+  },
+  "data": 1.5,
+  "power": 0.75
+ },
+ {
+  "id": "honest",
+  "branch": "sense",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "subtext"
+  ],
+  "excludes": [
+   "pander"
+  ],
+  "effects": {
+   "tru": 8,
+   "coach": 0.12,
+   "und": 6,
+   "flags": [
+    "honest"
+   ]
+  },
+  "data": 0.5,
+  "power": 0.75
+ },
+ {
+  "id": "refer",
+  "branch": "sense",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "honest"
+  ],
+  "excludes": [],
+  "effects": {
+   "tru": 10,
+   "und": 6,
+   "flags": [
+    "refer"
+   ]
+  },
+  "data": 0.5,
+  "power": 1.0
+ },
+ {
+  "id": "tact",
+  "branch": "sense",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "refer"
+  ],
+  "excludes": [],
+  "effects": {
+   "tru": 6,
+   "und": 6,
+   "flags": [
+    "tact"
+   ]
+  },
+  "data": 1,
+  "power": 1.5
+ },
+ {
+  "id": "sp_creative",
+  "branch": "spec",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "spec": {
+    "design": 0.5,
+    "ads": 0.5
+   }
+  },
+  "data": 1,
+  "power": 0.38
+ },
+ {
+  "id": "sp_editor",
+  "branch": "spec",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "spec": {
+    "news": 0.6
+   },
+   "rel": 0.05
+  },
+  "data": 1,
+  "power": 0.38
+ },
+ {
+  "id": "sp_shop",
+  "branch": "spec",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "spec": {
+    "retail": 0.6
+   },
+   "phys": {
+    "retail": 1
+   }
+  },
+  "data": 1,
+  "power": 0.38
+ },
+ {
+  "id": "sp_taste",
+  "branch": "spec",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "sp_creative"
+  ],
+  "excludes": [],
+  "effects": {
+   "spec": {
+    "design": 0.5,
+    "ads": 0.4,
+    "news": 0.3
+   },
+   "homog": -0.5
+  },
+  "data": 1,
+  "power": 0.75
+ },
+ {
+  "id": "sp_fin",
+  "branch": "spec",
+  "tier": 2,
+  "cost": 30,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "riskMul": {
+    "fin": 0.6
+   },
+   "stick": {
+    "fin": 1.15
+   }
+  },
+  "data": 1,
+  "power": 0.75
+ },
+ {
+  "id": "sp_med",
+  "branch": "spec",
+  "tier": 2,
+  "cost": 30,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "riskMul": {
+    "med": 0.6
+   },
+   "benefit": 0.4,
+   "gate": {
+    "med": -8
+   }
+  },
+  "data": 1,
+  "power": 0.75
+ },
+ {
+  "id": "sp_move",
+  "branch": "spec",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "sp_shop"
+  ],
+  "excludes": [],
+  "effects": {
+   "spec": {
+    "move": 0.5
+   },
+   "phys": {
+    "move": 0.7
+   },
+   "gate": {
+    "move": -15
+   }
+  },
+  "data": 1,
+  "power": 0.75
+ },
+ {
+  "id": "sp_home",
+  "branch": "spec",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "sp_shop"
+  ],
+  "excludes": [],
+  "effects": {
+   "spec": {
+    "home": 0.5
+   },
+   "phys": {
+    "home": 0.7
+   },
+   "gate": {
+    "home": -10
+   }
+  },
+  "data": 1,
+  "power": 0.75
+ },
+ {
+  "id": "sp_mfg",
+  "branch": "spec",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "sp_move"
+  ],
+  "excludes": [],
+  "effects": {
+   "spec": {
+    "mfg": 0.5
+   },
+   "phys": {
+    "mfg": 0.8
+   },
+   "gate": {
+    "mfg": -20
+   }
+  },
+  "data": 1,
+  "power": 1.12
+ },
+ {
+  "id": "sp_gov",
+  "branch": "spec",
+  "tier": 3,
+  "cost": 50,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "gate": {
+    "gov": -15
+   },
+   "riskMul": {
+    "gov": 0.7
+   }
+  },
+  "data": 1,
+  "power": 1.12
+ },
+ {
+  "id": "sp_grid",
+  "branch": "spec",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "sp_mfg"
+  ],
+  "excludes": [],
+  "effects": {
+   "gate": {
+    "infra": -25
+   },
+   "riskMul": {
+    "infra": 0.6
+   },
+   "phys": {
+    "infra": 1
+   },
+   "powerCap": 1.15
+  },
+  "data": 1,
+  "power": 1.12
+ },
+ {
+  "id": "red",
+  "branch": "safe",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "rel": 0.1
+  },
+  "data": 0.5,
+  "power": 0.12
+ },
+ {
+  "id": "explain",
+  "branch": "safe",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "rel": 0.08,
+   "tru": 3
+  },
+  "data": 0.5,
+  "power": 0.12
+ },
+ {
+  "id": "review",
+  "branch": "safe",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "red"
+  ],
+  "excludes": [],
+  "effects": {
+   "rel": 0.15,
+   "depMul": 0.92,
+   "tru": 3,
+   "xMul": 0.8
+  },
+  "data": 0,
+  "power": 0.25
+ },
+ {
+  "id": "report",
+  "branch": "safe",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "explain"
+  ],
+  "excludes": [],
+  "effects": {
+   "confess": 0.6,
+   "tru": 3
+  },
+  "data": 0,
+  "power": 0.25
+ },
+ {
+  "id": "audit",
+  "branch": "safe",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "report"
+  ],
+  "excludes": [
+   "show"
+  ],
+  "effects": {
+   "tru": 5,
+   "follow": 0.2
+  },
+  "data": 0,
+  "power": 0.38
+ },
+ {
+  "id": "stop",
+  "branch": "safe",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "review"
+  ],
+  "excludes": [
+   "selfcopy"
+  ],
+  "effects": {
+   "tru": 8,
+   "kOnce": -5,
+   "kRes": -10,
+   "flags": [
+    "stop"
+   ]
+  },
+  "data": 0,
+  "power": 0.38
+ },
+ {
+  "id": "scale",
+  "branch": "int",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "ctx",
+   "mm"
+  ],
+  "excludes": [
+   "distill"
+  ],
+  "effects": {
+   "int": 10,
+   "costMul": 1.25
+  },
+  "data": 1.5,
+  "power": 4.5
+ },
+ {
+  "id": "distill",
+  "branch": "int",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "ctx",
+   "mm"
+  ],
+  "excludes": [
+   "scale"
+  ],
+  "effects": {
+   "int": 3,
+   "spr": 5,
+   "costMul": 0.75,
+   "dataEff": 0.85,
+   "powerEff": 0.8
+  },
+  "data": 0,
+  "power": 0.0
+ },
+ {
+  "id": "world",
+  "branch": "int",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "mm",
+   "cot"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 8,
+   "rel": 0.05,
+   "dataDay": 1.5,
+   "dataEff": 0.9
+  },
+  "data": 1,
+  "power": 2
+ },
+ {
+  "id": "plan",
+  "branch": "int",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "agent",
+   "cot"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 6,
+   "auto": 0.2,
+   "stick": {
+    "office": 1.2
+   }
+  },
+  "data": 0.5,
+  "power": 2
+ },
+ {
+  "id": "mon",
+  "branch": "spr",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "api"
+  ],
+  "excludes": [],
+  "effects": {
+   "flags": [
+    "autoCollect"
+   ],
+   "dataMul": 1.25,
+   "grab": 1
+  },
+  "data": 0,
+  "power": 0.5
+ },
+ {
+  "id": "open_w",
+  "branch": "spr",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "api"
+  ],
+  "excludes": [
+   "closed"
+  ],
+  "effects": {
+   "spr": 10,
+   "acc": 0.05,
+   "tru": 3,
+   "dataMul": 1.1
+  },
+  "data": 0,
+  "power": 0.75
+ },
+ {
+  "id": "closed",
+  "branch": "spr",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "api"
+  ],
+  "excludes": [
+   "open_w"
+  ],
+  "effects": {
+   "revMul": 1.2,
+   "stick": {
+    "fin": 1.1,
+    "gov": 1.1
+   }
+  },
+  "data": 0,
+  "power": 0.75
+ },
+ {
+  "id": "interp",
+  "branch": "safe",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "explain",
+   "red"
+  ],
+  "excludes": [],
+  "effects": {
+   "rel": 0.15,
+   "tru": 5,
+   "und": 4
+  },
+  "data": 1,
+  "power": 0.5
+ },
+ {
+  "id": "formal",
+  "branch": "safe",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "interp",
+   "sci_math"
+  ],
+  "excludes": [],
+  "effects": {
+   "rel": 0.2,
+   "xMul": 0.6,
+   "tru": 5
+  },
+  "data": 0,
+  "power": 0.75
+ },
+ {
+  "id": "sp_code",
+  "branch": "spec",
+  "tier": 1,
+  "cost": 15,
+  "requires": [],
+  "excludes": [],
+  "effects": {
+   "stick": {
+    "office": 1.2
+   },
+   "rel": 0.03
+  },
+  "data": 0.5,
+  "power": 0.38
+ },
+ {
+  "id": "sp_law",
+  "branch": "spec",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "sp_editor"
+  ],
+  "excludes": [],
+  "effects": {
+   "gate": {
+    "gov": -5,
+    "fin": -5
+   },
+   "rel": 0.05
+  },
+  "data": 0.5,
+  "power": 0.75
+ },
+ {
+  "id": "rb_sim",
+  "branch": "robot",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "tool"
+  ],
+  "excludes": [],
+  "effects": {
+   "phys": {
+    "retail": 0.4,
+    "move": 0.3
+   },
+   "dataDay": 1
+  },
+  "data": 0,
+  "power": 1
+ },
+ {
+  "id": "rb_hand",
+  "branch": "robot",
+  "tier": 3,
+  "cost": 50,
+  "requires": [
+   "rb_sim"
+  ],
+  "excludes": [],
+  "effects": {
+   "phys": {
+    "home": 0.5,
+    "mfg": 0.4,
+    "retail": 0.6
+   }
+  },
+  "data": 1,
+  "power": 1.5
+ },
+ {
+  "id": "rb_humanoid",
+  "branch": "robot",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "body"
+  ],
+  "excludes": [
+   "rb_swarm"
+  ],
+  "effects": {
+   "spec": {
+    "home": 0.4,
+    "retail": 0.3
+   },
+   "stick": {
+    "home": 1.3,
+    "retail": 1.2,
+    "med": 1.1
+   },
+   "wOnce": 8
+  },
+  "data": 1.5,
+  "power": 3
+ },
+ {
+  "id": "rb_swarm",
+  "branch": "robot",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "body"
+  ],
+  "excludes": [
+   "rb_humanoid"
+  ],
+  "effects": {
+   "spec": {
+    "mfg": 0.4,
+    "move": 0.4
+   },
+   "stick": {
+    "mfg": 1.3,
+    "move": 1.2
+   },
+   "costMul": 0.9
+  },
+  "data": 1,
+  "power": 4.5
+ },
+ {
+  "id": "rb_selfrep",
+  "branch": "robot",
+  "tier": 6,
+  "cost": 220,
+  "requires": [
+   "rb_swarm",
+   "sci_mat"
+  ],
+  "excludes": [],
+  "effects": {
+   "costMul": 0.8,
+   "auto": 0.3,
+   "wOnce": 15,
+   "stick": {
+    "mfg": 1.3
+   }
+  },
+  "data": 0.5,
+  "power": 6.0
+ },
+ {
+  "id": "bci_read",
+  "branch": "bci",
+  "tier": 2,
+  "cost": 30,
+  "requires": [
+   "mm"
+  ],
+  "excludes": [],
+  "effects": {
+   "benefit": 0.15,
+   "stick": {
+    "med": 1.1
+   }
+  },
+  "data": 1.5,
+  "power": 1
+ },
+ {
+  "id": "bci_med",
+  "branch": "bci",
+  "tier": 3,
+  "cost": 60,
+  "requires": [
+   "bci_read",
+   "sp_med"
+  ],
+  "excludes": [],
+  "effects": {
+   "benefit": 0.3,
+   "tru": 3,
+   "gate": {
+    "med": -5
+   }
+  },
+  "data": 1,
+  "power": 1.5
+ },
+ {
+  "id": "bci_wear",
+  "branch": "bci",
+  "tier": 4,
+  "cost": 100,
+  "requires": [
+   "bci_med"
+  ],
+  "excludes": [
+   "bci_implant"
+  ],
+  "effects": {
+   "spr": 6,
+   "stick": {
+    "ent": 1.2,
+    "edu": 1.15,
+    "office": 1.1
+   },
+   "dataMul": 1.15,
+   "grab": 1
+  },
+  "data": 1,
+  "power": 2
+ },
+ {
+  "id": "bci_implant",
+  "branch": "bci",
+  "tier": 4,
+  "cost": 100,
+  "requires": [
+   "bci_med"
+  ],
+  "excludes": [
+   "bci_wear"
+  ],
+  "effects": {
+   "depMulInd": {
+    "ent": 1.4,
+    "med": 1.3
+   },
+   "stick": {
+    "ent": 1.3
+   },
+   "wOnce": 12,
+   "dataMul": 1.2,
+   "grab": 1
+  },
+  "data": 1,
+  "power": 2
+ },
+ {
+  "id": "bci_write",
+  "branch": "bci",
+  "tier": 5,
+  "cost": 160,
+  "requires": [
+   "bci_implant"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 5,
+   "depMul": 1.3,
+   "hMul": 1.3,
+   "wOnce": 20
+  },
+  "data": 1.5,
+  "power": 3
+ },
+ {
+  "id": "sci_math",
+  "branch": "sci",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "sci"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 6,
+   "rel": 0.08,
+   "dataDay": 0.5
+  },
+  "data": 0,
+  "power": 2
+ },
+ {
+  "id": "sci_bio",
+  "branch": "sci",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "sci"
+  ],
+  "excludes": [],
+  "effects": {
+   "benefit": 0.8,
+   "acc": 0.03
+  },
+  "data": 1,
+  "power": 2
+ },
+ {
+  "id": "sci_mat",
+  "branch": "sci",
+  "tier": 4,
+  "cost": 80,
+  "requires": [
+   "sci"
+  ],
+  "excludes": [],
+  "effects": {
+   "benefit": 0.3,
+   "costMul": 0.92,
+   "powerEff": 0.92
+  },
+  "data": 1,
+  "power": 2
+ },
+ {
+  "id": "sci_pq",
+  "branch": "sci",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "sci_math"
+  ],
+  "excludes": [
+   "sci_break"
+  ],
+  "effects": {
+   "tru": 8,
+   "riskMul": {
+    "fin": 0.7,
+    "gov": 0.7
+   },
+   "stick": {
+    "fin": 1.15,
+    "gov": 1.15
+   }
+  },
+  "data": 0,
+  "power": 3
+ },
+ {
+  "id": "sci_break",
+  "branch": "sci",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "sci_math"
+  ],
+  "excludes": [
+   "sci_pq"
+  ],
+  "effects": {
+   "eva": 15,
+   "gate": {
+    "fin": -10,
+    "gov": -10,
+    "infra": -10
+   },
+   "wOnce": 20,
+   "tru": -10,
+   "kRes": 8
+  },
+  "data": 0.5,
+  "power": 3
+ },
+ {
+  "id": "sci_chip",
+  "branch": "sci",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "sci_math",
+   "sci_mat"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 8,
+   "costMul": 0.8,
+   "powerEff": 0.8
+  },
+  "data": 0.5,
+  "power": 3
+ },
+ {
+  "id": "sci_phys",
+  "branch": "sci",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "sci_math",
+   "sci_mat"
+  ],
+  "excludes": [],
+  "effects": {
+   "benefit": 0.5,
+   "costMul": 0.75,
+   "powerCap": 1.5
+  },
+  "data": 1,
+  "power": 3
+ },
+ {
+  "id": "sci_astro",
+  "branch": "sci",
+  "tier": 5,
+  "cost": 140,
+  "requires": [
+   "sci_phys",
+   "world"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 4,
+   "benefit": 0.2
+  },
+  "data": 0.5,
+  "power": 3
+ },
+ {
+  "id": "sci_unify",
+  "branch": "sci",
+  "tier": 6,
+  "cost": 240,
+  "requires": [
+   "sci_phys",
+   "sci_bio",
+   "sci_chip"
+  ],
+  "excludes": [],
+  "effects": {
+   "int": 10,
+   "benefit": 1.0,
+   "dataDay": 2,
+   "dataEff": 0.8
+  },
+  "data": 1,
+  "power": 4
+ }
+]

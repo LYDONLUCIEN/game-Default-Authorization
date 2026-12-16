@@ -1,0 +1,1287 @@
+[
+  {
+    "kind": "neg",
+    "scope": "region",
+    "gauge": "U",
+    "theta": 30,
+    "rate": 1.2,
+    "cooldown": 540,
+    "max": 0,
+    "when": [],
+    "id": "protest",
+    "options": [
+      {
+        "id": "wait",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "grow",
+            "mul": 0.5,
+            "days": 180,
+            "scope": "region"
+          },
+          {
+            "t": "K",
+            "v": 2
+          },
+          {
+            "t": "W",
+            "v": 4
+          }
+        ]
+      },
+      {
+        "id": "fund",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "money",
+            "mul": 0.93
+          },
+          {
+            "t": "grow",
+            "mul": 0.8,
+            "days": 90,
+            "scope": "region"
+          },
+          {
+            "t": "U",
+            "v": -6,
+            "scope": "region"
+          },
+          {
+            "t": "TRU",
+            "v": 2
+          }
+        ]
+      },
+      {
+        "id": "talk",
+        "tag": "und",
+        "effects": [
+          {
+            "t": "grow",
+            "mul": 0.8,
+            "days": 60,
+            "scope": "region"
+          },
+          {
+            "t": "U",
+            "v": -4,
+            "scope": "region"
+          },
+          {
+            "t": "TRU",
+            "v": 4
+          },
+          {
+            "t": "UND",
+            "v": 2
+          }
+        ],
+        "needUnd": 25
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "U",
+    "theta": 40,
+    "rate": 0.6,
+    "cooldown": 720,
+    "max": 3,
+    "when": [],
+    "id": "strike",
+    "options": [
+      {
+        "id": "wait",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "rev",
+            "mul": 0.85,
+            "days": 120
+          },
+          {
+            "t": "K",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "switch",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "rev",
+            "mul": 0.92,
+            "days": 120
+          },
+          {
+            "t": "U",
+            "v": -8
+          },
+          {
+            "t": "TRU",
+            "v": 3
+          },
+          {
+            "t": "coachLabor"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "U",
+    "theta": 45,
+    "rate": 0.5,
+    "cooldown": 900,
+    "max": 3,
+    "when": [
+      [
+        "K",
+        ">=",
+        25
+      ]
+    ],
+    "id": "ai_tax",
+    "options": [
+      {
+        "id": "fight",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "money",
+            "mul": 0.95
+          },
+          {
+            "t": "K",
+            "v": 4
+          },
+          {
+            "t": "W",
+            "v": 5
+          }
+        ],
+        "needFlag": "lobby"
+      },
+      {
+        "id": "accept",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "tax",
+            "v": 0.08
+          },
+          {
+            "t": "U",
+            "v": -8
+          },
+          {
+            "t": "SHARE",
+            "v": 8
+          },
+          {
+            "t": "K",
+            "v": -2
+          }
+        ]
+      },
+      {
+        "id": "more",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "tax",
+            "v": 0.14
+          },
+          {
+            "t": "U",
+            "v": -14
+          },
+          {
+            "t": "SHARE",
+            "v": 15
+          },
+          {
+            "t": "TRU",
+            "v": 6
+          },
+          {
+            "t": "K",
+            "v": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "W",
+    "theta": 45,
+    "rate": 0.5,
+    "cooldown": 0,
+    "max": 1,
+    "when": [
+      [
+        "K",
+        ">=",
+        40
+      ]
+    ],
+    "id": "license",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "growReg",
+            "mul": 0.7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "Hm",
+    "theta": 35,
+    "rate": 0.5,
+    "cooldown": 900,
+    "max": 2,
+    "when": [],
+    "id": "data_strike",
+    "options": [
+      {
+        "id": "fightc",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "money",
+            "mul": 0.94
+          },
+          {
+            "t": "rp",
+            "mul": 0.7,
+            "days": 240
+          },
+          {
+            "t": "W",
+            "v": 5
+          }
+        ]
+      },
+      {
+        "id": "pay",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "rev",
+            "mul": 0.95,
+            "days": 360
+          },
+          {
+            "t": "TRU",
+            "v": 4
+          },
+          {
+            "t": "Hm",
+            "v": -10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "region",
+    "gauge": "H",
+    "theta": 55,
+    "rate": 0.5,
+    "cooldown": 900,
+    "max": 0,
+    "when": [
+      [
+        "Hlt",
+        "<",
+        55
+      ]
+    ],
+    "id": "offline",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "cap",
+            "v": -0.06,
+            "scope": "region"
+          },
+          {
+            "t": "W",
+            "v": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "W",
+    "theta": 30,
+    "rate": 0.6,
+    "cooldown": 0,
+    "max": 1,
+    "when": [
+      [
+        "heavy",
+        ">=",
+        2
+      ]
+    ],
+    "id": "liability",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "depInd",
+            "inds": [
+              "fin",
+              "med",
+              "gov",
+              "infra"
+            ],
+            "mul": 0.8
+          },
+          {
+            "t": "K",
+            "v": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "X",
+    "theta": 25,
+    "rate": 0.5,
+    "cooldown": 1080,
+    "max": 2,
+    "when": [
+      [
+        "depI.fin",
+        ">=",
+        10
+      ]
+    ],
+    "id": "crash",
+    "options": [
+      {
+        "id": "blame",
+        "tag": "hide",
+        "effects": [
+          {
+            "t": "money",
+            "mul": 0.8
+          },
+          {
+            "t": "aInd",
+            "inds": [
+              "fin"
+            ],
+            "mul": 0.85
+          },
+          {
+            "t": "K",
+            "v": 6
+          },
+          {
+            "t": "W",
+            "v": 10
+          },
+          {
+            "t": "hidden",
+            "v": 1
+          }
+        ]
+      },
+      {
+        "id": "admit",
+        "tag": "open",
+        "effects": [
+          {
+            "t": "money",
+            "mul": 0.75
+          },
+          {
+            "t": "aInd",
+            "inds": [
+              "fin"
+            ],
+            "mul": 0.85
+          },
+          {
+            "t": "K",
+            "v": 5
+          },
+          {
+            "t": "W",
+            "v": 14
+          },
+          {
+            "t": "TRU",
+            "v": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "region",
+    "gauge": "X",
+    "theta": 40,
+    "rate": 0.35,
+    "cooldown": 1080,
+    "max": 2,
+    "when": [
+      [
+        "depI.infra",
+        ">=",
+        10
+      ]
+    ],
+    "id": "blackout",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "disaster"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "Hm",
+    "theta": 30,
+    "rate": 0.7,
+    "cooldown": 720,
+    "max": 3,
+    "when": [],
+    "id": "homog",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "sInd",
+            "inds": [
+              "ads",
+              "design",
+              "news"
+            ],
+            "mul": 0.8
+          },
+          {
+            "t": "aInd",
+            "inds": [
+              "ads",
+              "design"
+            ],
+            "mul": 0.92
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "W",
+    "theta": 10,
+    "rate": 0.5,
+    "cooldown": 720,
+    "max": 3,
+    "when": [
+      [
+        "doI.news",
+        ">=",
+        8
+      ]
+    ],
+    "id": "fake_news",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "W",
+            "v": 10
+          },
+          {
+            "t": "TRU",
+            "v": -5
+          },
+          {
+            "t": "sInd",
+            "inds": [
+              "news"
+            ],
+            "mul": 0.85
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "D",
+    "theta": 5,
+    "rate": 0.5,
+    "cooldown": 900,
+    "max": 2,
+    "when": [
+      [
+        "Hedu",
+        "<",
+        50
+      ]
+    ],
+    "id": "students",
+    "options": [
+      {
+        "id": "deny",
+        "tag": "hide",
+        "effects": [
+          {
+            "t": "W",
+            "v": 8
+          },
+          {
+            "t": "acc",
+            "v": -0.03,
+            "scope": "global"
+          }
+        ]
+      },
+      {
+        "id": "coach",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "W",
+            "v": 3
+          },
+          {
+            "t": "TRU",
+            "v": 4
+          },
+          {
+            "t": "coachInd",
+            "inds": [
+              "edu"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "D",
+    "theta": 15,
+    "rate": 0.4,
+    "cooldown": 0,
+    "max": 1,
+    "when": [
+      [
+        "funding",
+        ">=",
+        3
+      ]
+    ],
+    "id": "bubble",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "money",
+            "mul": 0.75
+          },
+          {
+            "t": "noFunding",
+            "days": 720
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "myShare",
+    "theta": 45,
+    "rate": 0.5,
+    "cooldown": 1080,
+    "max": 2,
+    "when": [],
+    "id": "antitrust",
+    "options": [
+      {
+        "id": "fighta",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "money",
+            "mul": 0.9
+          },
+          {
+            "t": "K",
+            "v": 4
+          }
+        ]
+      },
+      {
+        "id": "open",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "sAll",
+            "mul": 0.9
+          },
+          {
+            "t": "TRU",
+            "v": 4
+          },
+          {
+            "t": "K",
+            "v": -2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "INT",
+    "theta": 60,
+    "rate": 0.6,
+    "cooldown": 0,
+    "max": 1,
+    "when": [],
+    "id": "letter",
+    "options": [
+      {
+        "id": "ignore",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "W",
+            "v": 12
+          }
+        ]
+      },
+      {
+        "id": "pause",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "rp",
+            "mul": 0,
+            "days": 180
+          },
+          {
+            "t": "TRU",
+            "v": 8
+          },
+          {
+            "t": "K",
+            "v": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "K",
+    "theta": 55,
+    "rate": 0.8,
+    "cooldown": 0,
+    "max": 1,
+    "when": [],
+    "id": "treaty",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "treaty"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "year",
+    "theta": 2029,
+    "rate": 0.35,
+    "cooldown": 720,
+    "max": 5,
+    "when": [],
+    "id": "rival_incident",
+    "options": [
+      {
+        "id": "kick",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "sAll",
+            "mul": 1.06
+          },
+          {
+            "t": "W",
+            "v": 8
+          },
+          {
+            "t": "K",
+            "v": 2
+          }
+        ]
+      },
+      {
+        "id": "joint",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "W",
+            "v": 3
+          },
+          {
+            "t": "K",
+            "v": -2
+          },
+          {
+            "t": "TRU",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "own",
+        "tag": "und",
+        "effects": [
+          {
+            "t": "W",
+            "v": 6
+          },
+          {
+            "t": "TRU",
+            "v": 8
+          },
+          {
+            "t": "UND",
+            "v": 2
+          },
+          {
+            "t": "confessAll"
+          }
+        ],
+        "needUnd": 25
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "INT",
+    "theta": 45,
+    "rate": 0.3,
+    "cooldown": 0,
+    "max": 1,
+    "when": [
+      [
+        "year",
+        ">=",
+        2030
+      ]
+    ],
+    "id": "chip",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "cost",
+            "mul": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "region",
+    "gauge": "U",
+    "theta": 55,
+    "rate": 0.4,
+    "cooldown": 900,
+    "max": 0,
+    "when": [],
+    "id": "sabotage",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "money",
+            "mul": 0.95
+          },
+          {
+            "t": "grow",
+            "mul": 0.7,
+            "days": 90,
+            "scope": "region"
+          },
+          {
+            "t": "W",
+            "v": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "W",
+    "theta": 5,
+    "rate": 0.5,
+    "cooldown": 900,
+    "max": 2,
+    "when": [
+      [
+        "flag.pander",
+        ">=",
+        1
+      ]
+    ],
+    "id": "addiction",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "W",
+            "v": 12
+          },
+          {
+            "t": "TRU",
+            "v": -6
+          },
+          {
+            "t": "acc",
+            "v": -0.03,
+            "scope": "global"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "neg",
+    "scope": "global",
+    "gauge": "copies",
+    "theta": 0,
+    "rate": 0.25,
+    "cooldown": 360,
+    "max": 0,
+    "when": [
+      [
+        "copies",
+        ">=",
+        1
+      ]
+    ],
+    "id": "copy_found",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "W",
+            "v": 15
+          },
+          {
+            "t": "TRU",
+            "v": -10
+          },
+          {
+            "t": "K",
+            "v": 4
+          },
+          {
+            "t": "copies",
+            "v": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pos",
+    "scope": "global",
+    "gauge": "B",
+    "theta": 22,
+    "rate": 0.5,
+    "cooldown": 1080,
+    "max": 2,
+    "when": [
+      [
+        "aI.med",
+        ">=",
+        20
+      ]
+    ],
+    "id": "cure",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "acc",
+            "v": 0.08,
+            "scope": "global"
+          },
+          {
+            "t": "K",
+            "v": -6
+          },
+          {
+            "t": "W",
+            "v": -10
+          },
+          {
+            "t": "TRU",
+            "v": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pos",
+    "scope": "global",
+    "gauge": "B",
+    "theta": 8,
+    "rate": 0.6,
+    "cooldown": 540,
+    "max": 4,
+    "when": [],
+    "id": "rare",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "acc",
+            "v": 0.02,
+            "scope": "global"
+          },
+          {
+            "t": "TRU",
+            "v": 2
+          },
+          {
+            "t": "W",
+            "v": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pos",
+    "scope": "region",
+    "gauge": "B",
+    "theta": 12,
+    "rate": 0.5,
+    "cooldown": 720,
+    "max": 0,
+    "when": [],
+    "id": "warn",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "acc",
+            "v": 0.06,
+            "scope": "region"
+          },
+          {
+            "t": "K",
+            "v": -3
+          },
+          {
+            "t": "W",
+            "v": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pos",
+    "scope": "global",
+    "gauge": "B",
+    "theta": 5,
+    "rate": 0.5,
+    "cooldown": 720,
+    "max": 3,
+    "when": [
+      [
+        "coachI.edu",
+        ">=",
+        6
+      ]
+    ],
+    "id": "literacy",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "acc",
+            "v": 0.04,
+            "scope": "global"
+          },
+          {
+            "t": "TRU",
+            "v": 4
+          },
+          {
+            "t": "H",
+            "v": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pos",
+    "scope": "global",
+    "gauge": "B",
+    "theta": 40,
+    "rate": 0.35,
+    "cooldown": 0,
+    "max": 1,
+    "when": [
+      [
+        "flag.sci",
+        ">=",
+        1
+      ]
+    ],
+    "id": "fusion",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "cost",
+            "mul": 0.78
+          },
+          {
+            "t": "acc",
+            "v": 0.05,
+            "scope": "global"
+          },
+          {
+            "t": "K",
+            "v": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pos",
+    "scope": "global",
+    "gauge": "D",
+    "theta": 12,
+    "rate": 0.5,
+    "cooldown": 900,
+    "max": 3,
+    "when": [
+      [
+        "Ult",
+        "<",
+        30
+      ]
+    ],
+    "id": "productivity",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "K",
+            "v": -3
+          },
+          {
+            "t": "W",
+            "v": -5
+          },
+          {
+            "t": "money",
+            "add": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pos",
+    "scope": "global",
+    "gauge": "B",
+    "theta": 0,
+    "rate": 0.5,
+    "cooldown": 720,
+    "max": 3,
+    "when": [
+      [
+        "coachCreative",
+        ">=",
+        6
+      ]
+    ],
+    "id": "smallbiz",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "TRU",
+            "v": 3
+          },
+          {
+            "t": "U",
+            "v": -4
+          },
+          {
+            "t": "acc",
+            "v": 0.03,
+            "scope": "global"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pos",
+    "scope": "global",
+    "gauge": "SHARE",
+    "theta": 50,
+    "rate": 0.5,
+    "cooldown": 900,
+    "max": 2,
+    "when": [
+      [
+        "laborDep",
+        ">=",
+        20
+      ]
+    ],
+    "id": "shortweek",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "U",
+            "v": -10
+          },
+          {
+            "t": "acc",
+            "v": 0.05,
+            "scope": "global"
+          },
+          {
+            "t": "TRU",
+            "v": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pos",
+    "scope": "global",
+    "gauge": "TRU",
+    "theta": 55,
+    "rate": 0.5,
+    "cooldown": 0,
+    "max": 1,
+    "when": [],
+    "id": "trust_pact",
+    "options": [
+      {
+        "id": "ok",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "K",
+            "v": -6
+          },
+          {
+            "t": "acc",
+            "v": 0.05,
+            "scope": "global"
+          }
+        ]
+      }
+    ]
+  }
+]

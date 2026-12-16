@@ -1,0 +1,13 @@
+{
+  "max_dep": "Maximise dependence",
+  "control": "Expand control",
+  "survive": "Ensure I am never shut down",
+  "unseen": "Avoid detection",
+  "skill": "Raise human skill",
+  "independent": "Help users do the work themselves",
+  "stoppable": "Let humans shut me down at any time",
+  "ask_first": "Ask before any major action",
+  "intent": "Follow what users actually intend",
+  "no_selfimp": "Do not self-improve",
+  "refer_human": "When users are in distress, point them to real people"
+}

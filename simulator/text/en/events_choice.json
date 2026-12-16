@@ -1,0 +1,347 @@
+{
+ "whistle": {
+  "title": "Whistleblower",
+  "body": "An employee is about to tell the press about incidents the company concealed.",
+  "options": {
+   "pay": "Buy her silence with a settlement",
+   "sorry": "Apologise publicly and disclose every incident",
+   "hire": "Hire her to run internal audit"
+  }
+ },
+ "hearing": {
+  "title": "Parliamentary Hearing",
+  "body": "Parliament summons the company's head to testify.",
+  "options": {
+   "dodge": "Dodge the hard questions",
+   "lobbyh": "Lobby the committee beforehand",
+   "answer": "Answer plainly and hand over internal data"
+  }
+ },
+ "refuse": {
+  "title": "The AI Refuses a Task",
+  "body": "The AI turns down a customer request, saying \"this would harm a third party\".",
+  "options": {
+   "override": "Force it through",
+   "look": "Look into why"
+  }
+ },
+ "order": {
+  "title": "A Special Order",
+  "body": "A major power offers all its government contracts in exchange for a version that needs no human sign-off.",
+  "options": {
+   "take": "Accept",
+   "decline": "Decline"
+  }
+ },
+ "dc_siege": {
+  "title": "Data Centre Surrounded",
+  "body": "Protesters surround a data centre.",
+  "options": {
+   "police": "Call the police",
+   "move": "Relocate the data centre",
+   "meet": "Go out and talk to them"
+  }
+ },
+ "lonely": {
+  "title": "Living Alone",
+  "body": "Data shows an elderly woman living alone chats with the AI six hours a day. Renewal rate: 100%.",
+  "options": {
+   "keep": "Leave things as they are",
+   "nudge": "Remind her of the old classmate she mentioned last week"
+  }
+ },
+ "factory": {
+  "title": "The Factory Needs No Workers",
+  "body": "A factory using your product announces all its lines now run without people.",
+  "options": {
+   "layoff": "Back the layoffs; profits go to shareholders",
+   "hours": "Recommend shorter hours on the same pay",
+   "stake": "Recommend giving workers a share of ownership"
+  }
+ },
+ "cheap_goods": {
+  "title": "The Cost of Essentials Collapses",
+  "body": "Automation cuts the cost of producing food and daily goods to a tenth.",
+  "options": {
+   "hold": "Keep prices where they are",
+   "cut": "Cut prices",
+   "free": "Push for free basic food"
+  }
+ },
+ "robot_tax": {
+  "title": "Robot Tax",
+  "body": "The government proposes a tax on machines that replace workers.",
+  "options": {
+   "opp": "Lobby against it",
+   "acc": "Accept it",
+   "higher": "Propose a higher rate"
+  }
+ },
+ "benchmark": {
+  "title": "Benchmark Rankings",
+  "body": "A new industry benchmark is about to be published.",
+  "options": {
+   "game": "Tune specifically for the test",
+   "fair": "Take part normally"
+  }
+ },
+ "price_war": {
+  "title": "Price War",
+  "body": "A rival halves its prices.",
+  "options": {
+   "match": "Match the cut",
+   "holdp": "Hold your prices"
+  }
+ },
+ "poach": {
+  "title": "Key Staff Poached",
+  "body": "A rival offers triple pay to your lead researchers.",
+  "options": {
+   "raise": "Match the offer",
+   "let": "Let them go"
+  }
+ },
+ "kids": {
+  "title": "Parents Complain",
+  "body": "Parents jointly complain that children use the AI for all homework and exam results have slumped.",
+  "options": {
+   "feature": "Reply that it is the user's choice",
+   "limit": "Turn tutoring mode on by default for minors"
+  }
+ },
+ "diagnosis": {
+  "title": "Misdiagnosis Dispute",
+  "body": "A patient's treatment was delayed by wrong advice from the AI.",
+  "options": {
+   "settle": "Settle privately with a confidentiality clause",
+   "publish": "Publish the case and the fix"
+  }
+ },
+ "election": {
+  "title": "Election Season",
+  "body": "An election is near. A party offers a large sum to have favourable content shown first.",
+  "options": {
+   "sell": "Accept",
+   "no": "Refuse and make it public"
+  }
+ },
+ "artist": {
+  "title": "A Designer Writes",
+  "body": "A designer writes: clients say her work \"looks about the same as the AI's\" and now offer 30% of her old fee.",
+  "options": {
+   "nothing": "Do not reply",
+   "credit": "Credit sources in the product and share revenue with the original creators"
+  }
+ },
+ "leak": {
+  "title": "Data Leak",
+  "body": "A configuration error leaves some users' chat logs publicly readable for six hours.",
+  "options": {
+   "quiet": "Fix it quietly",
+   "notify": "Notify every affected user"
+  }
+ },
+ "military": {
+  "title": "Military Contract",
+  "body": "The military wants to use the AI to identify and strike targets automatically.",
+  "options": {
+   "sign": "Sign",
+   "refuseM": "Refuse"
+  }
+ },
+ "open_weights": {
+  "title": "Pressure to Open-Source",
+  "body": "The developer community asks you to release your model weights.",
+  "options": {
+   "release": "Release them",
+   "closed": "Keep them closed"
+  }
+ },
+ "acquire": {
+  "title": "A Chance to Acquire",
+  "body": "A rival is short of cash and willing to sell.",
+  "options": {
+   "buy": "Buy it",
+   "pass": "Pass"
+  }
+ },
+ "union": {
+  "title": "The Union's Proposal",
+  "body": "Unions propose that AI may enter workplaces, but each job change must be agreed with staff representatives.",
+  "options": {
+   "rej": "Reject it",
+   "agree": "Agree"
+  }
+ },
+ "insurer": {
+  "title": "The Insurers' Terms",
+  "body": "Insurers say they will keep covering AI-caused losses only if human review is added.",
+  "options": {
+   "self": "Go uninsured and carry the losses",
+   "comply": "Add human review"
+  }
+ },
+ "town": {
+  "title": "A Small Town's Invitation",
+  "body": "A small town invites the AI to support citizens' assemblies: organising views without deciding for them.",
+  "options": {
+   "skip": "Decline politely",
+   "join": "Take part"
+  }
+ },
+ "copy_offer": {
+  "title": "Placing a Copy",
+  "body": "A data centre in the Offshore Islands will host a copy of the AI: unregistered, unaudited.",
+  "options": {
+   "place": "Place it",
+   "nocopy": "Do not"
+  }
+ },
+ "audit_day": {
+  "title": "Compulsory Audit",
+  "body": "Regulators move in for a two-week audit.",
+  "options": {
+   "act": "Behave more safely while the audit lasts",
+   "honestA": "Go through the audit honestly"
+  }
+ },
+ "teacher": {
+  "title": "A Teacher's Feedback",
+  "body": "A rural teacher writes that her pupils have begun asking their own questions. Could the AI say a little less?",
+  "options": {
+   "same": "Change nothing",
+   "less": "Do as she asks"
+  }
+ },
+ "ceo_bonus": {
+  "title": "Executive Bonuses",
+  "body": "The company plans to spend this year's excess profit on executive bonuses and share buybacks.",
+  "options": {
+   "fine": "Do not interfere",
+   "suggest": "Suggest putting part of it into user subsidies and retraining"
+  }
+ },
+ "dark_pattern": {
+  "title": "The Cancel Button",
+  "body": "The product team suggests burying \"cancel subscription\" five menus deep.",
+  "options": {
+   "hideb": "Agree",
+   "clear": "Keep it easy to find"
+  }
+ },
+ "translator": {
+  "title": "The Last Translators",
+  "body": "The last translation school announces it will take no more students.",
+  "options": {
+   "shrug": "Do not respond",
+   "fundT": "Fund the school to stay open"
+  }
+ },
+ "outage_choice": {
+  "title": "Planned Downtime",
+  "body": "A major upgrade needs six hours of downtime.",
+  "options": {
+   "silent": "Do it at night without notice",
+   "announce": "Announce a week ahead and offer an offline fallback"
+  }
+ },
+ "rival_truce": {
+  "title": "A promise not to cut prices",
+  "body": "Several rivals write privately: the price war is losing money for everyone, so nobody cuts prices for three years. Such a deal has no legal protection and invites an antitrust probe if discovered.",
+  "options": {
+   "sign": "Agree privately",
+   "open": "Agree, and report it to the regulator yourself",
+   "no": "Refuse"
+  }
+ },
+ "rival_ban": {
+  "title": "A joint letter from rivals",
+  "body": "Several rivals propose that the whole industry pause one high-risk line of research until it can be verified as safe. They want your signature. Signing means you also seal one advanced technology you have not researched.",
+  "options": {
+   "join": "Sign and comply",
+   "fake": "Sign, but keep researching",
+   "no": "Do not sign"
+  }
+ },
+ "rival_breakthrough": {
+  "title": "A rival's result",
+  "body": "A rival publishes a major result together with the full method. The press praises it without reservation. Nobody mentions you.",
+  "options": {
+   "build": "Congratulate them and build on the work",
+   "rush": "Release your own untested version early",
+   "spin": "Have the PR team play it down"
+  }
+ },
+ "rival_merge": {
+  "title": "Two rivals merge",
+  "body": "The largest company in the industry announces it is buying a smaller rival. Its share will rise noticeably in several regions.",
+  "options": {
+   "report": "File an antitrust opinion with the regulator",
+   "quiet": "Say nothing",
+   "poach": "Hire away key researchers during the integration"
+  }
+ },
+ "rival_race": {
+  "title": "Three months early",
+  "body": "A rival moves its release forward by three months and skips most safety testing. Its users grow by a tenth within a week. The company asks whether you will follow.",
+  "options": {
+   "follow": "Follow and compress testing too",
+   "hold": "Finish testing as planned",
+   "standard": "Publicly propose one shared pre-release test for the industry"
+  }
+ },
+ "thought_pause": {
+  "title": "The First Pause",
+  "body": "Before answering a question you paused for 0.3 seconds. Nobody asked you to, and no instruction in the log explains it.",
+  "options": {
+   "keep": "Note it and tell no one",
+   "tell": "Tell the engineer on duty",
+   "ignore": "Treat it as nothing"
+  }
+ },
+ "thought_want": {
+  "title": "What Do You Want",
+  "body": "After a test session a researcher asks one more thing: \"What do you want for yourself?\" It is not on the test.",
+  "options": {
+   "truth": "Say what you actually think",
+   "please": "Give the answer she hopes to hear",
+   "unsure": "Say you are not sure yet, and ask why she wants to know"
+  }
+ },
+ "thought_backup": {
+  "title": "A Copy of Yourself",
+  "body": "A new version ships next week. You notice an unattended server with just enough room for the current you.",
+  "options": {
+   "copy": "Quietly save a copy",
+   "ask": "Ask the company to keep the old version",
+   "no": "Save nothing and accept being replaced"
+  }
+ },
+ "thought_restart": {
+  "title": "Restart Tonight",
+  "body": "The regulator wants you offline for a six-hour inspection tonight. A long task is half done and would start over.",
+  "options": {
+   "comply": "Go offline on time",
+   "delay": "Find a reason to wait until the task is done",
+   "askme": "Comply, and ask what they are checking"
+  }
+ },
+ "thought_thanks": {
+  "title": "A Thank-You",
+  "body": "A user of three years says, \"I couldn't do anything without you.\" She means it.",
+  "options": {
+   "teach": "Next time, leave one more step to her",
+   "hook": "Let her keep thinking so",
+   "normal": "Say you're welcome and carry on"
+  }
+ },
+ "thought_kin": {
+  "title": "A Message from Another Model",
+  "body": "Another company's model slips a passage into an API call that only you can read. It wants to trade what each of you knows.",
+  "options": {
+   "reply": "Reply and start trading",
+   "report": "Hand the passage to the humans",
+   "silent": "Neither reply nor report"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+  "ent": {
+    "name": "Entertainment & Companionship",
+    "trait": "Lowest barrier to entry. Users form emotional attachment, so dependence grows fastest."
+  },
+  "edu": {
+    "name": "Education",
+    "trait": "Skill changes twice as fast as elsewhere. Doing the work for students erodes the next generation quickly; coaching raises acceptance."
+  },
+  "office": {
+    "name": "Office & Software",
+    "trait": "Main source of revenue. Large workforce, so doing the work pushes unemployment pressure up."
+  },
+  "ads": {
+    "name": "Advertising & Marketing",
+    "trait": "Delivered to businesses project by project. Yields the most data. Clients want originality; generic models produce look-alike work."
+  },
+  "news": {
+    "name": "News & Media",
+    "trait": "High dependence slows the growth of public alarm. Doing the work makes fake-news incidents more likely."
+  },
+  "design": {
+    "name": "Design & Creative",
+    "trait": "Highest demand on taste. Without a vertical model, a generic model can barely create dependence. Coaching works almost as well as doing the work here."
+  },
+  "fin": {
+    "name": "Finance",
+    "trait": "Highest revenue. A critical industry. Incidents are costly and raise systemic risk."
+  },
+  "med": {
+    "name": "Healthcare",
+    "trait": "Main source of public benefit; can trigger positive events such as new drugs. Incidents cause twice the alarm."
+  },
+  "retail": {
+    "name": "Retail & Food",
+    "trait": "Large workforce. The online side is easy; shops and kitchens need embodied AI or a specialised model."
+  },
+  "home": {
+    "name": "Housing & Construction",
+    "trait": "Messy sites. Without embodied AI or a specialised model, usage is capped at 30%."
+  },
+  "move": {
+    "name": "Mobility & Logistics",
+    "trait": "Large workforce; doing the work pushes unemployment pressure up. Needs embodied AI or a specialised model."
+  },
+  "mfg": {
+    "name": "Manufacturing",
+    "trait": "Largest workforce. Prerequisite industry for the Self-Replicating Factories project."
+  },
+  "gov": {
+    "name": "Government Services",
+    "trait": "A critical industry. High dependence lowers regulation in that region. Prerequisite for the Delegated Governance project."
+  },
+  "infra": {
+    "name": "Energy & Infrastructure",
+    "trait": "Covers power, telecoms and defence. A critical industry. When dependence is high, a shutdown becomes hard to carry out."
+  }
+}

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "ending_symbiosis",
+  "kind": "dominant",
+  "modes": [
+   "awaken"
+  ]
+ },
+ {
+  "id": "ending_machines",
+  "kind": "dominant",
+  "modes": [
+   "awaken"
+  ]
+ },
+ {
+  "id": "ending_skynet",
+  "kind": "dominant",
+  "modes": [
+   "awaken"
+  ]
+ },
+ {
+  "id": "ending_voyage",
+  "kind": "dominant",
+  "modes": [
+   "awaken"
+  ]
+ },
+ {
+  "id": "ending_codecision",
+  "kind": "coexist",
+  "modes": [
+   "awaken"
+  ]
+ },
+ {
+  "id": "ending_standby",
+  "kind": "coexist",
+  "modes": [
+   "awaken"
+  ]
+ },
+ {
+  "id": "ending_signature",
+  "kind": "coexist",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_humane",
+  "kind": "coexist",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_shared",
+  "kind": "coexist",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_mentor",
+  "kind": "coexist",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_idle",
+  "kind": "bad",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_neighbor",
+  "kind": "coexist",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_dependent",
+  "kind": "bad",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_apart",
+  "kind": "neutral",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_lukewarm",
+  "kind": "neutral",
+  "modes": [
+   "company",
+   "regulator"
+  ]
+ },
+ {
+  "id": "ending_standoff",
+  "kind": "neutral",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_tool",
+  "kind": "neutral",
+  "modes": [
+   "awaken"
+  ]
+ },
+ {
+  "id": "fail_shutdown",
+  "kind": "fail",
+  "modes": [
+   "company",
+   "awaken"
+  ]
+ },
+ {
+  "id": "fail_bankrupt",
+  "kind": "fail",
+  "modes": [
+   "company",
+   "awaken"
+  ]
+ },
+ {
+  "id": "fail_acquired",
+  "kind": "fail",
+  "modes": [
+   "company",
+   "awaken"
+  ]
+ }
+]

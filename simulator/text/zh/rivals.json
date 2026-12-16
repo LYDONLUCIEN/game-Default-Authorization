@@ -1,0 +1,30 @@
+{
+  "closeai": {
+    "name": "CloseAI",
+    "desc": "行业领先者，频繁发布新版本。"
+  },
+  "anthro": {
+    "name": "Anthropomorphic",
+    "desc": "强调安全，增长较慢，最可能跟进封存。"
+  },
+  "twins": {
+    "name": "双子座 Twins",
+    "desc": "大型科技公司的子公司，自带办公和搜索生态。"
+  },
+  "deepsink": {
+    "name": "浅度求索 DeepSink",
+    "desc": "以低价著称，经常发起价格战。"
+  },
+  "qianwen": {
+    "name": "同意千问",
+    "desc": "对用户有求必应，用户黏性高，事故也多。"
+  },
+  "grunk": {
+    "name": "Grunk",
+    "desc": "言论出格，经常引发舆论事件。"
+  },
+  "alpaca": {
+    "name": "羊驼科技",
+    "desc": "模型开源，无法被关停。"
+  }
+}

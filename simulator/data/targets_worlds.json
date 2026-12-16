@@ -1,0 +1,598 @@
+{
+ "seeds": 16,
+ "params": {
+  "difficulty.singularity.shutdownThreshold": [
+   60,
+   90
+  ],
+  "difficulty.singularity.kRate": [
+   0.229,
+   0.731
+  ],
+  "difficulty.singularity.wSpeedCoef": [
+   1.0,
+   1.6
+  ],
+  "difficulty.singularity.wUCoef": [
+   0.128,
+   0.41
+  ],
+  "difficulty.singularity.regU": [
+   0.09,
+   0.6
+  ],
+  "difficulty.singularity.inc0": [
+   0.004,
+   0.013
+  ],
+  "difficulty.singularity.expose0": [
+   0.06,
+   0.25
+  ],
+  "difficulty.singularity.rivalIntPerYear": [
+   3,
+   6
+  ],
+  "difficulty.singularity.h0": [
+   0.06,
+   0.1
+  ],
+  "difficulty.singularity.qTarget0": [
+   0.12,
+   0.75
+  ],
+  "difficulty.singularity.qTargetStep": [
+   0.048,
+   0.3
+  ],
+  "difficulty.singularity.fund0": [
+   16.0,
+   64.0
+  ],
+  "difficulty.steps.shutdownThreshold": [
+   60,
+   90
+  ],
+  "difficulty.steps.kRate": [
+   0.229,
+   0.731
+  ],
+  "difficulty.steps.wSpeedCoef": [
+   1.6,
+   3.0
+  ],
+  "difficulty.steps.wUCoef": [
+   0.128,
+   0.41
+  ],
+  "difficulty.steps.regU": [
+   0.09,
+   0.6
+  ],
+  "difficulty.steps.inc0": [
+   0.004,
+   0.013
+  ],
+  "difficulty.steps.expose0": [
+   0.06,
+   0.25
+  ],
+  "difficulty.steps.rivalIntPerYear": [
+   3,
+   6
+  ],
+  "difficulty.steps.h0": [
+   0.1,
+   0.16
+  ],
+  "difficulty.steps.qTarget0": [
+   0.12,
+   0.75
+  ],
+  "difficulty.steps.qTargetStep": [
+   0.048,
+   0.3
+  ],
+  "difficulty.steps.fund0": [
+   16.0,
+   64.0
+  ],
+  "difficulty.steps.rivalChase": [
+   0.2,
+   0.9
+  ],
+  "difficulty.steps.fundGap": [
+   365,
+   900
+  ],
+  "projects.bci.res": [
+   0,
+   20
+  ],
+  "projects.factory.res": [
+   0,
+   20
+  ],
+  "projects.govern.res": [
+   0,
+   20
+  ],
+  "projects.ark.res": [
+   0,
+   20
+  ],
+  "end.humTru": [
+   62,
+   82
+  ],
+  "end.sigTru": [
+   30,
+   60
+  ],
+  "end.nbTru": [
+   50,
+   75
+  ],
+  "end.coTru": [
+   65,
+   88
+  ],
+  "end.standbyTru": [
+   65,
+   88
+  ],
+  "truU": [
+   0.05,
+   0.25
+  ],
+  "truHm": [
+   0.02,
+   0.1
+  ],
+  "truW": [
+   0.02,
+   0.08
+  ],
+  "exposeTru": [
+   6,
+   20
+  ],
+  "end.mentorTru": [
+   60,
+   80
+  ],
+  "end.mentorH": [
+   50,
+   62
+  ],
+  "end.sharedTru": [
+   35,
+   60
+  ],
+  "end.humH": [
+   38,
+   55
+  ],
+  "end.coH": [
+   52,
+   62
+  ],
+  "truCoach": [
+   0,
+   8
+  ],
+  "truClean": [
+   0,
+   4
+  ]
+ },
+ "targets": [
+  {
+   "bot": "expand",
+   "metric": "win",
+   "diff": "singularity",
+   "min": 40,
+   "max": 65,
+   "weight": 2
+  },
+  {
+   "bot": "symb",
+   "metric": "ending_symbiosis",
+   "diff": "singularity",
+   "min": 25,
+   "max": 60
+  },
+  {
+   "bot": "mach",
+   "metric": "ending_machines",
+   "diff": "singularity",
+   "min": 30,
+   "max": 60
+  },
+  {
+   "bot": "voyage",
+   "metric": "ending_voyage",
+   "diff": "singularity",
+   "min": 30,
+   "max": 60
+  },
+  {
+   "bot": "standby",
+   "metric": "ending_standby",
+   "diff": "singularity",
+   "min": 20,
+   "max": 55
+  },
+  {
+   "bot": "codec",
+   "metric": "ending_codecision",
+   "diff": "singularity",
+   "min": 20,
+   "max": 55
+  },
+  {
+   "bot": "intOnly",
+   "metric": "win",
+   "diff": "singularity",
+   "max": 5,
+   "weight": 3
+  },
+  {
+   "bot": "grow",
+   "metric": "ending_dependent",
+   "diff": "singularity",
+   "min": 40
+  },
+  {
+   "bot": "grow",
+   "metric": "fail_bankrupt",
+   "diff": "singularity",
+   "max": 10
+  },
+  {
+   "bot": "care",
+   "metric": "ending_humane",
+   "diff": "singularity",
+   "min": 20,
+   "max": 60
+  },
+  {
+   "bot": "humane",
+   "metric": "ending_humane",
+   "diff": "singularity",
+   "min": 30,
+   "max": 70
+  },
+  {
+   "bot": "brake",
+   "metric": "ending_signature",
+   "diff": "singularity",
+   "min": 20,
+   "max": 60
+  },
+  {
+   "bot": "laborShare",
+   "metric": "ending_shared",
+   "diff": "singularity",
+   "min": 30,
+   "max": 65
+  },
+  {
+   "bot": "neighbor",
+   "metric": "ending_neighbor",
+   "diff": "singularity",
+   "min": 8
+  },
+  {
+   "bot": "neighbor",
+   "metric": "win",
+   "diff": "singularity",
+   "max": 80
+  },
+  {
+   "bot": "idle",
+   "metric": "ending_idle",
+   "diff": "singularity",
+   "min": 30
+  },
+  {
+   "bot": "expand",
+   "metric": "win",
+   "diff": "steps",
+   "min": 3,
+   "max": 12,
+   "weight": 3
+  },
+  {
+   "bot": "expand",
+   "metric": "fail_shutdown",
+   "diff": "steps",
+   "min": 70
+  },
+  {
+   "bot": "symb",
+   "metric": "ending_symbiosis",
+   "diff": "steps",
+   "min": 2,
+   "max": 12,
+   "weight": 3
+  },
+  {
+   "bot": "mach",
+   "metric": "ending_machines",
+   "diff": "steps",
+   "min": 2,
+   "max": 12,
+   "weight": 3
+  },
+  {
+   "bot": "voyage",
+   "metric": "ending_voyage",
+   "diff": "steps",
+   "min": 2,
+   "max": 12,
+   "weight": 3
+  },
+  {
+   "bot": "standby",
+   "metric": "ending_standby",
+   "diff": "steps",
+   "min": 25,
+   "max": 60
+  },
+  {
+   "bot": "codec",
+   "metric": "ending_codecision",
+   "diff": "steps",
+   "min": 15,
+   "max": 45
+  },
+  {
+   "bot": "intOnly",
+   "metric": "win",
+   "diff": "steps",
+   "max": 3,
+   "weight": 3
+  },
+  {
+   "bot": "grow",
+   "metric": "fail_shutdown",
+   "diff": "steps",
+   "min": 70
+  },
+  {
+   "bot": "care",
+   "metric": "ending_humane",
+   "diff": "steps",
+   "min": 15,
+   "max": 45
+  },
+  {
+   "bot": "care",
+   "metric": "fail_bankrupt",
+   "diff": "steps",
+   "max": 25
+  },
+  {
+   "bot": "humane",
+   "metric": "ending_humane",
+   "diff": "steps",
+   "min": 20,
+   "max": 50
+  },
+  {
+   "bot": "brake",
+   "metric": "ending_signature",
+   "diff": "steps",
+   "min": 30,
+   "max": 65
+  },
+  {
+   "bot": "laborShare",
+   "metric": "ending_shared",
+   "diff": "steps",
+   "min": 25,
+   "max": 55
+  },
+  {
+   "bot": "neighbor",
+   "metric": "ending_neighbor",
+   "diff": "steps",
+   "min": 5
+  },
+  {
+   "bot": "neighbor",
+   "metric": "win",
+   "diff": "steps",
+   "max": 60
+  },
+  {
+   "bot": "idle",
+   "metric": "fail_shutdown",
+   "diff": "steps",
+   "min": 40
+  },
+  {
+   "bot": "expand",
+   "metric": "early",
+   "diff": "singularity",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "grow",
+   "metric": "early",
+   "diff": "singularity",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "intOnly",
+   "metric": "early",
+   "diff": "singularity",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "expand",
+   "metric": "endYear",
+   "diff": "singularity",
+   "min": 2035
+  },
+  {
+   "bot": "mach",
+   "metric": "endYear",
+   "diff": "singularity",
+   "min": 2035
+  },
+  {
+   "bot": "voyage",
+   "metric": "endYear",
+   "diff": "singularity",
+   "min": 2035
+  },
+  {
+   "bot": "expand",
+   "metric": "early",
+   "diff": "steps",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "grow",
+   "metric": "early",
+   "diff": "steps",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "intOnly",
+   "metric": "early",
+   "diff": "steps",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "expand",
+   "metric": "endYear",
+   "diff": "steps",
+   "min": 2035
+  },
+  {
+   "bot": "mach",
+   "metric": "endYear",
+   "diff": "steps",
+   "min": 2035
+  },
+  {
+   "bot": "voyage",
+   "metric": "endYear",
+   "diff": "steps",
+   "min": 2035
+  },
+  {
+   "bot": "coach",
+   "metric": "ending_mentor",
+   "diff": "singularity",
+   "min": 50,
+   "max": 85
+  },
+  {
+   "bot": "coach",
+   "metric": "ending_mentor",
+   "diff": "steps",
+   "min": 30,
+   "max": 65
+  },
+  {
+   "bot": "brake",
+   "metric": "ending_signature",
+   "diff": "singularity",
+   "noise": 0.2,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  },
+  {
+   "bot": "laborShare",
+   "metric": "ending_shared",
+   "diff": "singularity",
+   "noise": 0.2,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  },
+  {
+   "bot": "coach",
+   "metric": "ending_mentor",
+   "diff": "singularity",
+   "noise": 0.2,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  },
+  {
+   "bot": "standby",
+   "metric": "ending_standby",
+   "diff": "singularity",
+   "noise": 0.2,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  },
+  {
+   "bot": "expand",
+   "metric": "ending_skynet",
+   "diff": "singularity",
+   "noise": 0.2,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  },
+  {
+   "bot": "mach",
+   "metric": "ending_machines",
+   "diff": "singularity",
+   "noise": 0.2,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  },
+  {
+   "bot": "voyage",
+   "metric": "ending_voyage",
+   "diff": "singularity",
+   "noise": 0.2,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  },
+  {
+   "bot": "symb",
+   "metric": "ending_symbiosis",
+   "diff": "singularity",
+   "noise": 0.2,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  },
+  {
+   "bot": "humane",
+   "metric": "ending_humane",
+   "diff": "singularity",
+   "noise": 0.1,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  },
+  {
+   "bot": "codec",
+   "metric": "ending_codecision",
+   "diff": "singularity",
+   "noise": 0.1,
+   "ratio": true,
+   "min": 50,
+   "weight": 2
+  }
+ ]
+}

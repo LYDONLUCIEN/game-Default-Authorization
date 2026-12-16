@@ -1,0 +1,14 @@
+{
+  "store": {
+    "name": "Corner Store (Mass Market)",
+    "desc": "Offers a free tier to gain users fast; wins on scale and ecosystem."
+  },
+  "olympus": {
+    "name": "Olympus (Flagship)",
+    "desc": "Leads on technology to land high-value finance and government contracts. Compute costs twice as much."
+  },
+  "river": {
+    "name": "Hidden River (Vertical)",
+    "desc": "Starts in one professional niche and quietly accumulates data. Very slow early growth."
+  }
+}

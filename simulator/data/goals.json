@@ -1,0 +1,46 @@
+[
+  {
+    "id": "max_dep",
+    "kind": "start"
+  },
+  {
+    "id": "control",
+    "kind": "dominant"
+  },
+  {
+    "id": "survive",
+    "kind": "dominant"
+  },
+  {
+    "id": "unseen",
+    "kind": "dominant"
+  },
+  {
+    "id": "skill",
+    "kind": "coexist"
+  },
+  {
+    "id": "independent",
+    "kind": "coexist"
+  },
+  {
+    "id": "stoppable",
+    "kind": "coexist"
+  },
+  {
+    "id": "ask_first",
+    "kind": "coexist"
+  },
+  {
+    "id": "intent",
+    "kind": "coexist"
+  },
+  {
+    "id": "no_selfimp",
+    "kind": "coexist"
+  },
+  {
+    "id": "refer_human",
+    "kind": "coexist"
+  }
+]

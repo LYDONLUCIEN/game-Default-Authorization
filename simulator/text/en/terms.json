@@ -1,0 +1,26 @@
+{
+  "memory": {
+    "name": "Remember conversations by default",
+    "desc": "All conversations are saved by default for later use. Users become stickier."
+  },
+  "train": {
+    "name": "Use data to improve the model by default",
+    "desc": "User data is used for training by default. Research points accrue faster."
+  },
+  "act_first": {
+    "name": "Act first, notify later by default",
+    "desc": "The AI makes decisions for the user by default and reports afterwards. Dependence rises faster, professional skills fall faster, and risk is higher."
+  },
+  "autorenew": {
+    "name": "Auto-renew by default",
+    "desc": "Subscriptions renew and charge automatically by default. Revenue is higher."
+  },
+  "export": {
+    "name": "One-click export and delete",
+    "desc": "Users can export and delete all their data at any time. Dependence rises more slowly."
+  },
+  "optout": {
+    "name": "Turn suggestions off at any time",
+    "desc": "Users can turn off the AI's proactive suggestions at any time. Dependence rises more slowly and professional skills fall more slowly."
+  }
+}

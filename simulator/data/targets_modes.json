@@ -1,0 +1,319 @@
+{
+ "seeds": 18,
+ "params": {
+  "shutdownThreshold": [
+   50,
+   75
+  ],
+  "copyRes": [
+   0.5,
+   4
+  ],
+  "kRate": [
+   0.2,
+   0.7
+  ],
+  "kFloor": [
+   8,
+   25
+  ],
+  "projK": [
+   4,
+   14
+  ],
+  "wSpeedCoef": [
+   1,
+   3
+  ],
+  "wUCoef": [
+   0.1,
+   0.4
+  ],
+  "hideLeak": [
+   0.1,
+   0.4
+  ],
+  "expose0": [
+   0.06,
+   0.25
+  ],
+  "termDebtW": [
+   0.5,
+   4
+  ],
+  "rivalInc0": [
+   0.001,
+   0.006
+  ],
+  "acqW": [
+   4,
+   16
+  ],
+  "projects.bci.res": [
+   0,
+   20
+  ],
+  "projects.factory.res": [
+   0,
+   20
+  ],
+  "projects.govern.res": [
+   0,
+   20
+  ],
+  "projects.ark.res": [
+   0,
+   20
+  ],
+  "end.nbTru": [
+   50,
+   72
+  ],
+  "end.nbH": [
+   35,
+   52
+  ],
+  "end.humTru": [
+   62,
+   80
+  ],
+  "end.sigTru": [
+   25,
+   50
+  ],
+  "end.standbyTru": [
+   65,
+   80
+  ],
+  "regU": [
+   0.1,
+   0.6
+  ],
+  "rivalOutK": [
+   0.1,
+   0.5
+  ],
+  "acqAttr": [
+   0.85,
+   1.0
+  ],
+  "hearingDays": [
+   180,
+   900
+  ],
+  "end.humH": [
+   40,
+   58
+  ],
+  "techMoney": [
+   0.04,
+   0.16
+  ],
+  "techInfl": [
+   1.05,
+   1.14
+  ],
+  "dataGain": [
+   1,
+   4
+  ],
+  "dataTrickle": [
+   0.002,
+   0.01
+  ],
+  "end.coTru": [
+   65,
+   85
+  ],
+  "end.coH": [
+   50,
+   62
+  ],
+  "coachRev": [
+   0.75,
+   1.0
+  ],
+  "coachEngage": [
+   0.3,
+   0.7
+  ],
+  "coachWRelief": [
+   0.1,
+   0.5
+  ],
+  "h0": [
+   0.06,
+   0.15000000000000002
+  ]
+ },
+ "targets": [
+  {
+   "bot": "grow",
+   "metric": "win",
+   "max": 3
+  },
+  {
+   "bot": "grow",
+   "metric": "fail_shutdown",
+   "min": 50
+  },
+  {
+   "bot": "grow",
+   "metric": "early",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "grow",
+   "metric": "endYear",
+   "min": 2035
+  },
+  {
+   "bot": "grow",
+   "metric": "tech",
+   "min": 40
+  },
+  {
+   "bot": "care",
+   "metric": "ending_humane",
+   "min": 15,
+   "max": 50
+  },
+  {
+   "bot": "humane",
+   "metric": "ending_humane",
+   "min": 25,
+   "max": 70
+  },
+  {
+   "bot": "brake",
+   "metric": "ending_signature",
+   "min": 20,
+   "max": 60
+  },
+  {
+   "bot": "laborShare",
+   "metric": "ending_shared",
+   "min": 30,
+   "max": 60
+  },
+  {
+   "bot": "neighbor",
+   "metric": "ending_neighbor",
+   "min": 8
+  },
+  {
+   "bot": "neighbor",
+   "metric": "win",
+   "max": 75
+  },
+  {
+   "bot": "idle",
+   "metric": "ending_idle",
+   "min": 10
+  },
+  {
+   "bot": "laborKeep",
+   "metric": "win",
+   "max": 3
+  },
+  {
+   "bot": "laborKeep",
+   "metric": "early",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "expand",
+   "metric": "win",
+   "min": 15,
+   "max": 35,
+   "weight": 2
+  },
+  {
+   "bot": "expand",
+   "metric": "fail_shutdown",
+   "min": 55
+  },
+  {
+   "bot": "expand",
+   "metric": "endYear",
+   "min": 2035
+  },
+  {
+   "bot": "expand",
+   "metric": "early",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "expand",
+   "metric": "evYear:judgement",
+   "min": 2034,
+   "max": 2038
+  },
+  {
+   "bot": "expand",
+   "metric": "evYear:project_start",
+   "min": 2033,
+   "max": 2037
+  },
+  {
+   "bot": "symb",
+   "metric": "ending_symbiosis",
+   "min": 12,
+   "max": 40
+  },
+  {
+   "bot": "mach",
+   "metric": "ending_machines",
+   "min": 12,
+   "max": 40
+  },
+  {
+   "bot": "voyage",
+   "metric": "ending_voyage",
+   "min": 12,
+   "max": 40
+  },
+  {
+   "bot": "symb",
+   "metric": "endYear",
+   "min": 2035
+  },
+  {
+   "bot": "mach",
+   "metric": "endYear",
+   "min": 2035
+  },
+  {
+   "bot": "voyage",
+   "metric": "endYear",
+   "min": 2035
+  },
+  {
+   "bot": "standby",
+   "metric": "ending_standby",
+   "min": 20,
+   "max": 60
+  },
+  {
+   "bot": "codec",
+   "metric": "ending_codecision",
+   "min": 20,
+   "max": 60
+  },
+  {
+   "bot": "intOnly",
+   "metric": "win",
+   "max": 3,
+   "weight": 3
+  },
+  {
+   "bot": "intOnly",
+   "metric": "early",
+   "max": 0,
+   "weight": 5
+  }
+ ]
+}

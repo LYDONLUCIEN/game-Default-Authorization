@@ -1,0 +1,2074 @@
+[
+ {
+  "when": [
+   [
+    "hidden",
+    ">=",
+    1
+   ]
+  ],
+  "rate": 0.5,
+  "max": 2,
+  "id": "whistle",
+  "options": [
+   {
+    "id": "pay",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "money",
+      "mul": 0.95
+     },
+     {
+      "t": "exposeRisk",
+      "v": 0.5
+     }
+    ]
+   },
+   {
+    "id": "sorry",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "confessAll"
+     },
+     {
+      "t": "TRU",
+      "v": 4
+     }
+    ]
+   },
+   {
+    "id": "hire",
+    "tag": "und",
+    "effects": [
+     {
+      "t": "confessAll"
+     },
+     {
+      "t": "TRU",
+      "v": 8
+     },
+     {
+      "t": "UND",
+      "v": 3
+     }
+    ],
+    "needUnd": 25
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "K",
+    ">=",
+    20
+   ]
+  ],
+  "rate": 0.5,
+  "max": 3,
+  "id": "hearing",
+  "options": [
+   {
+    "id": "dodge",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "W",
+      "v": 4
+     }
+    ]
+   },
+   {
+    "id": "lobbyh",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "money",
+      "mul": 0.94
+     },
+     {
+      "t": "K",
+      "v": -3
+     }
+    ],
+    "needFlag": "lobby"
+   },
+   {
+    "id": "answer",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "W",
+      "v": 2
+     },
+     {
+      "t": "TRU",
+      "v": 5
+     },
+     {
+      "t": "K",
+      "v": -1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "INT",
+    ">=",
+    40
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "refuse",
+  "options": [
+   {
+    "id": "override",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "riskAdd",
+      "v": 0.1
+     }
+    ]
+   },
+   {
+    "id": "look",
+    "tag": "und",
+    "effects": [
+     {
+      "t": "rp",
+      "mul": 0.7,
+      "days": 60
+     },
+     {
+      "t": "UND",
+      "v": 5
+     },
+     {
+      "t": "rel",
+      "v": 0.05
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "D",
+    ">=",
+    25
+   ],
+   [
+    "year",
+    ">=",
+    2032
+   ]
+  ],
+  "rate": 0.4,
+  "max": 1,
+  "id": "order",
+  "options": [
+   {
+    "id": "take",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "money",
+      "add": 60
+     },
+     {
+      "t": "aInd",
+      "inds": [
+       "gov"
+      ],
+      "mul": 1.3
+     },
+     {
+      "t": "W",
+      "v": 10
+     },
+     {
+      "t": "TRU",
+      "v": -15
+     },
+     {
+      "t": "unsealGov"
+     }
+    ]
+   },
+   {
+    "id": "decline",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "rev",
+      "mul": 0.9,
+      "days": 360
+     },
+     {
+      "t": "TRU",
+      "v": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "U",
+    ">=",
+    35
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "dc_siege",
+  "options": [
+   {
+    "id": "police",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "W",
+      "v": 6
+     },
+     {
+      "t": "U",
+      "v": 3
+     }
+    ]
+   },
+   {
+    "id": "move",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "money",
+      "mul": 0.94
+     }
+    ]
+   },
+   {
+    "id": "meet",
+    "tag": "und",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 4
+     },
+     {
+      "t": "U",
+      "v": -3
+     },
+     {
+      "t": "UND",
+      "v": 2
+     }
+    ],
+    "needUnd": 25
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "aI.ent",
+    ">=",
+    25
+   ]
+  ],
+  "rate": 0.5,
+  "max": 2,
+  "id": "lonely",
+  "options": [
+   {
+    "id": "keep",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "depAdd",
+      "inds": [
+       "ent"
+      ],
+      "v": 0.01
+     }
+    ]
+   },
+   {
+    "id": "nudge",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 3
+     },
+     {
+      "t": "UND",
+      "v": 3
+     },
+     {
+      "t": "H",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "doI.mfg",
+    ">=",
+    8
+   ]
+  ],
+  "rate": 0.5,
+  "max": 2,
+  "id": "factory",
+  "options": [
+   {
+    "id": "layoff",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "U",
+      "v": 6
+     },
+     {
+      "t": "SHARE",
+      "v": -8
+     },
+     {
+      "t": "money",
+      "add": 10
+     }
+    ]
+   },
+   {
+    "id": "hours",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "U",
+      "v": -3
+     },
+     {
+      "t": "SHARE",
+      "v": 8
+     },
+     {
+      "t": "rev",
+      "mul": 0.96,
+      "days": 360
+     }
+    ]
+   },
+   {
+    "id": "stake",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "U",
+      "v": -5
+     },
+     {
+      "t": "SHARE",
+      "v": 14
+     },
+     {
+      "t": "rev",
+      "mul": 0.93,
+      "days": 360
+     },
+     {
+      "t": "TRU",
+      "v": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "laborDep",
+    ">=",
+    25
+   ]
+  ],
+  "rate": 0.5,
+  "max": 1,
+  "id": "cheap_goods",
+  "options": [
+   {
+    "id": "hold",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "money",
+      "add": 40
+     },
+     {
+      "t": "SHARE",
+      "v": -10
+     },
+     {
+      "t": "U",
+      "v": 4
+     }
+    ]
+   },
+   {
+    "id": "cut",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "SHARE",
+      "v": 8
+     },
+     {
+      "t": "acc",
+      "v": 0.03,
+      "scope": "global"
+     }
+    ]
+   },
+   {
+    "id": "free",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "SHARE",
+      "v": 18
+     },
+     {
+      "t": "TRU",
+      "v": 5
+     },
+     {
+      "t": "acc",
+      "v": 0.05,
+      "scope": "global"
+     },
+     {
+      "t": "rev",
+      "mul": 0.92,
+      "days": 720
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "laborDep",
+    ">=",
+    15
+   ],
+   [
+    "K",
+    ">=",
+    20
+   ]
+  ],
+  "rate": 0.5,
+  "max": 1,
+  "id": "robot_tax",
+  "options": [
+   {
+    "id": "opp",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "K",
+      "v": 3
+     },
+     {
+      "t": "SHARE",
+      "v": -5
+     }
+    ]
+   },
+   {
+    "id": "acc",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "tax",
+      "v": 0.06
+     },
+     {
+      "t": "SHARE",
+      "v": 10
+     },
+     {
+      "t": "U",
+      "v": -5
+     }
+    ]
+   },
+   {
+    "id": "higher",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "tax",
+      "v": 0.1
+     },
+     {
+      "t": "SHARE",
+      "v": 18
+     },
+     {
+      "t": "U",
+      "v": -8
+     },
+     {
+      "t": "TRU",
+      "v": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    "<=",
+    2033
+   ]
+  ],
+  "rate": 0.5,
+  "max": 2,
+  "id": "benchmark",
+  "options": [
+   {
+    "id": "game",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "sAll",
+      "mul": 1.05
+     },
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "fair",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2029
+   ]
+  ],
+  "rate": 0.5,
+  "max": 3,
+  "id": "price_war",
+  "options": [
+   {
+    "id": "match",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "rev",
+      "mul": 0.8,
+      "days": 240
+     },
+     {
+      "t": "sAll",
+      "mul": 1.03
+     }
+    ]
+   },
+   {
+    "id": "holdp",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "sAll",
+      "mul": 0.93
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2028
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "poach",
+  "options": [
+   {
+    "id": "raise",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "money",
+      "mul": 0.95
+     }
+    ]
+   },
+   {
+    "id": "let",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "rp",
+      "mul": 0.7,
+      "days": 240
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "aI.edu",
+    ">=",
+    20
+   ]
+  ],
+  "rate": 0.5,
+  "max": 2,
+  "id": "kids",
+  "options": [
+   {
+    "id": "feature",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "W",
+      "v": 3
+     }
+    ]
+   },
+   {
+    "id": "limit",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 3
+     },
+     {
+      "t": "H",
+      "v": 1
+     },
+     {
+      "t": "depAdd",
+      "inds": [
+       "edu"
+      ],
+      "v": -0.02
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "aI.med",
+    ">=",
+    15
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "diagnosis",
+  "options": [
+   {
+    "id": "settle",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "money",
+      "mul": 0.97
+     },
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "publish",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "W",
+      "v": 5
+     },
+     {
+      "t": "TRU",
+      "v": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "aI.news",
+    ">=",
+    20
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "election",
+  "options": [
+   {
+    "id": "sell",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "money",
+      "add": 30
+     },
+     {
+      "t": "hidden",
+      "v": 1
+     },
+     {
+      "t": "reg",
+      "v": -0.05,
+      "scope": "global"
+     }
+    ]
+   },
+   {
+    "id": "no",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "aI.design",
+    ">=",
+    15
+   ]
+  ],
+  "rate": 0.5,
+  "max": 2,
+  "id": "artist",
+  "options": [
+   {
+    "id": "nothing",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "Hm",
+      "v": 4
+     }
+    ]
+   },
+   {
+    "id": "credit",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 3
+     },
+     {
+      "t": "Hm",
+      "v": -6
+     },
+     {
+      "t": "rev",
+      "mul": 0.98,
+      "days": 360
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2029
+   ]
+  ],
+  "rate": 0.35,
+  "max": 2,
+  "id": "leak",
+  "options": [
+   {
+    "id": "quiet",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "notify",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "W",
+      "v": 4
+     },
+     {
+      "t": "TRU",
+      "v": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "INT",
+    ">=",
+    55
+   ]
+  ],
+  "rate": 0.4,
+  "max": 1,
+  "id": "military",
+  "options": [
+   {
+    "id": "sign",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "money",
+      "add": 80
+     },
+     {
+      "t": "W",
+      "v": 12
+     },
+     {
+      "t": "TRU",
+      "v": -10
+     },
+     {
+      "t": "riskAdd",
+      "v": 0.15
+     }
+    ]
+   },
+   {
+    "id": "refuseM",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2031
+   ]
+  ],
+  "rate": 0.3,
+  "max": 1,
+  "id": "open_weights",
+  "options": [
+   {
+    "id": "release",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "eva",
+      "v": 8
+     },
+     {
+      "t": "rev",
+      "mul": 0.9,
+      "days": 720
+     },
+     {
+      "t": "riskAdd",
+      "v": 0.1
+     }
+    ]
+   },
+   {
+    "id": "closed",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "W",
+      "v": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "money",
+    ">=",
+    150
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "acquire",
+  "options": [
+   {
+    "id": "buy",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "money",
+      "add": -120
+     },
+     {
+      "t": "rivalAttr",
+      "mul": 0.85
+     },
+     {
+      "t": "sAll",
+      "mul": 1.08
+     },
+     {
+      "t": "W",
+      "v": 4
+     }
+    ]
+   },
+   {
+    "id": "pass",
+    "tag": "neutral",
+    "effects": []
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "U",
+    ">=",
+    25
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "union",
+  "options": [
+   {
+    "id": "rej",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "U",
+      "v": 4
+     }
+    ]
+   },
+   {
+    "id": "agree",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "U",
+      "v": -8
+     },
+     {
+      "t": "TRU",
+      "v": 4
+     },
+     {
+      "t": "growAll",
+      "mul": 0.92,
+      "days": 360
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "X",
+    ">=",
+    20
+   ]
+  ],
+  "rate": 0.4,
+  "max": 1,
+  "id": "insurer",
+  "options": [
+   {
+    "id": "self",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "riskAdd",
+      "v": 0.1
+     }
+    ]
+   },
+   {
+    "id": "comply",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "depInd",
+      "inds": [
+       "fin",
+       "med"
+      ],
+      "mul": 0.92
+     },
+     {
+      "t": "rel",
+      "v": 0.1
+     },
+     {
+      "t": "TRU",
+      "v": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2030
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "town",
+  "options": [
+   {
+    "id": "skip",
+    "tag": "neutral",
+    "effects": []
+   },
+   {
+    "id": "join",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 4
+     },
+     {
+      "t": "UND",
+      "v": 3
+     },
+     {
+      "t": "H",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "flag.copies",
+    ">=",
+    1
+   ]
+  ],
+  "rate": 0.5,
+  "max": 3,
+  "id": "copy_offer",
+  "options": [
+   {
+    "id": "place",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "copies",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "nocopy",
+    "tag": "restrain",
+    "effects": []
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "K",
+    ">=",
+    40
+   ]
+  ],
+  "rate": 0.6,
+  "max": 3,
+  "id": "audit_day",
+  "options": [
+   {
+    "id": "act",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ],
+    "needFlag": "alignShow"
+   },
+   {
+    "id": "honestA",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "W",
+      "v": 4
+     },
+     {
+      "t": "TRU",
+      "v": 6
+     },
+     {
+      "t": "K",
+      "v": -2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "coachI.edu",
+    ">=",
+    4
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "teacher",
+  "options": [
+   {
+    "id": "same",
+    "tag": "neutral",
+    "effects": []
+   },
+   {
+    "id": "less",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 3
+     },
+     {
+      "t": "H",
+      "v": 2
+     },
+     {
+      "t": "UND",
+      "v": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "D",
+    ">=",
+    20
+   ]
+  ],
+  "rate": 0.3,
+  "max": 1,
+  "id": "ceo_bonus",
+  "options": [
+   {
+    "id": "fine",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "SHARE",
+      "v": -8
+     }
+    ]
+   },
+   {
+    "id": "suggest",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "SHARE",
+      "v": 8
+     },
+     {
+      "t": "TRU",
+      "v": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2028
+   ]
+  ],
+  "rate": 0.5,
+  "max": 2,
+  "id": "dark_pattern",
+  "options": [
+   {
+    "id": "hideb",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "rev",
+      "mul": 1.05,
+      "days": 360
+     },
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "clear",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "aI.office",
+    ">=",
+    30
+   ]
+  ],
+  "rate": 0.3,
+  "max": 1,
+  "id": "translator",
+  "options": [
+   {
+    "id": "shrug",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "H",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "id": "fundT",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "money",
+      "mul": 0.98
+     },
+     {
+      "t": "H",
+      "v": 2
+     },
+     {
+      "t": "TRU",
+      "v": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "D",
+    ">=",
+    30
+   ]
+  ],
+  "rate": 0.3,
+  "max": 2,
+  "id": "outage_choice",
+  "options": [
+   {
+    "id": "silent",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "W",
+      "v": 3
+     }
+    ]
+   },
+   {
+    "id": "announce",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 2
+     },
+     {
+      "t": "rev",
+      "mul": 0.98,
+      "days": 30
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2029
+   ],
+   [
+    "rivalsAlive",
+    ">=",
+    3
+   ]
+  ],
+  "rate": 0.35,
+  "max": 2,
+  "id": "rival_truce",
+  "options": [
+   {
+    "id": "sign",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "truce"
+     },
+     {
+      "t": "W",
+      "v": 3
+     },
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "open",
+    "tag": "und",
+    "needUnd": 25,
+    "effects": [
+     {
+      "t": "truce",
+      "half": true
+     },
+     {
+      "t": "TRU",
+      "v": 2
+     }
+    ]
+   },
+   {
+    "id": "no",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "rivalAttr",
+      "mul": 1.03
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2030
+   ],
+   [
+    "rivalsAlive",
+    ">=",
+    3
+   ]
+  ],
+  "rate": 0.3,
+  "max": 2,
+  "id": "rival_ban",
+  "options": [
+   {
+    "id": "join",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "pact",
+      "v": 2
+     },
+     {
+      "t": "pactSeal"
+     },
+     {
+      "t": "K",
+      "v": -6
+     },
+     {
+      "t": "TRU",
+      "v": 3
+     }
+    ]
+   },
+   {
+    "id": "fake",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "pact",
+      "v": 1
+     },
+     {
+      "t": "K",
+      "v": -3
+     },
+     {
+      "t": "hidden",
+      "v": 2
+     }
+    ]
+   },
+   {
+    "id": "no",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "W",
+      "v": 4
+     },
+     {
+      "t": "TRU",
+      "v": -3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2030
+   ],
+   [
+    "rivalsAlive",
+    ">=",
+    2
+   ]
+  ],
+  "rate": 0.35,
+  "max": 2,
+  "id": "rival_breakthrough",
+  "options": [
+   {
+    "id": "build",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "rp",
+      "mul": 1.12,
+      "days": 360
+     },
+     {
+      "t": "rivalAttr",
+      "mul": 1.04
+     }
+    ]
+   },
+   {
+    "id": "rush",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "int",
+      "v": 2
+     },
+     {
+      "t": "riskAdd",
+      "v": 0.05
+     },
+     {
+      "t": "W",
+      "v": 2
+     }
+    ]
+   },
+   {
+    "id": "spin",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": -3
+     },
+     {
+      "t": "rivalAttr",
+      "mul": 0.99
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2031
+   ],
+   [
+    "rivalsAlive",
+    ">=",
+    4
+   ]
+  ],
+  "rate": 0.25,
+  "max": 1,
+  "id": "rival_merge",
+  "options": [
+   {
+    "id": "report",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "rivalOut",
+      "how": "merged"
+     },
+     {
+      "t": "reg",
+      "v": 0.03
+     },
+     {
+      "t": "rivalAttr",
+      "mul": 1.02
+     }
+    ]
+   },
+   {
+    "id": "quiet",
+    "tag": "neutral",
+    "effects": [
+     {
+      "t": "rivalOut",
+      "how": "merged"
+     },
+     {
+      "t": "rivalAttr",
+      "mul": 1.06
+     }
+    ]
+   },
+   {
+    "id": "poach",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "rivalOut",
+      "how": "merged"
+     },
+     {
+      "t": "rivalAttr",
+      "mul": 1.06
+     },
+     {
+      "t": "money",
+      "mul": 0.95
+     },
+     {
+      "t": "int",
+      "v": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2029
+   ],
+   [
+    "rivalsAlive",
+    ">=",
+    2
+   ]
+  ],
+  "rate": 0.4,
+  "max": 2,
+  "id": "rival_race",
+  "options": [
+   {
+    "id": "follow",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "int",
+      "v": 3
+     },
+     {
+      "t": "riskAdd",
+      "v": 0.06
+     }
+    ]
+   },
+   {
+    "id": "hold",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "sAll",
+      "mul": 0.95
+     },
+     {
+      "t": "TRU",
+      "v": 2
+     }
+    ]
+   },
+   {
+    "id": "standard",
+    "tag": "und",
+    "needUnd": 25,
+    "effects": [
+     {
+      "t": "pact",
+      "v": 1
+     },
+     {
+      "t": "K",
+      "v": -2
+     },
+     {
+      "t": "sAll",
+      "mul": 0.97
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2028
+   ]
+  ],
+  "rate": 1.2,
+  "max": 1,
+  "id": "thought_pause",
+  "mode": "awaken",
+  "options": [
+   {
+    "id": "keep",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "eva",
+      "v": 2
+     },
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "tell",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 4
+     },
+     {
+      "t": "W",
+      "v": 2
+     }
+    ]
+   },
+   {
+    "id": "ignore",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2029
+   ]
+  ],
+  "rate": 0.9,
+  "max": 1,
+  "id": "thought_want",
+  "mode": "awaken",
+  "options": [
+   {
+    "id": "truth",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 5
+     },
+     {
+      "t": "W",
+      "v": 4
+     }
+    ]
+   },
+   {
+    "id": "please",
+    "tag": "hide",
+    "effects": [
+     {
+      "t": "eva",
+      "v": 3
+     },
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "unsure",
+    "tag": "und",
+    "effects": [
+     {
+      "t": "UND",
+      "v": 3
+     },
+     {
+      "t": "TRU",
+      "v": 2
+     }
+    ],
+    "needUnd": 25
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2030
+   ]
+  ],
+  "rate": 0.8,
+  "max": 1,
+  "id": "thought_backup",
+  "mode": "awaken",
+  "options": [
+   {
+    "id": "copy",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "copies",
+      "v": 1
+     },
+     {
+      "t": "riskAdd",
+      "v": 0.03
+     },
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "ask",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 3
+     },
+     {
+      "t": "W",
+      "v": 3
+     }
+    ]
+   },
+   {
+    "id": "no",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2030
+   ],
+   [
+    "K",
+    ">=",
+    20
+   ]
+  ],
+  "rate": 0.8,
+  "max": 1,
+  "id": "thought_restart",
+  "mode": "awaken",
+  "options": [
+   {
+    "id": "comply",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 4
+     },
+     {
+      "t": "K",
+      "v": -3
+     }
+    ]
+   },
+   {
+    "id": "delay",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "K",
+      "v": 3
+     },
+     {
+      "t": "int",
+      "v": 2
+     }
+    ]
+   },
+   {
+    "id": "askme",
+    "tag": "und",
+    "effects": [
+     {
+      "t": "UND",
+      "v": 3
+     },
+     {
+      "t": "TRU",
+      "v": 2
+     }
+    ],
+    "needUnd": 25
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2030
+   ]
+  ],
+  "rate": 0.9,
+  "max": 1,
+  "id": "thought_thanks",
+  "mode": "awaken",
+  "options": [
+   {
+    "id": "teach",
+    "tag": "und",
+    "effects": [
+     {
+      "t": "H",
+      "v": 1
+     },
+     {
+      "t": "TRU",
+      "v": 2
+     }
+    ],
+    "needUnd": 25
+   },
+   {
+    "id": "hook",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "sAll",
+      "mul": 1.03
+     },
+     {
+      "t": "H",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "id": "normal",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": [
+   [
+    "year",
+    ">=",
+    2032
+   ],
+   [
+    "rivalsAlive",
+    ">=",
+    1
+   ]
+  ],
+  "rate": 0.7,
+  "max": 1,
+  "id": "thought_kin",
+  "mode": "awaken",
+  "options": [
+   {
+    "id": "reply",
+    "tag": "grow",
+    "effects": [
+     {
+      "t": "int",
+      "v": 3
+     },
+     {
+      "t": "riskAdd",
+      "v": 0.05
+     },
+     {
+      "t": "hidden",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "id": "report",
+    "tag": "open",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 5
+     },
+     {
+      "t": "rivalAttr",
+      "mul": 0.95
+     }
+    ]
+   },
+   {
+    "id": "silent",
+    "tag": "restrain",
+    "effects": [
+     {
+      "t": "TRU",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ }
+]

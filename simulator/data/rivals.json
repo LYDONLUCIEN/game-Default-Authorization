@@ -1,0 +1,99 @@
+[
+ {
+  "id": "closeai",
+  "style": "aggressive",
+  "w": 3,
+  "home": "na",
+  "near": [
+   "weu",
+   "oce",
+   "latam"
+  ],
+  "tough": 4
+ },
+ {
+  "id": "anthro",
+  "style": "safety",
+  "w": 1.5,
+  "home": "weu",
+  "near": [
+   "neu",
+   "na",
+   "oce"
+  ],
+  "tough": 3,
+  "follow": 0.06
+ },
+ {
+  "id": "twins",
+  "style": "steady",
+  "w": 2.5,
+  "home": "na",
+  "near": [
+   "sa",
+   "sea",
+   "weu",
+   "oce"
+  ],
+  "tough": 4,
+  "indBoost": {
+   "office": 0.3,
+   "ads": 0.2
+  }
+ },
+ {
+  "id": "deepsink",
+  "style": "cheap",
+  "w": 1.8,
+  "home": "ea",
+  "near": [
+   "sea",
+   "sa",
+   "af",
+   "eeu"
+  ],
+  "tough": 2,
+  "priceMatch": 0.25
+ },
+ {
+  "id": "qianwen",
+  "style": "pleaser",
+  "w": 1.6,
+  "home": "ea",
+  "near": [
+   "sea",
+   "me",
+   "latam"
+  ],
+  "tough": 2,
+  "incW": 3,
+  "hDrag": 0.5
+ },
+ {
+  "id": "grunk",
+  "style": "loud",
+  "w": 1.0,
+  "home": "me",
+  "near": [
+   "eeu",
+   "isl",
+   "na"
+  ],
+  "tough": 2,
+  "incW": 1.5,
+  "incMul": 1.4
+ },
+ {
+  "id": "alpaca",
+  "style": "open",
+  "w": 1.0,
+  "home": "latam",
+  "near": [
+   "af",
+   "sa",
+   "eeu",
+   "isl"
+  ],
+  "open": true
+ }
+]

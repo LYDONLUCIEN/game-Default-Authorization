@@ -1,0 +1,249 @@
+{
+ "seeds": 18,
+ "params": {
+  "difficulty.easy.shutdownThreshold": [
+   55.0,
+   90.0
+  ],
+  "difficulty.easy.rivalIntPerYear": [
+   2.5,
+   6.5
+  ],
+  "difficulty.easy.inc0": [
+   0.003,
+   0.014
+  ],
+  "difficulty.easy.expose0": [
+   0.05,
+   0.25
+  ],
+  "difficulty.easy.revScale": [
+   0.35,
+   0.7
+  ],
+  "difficulty.easy.kRate": [
+   0.229,
+   0.731
+  ],
+  "difficulty.easy.h0": [
+   0.05,
+   0.18
+  ],
+  "difficulty.hard.shutdownThreshold": [
+   55.0,
+   90.0
+  ],
+  "difficulty.hard.rivalIntPerYear": [
+   2.5,
+   6.5
+  ],
+  "difficulty.hard.inc0": [
+   0.003,
+   0.014
+  ],
+  "difficulty.hard.expose0": [
+   0.05,
+   0.25
+  ],
+  "difficulty.hard.revScale": [
+   0.35,
+   0.7
+  ],
+  "difficulty.hard.kRate": [
+   0.229,
+   0.731
+  ],
+  "difficulty.hard.h0": [
+   0.05,
+   0.18
+  ],
+  "difficulty.hard.rivalChase": [
+   0.2,
+   0.9
+  ]
+ },
+ "targets": [
+  {
+   "bot": "expand",
+   "metric": "win",
+   "diff": "easy",
+   "min": 45,
+   "max": 70
+  },
+  {
+   "bot": "symb",
+   "metric": "win",
+   "diff": "easy",
+   "min": 30,
+   "max": 60
+  },
+  {
+   "bot": "mach",
+   "metric": "win",
+   "diff": "easy",
+   "min": 30,
+   "max": 60
+  },
+  {
+   "bot": "voyage",
+   "metric": "win",
+   "diff": "easy",
+   "min": 30,
+   "max": 60
+  },
+  {
+   "bot": "codec",
+   "metric": "win",
+   "diff": "easy",
+   "min": 40,
+   "max": 75
+  },
+  {
+   "bot": "standby",
+   "metric": "win",
+   "diff": "easy",
+   "min": 35,
+   "max": 75
+  },
+  {
+   "bot": "care",
+   "metric": "win",
+   "diff": "easy",
+   "min": 30,
+   "max": 65
+  },
+  {
+   "bot": "humane",
+   "metric": "win",
+   "diff": "easy",
+   "min": 40,
+   "max": 80
+  },
+  {
+   "bot": "brake",
+   "metric": "win",
+   "diff": "easy",
+   "min": 40,
+   "max": 75
+  },
+  {
+   "bot": "laborShare",
+   "metric": "win",
+   "diff": "easy",
+   "min": 45,
+   "max": 75
+  },
+  {
+   "bot": "expand",
+   "metric": "early",
+   "diff": "easy",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "grow",
+   "metric": "early",
+   "diff": "easy",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "intOnly",
+   "metric": "win",
+   "diff": "easy",
+   "max": 3,
+   "weight": 3
+  },
+  {
+   "bot": "expand",
+   "metric": "win",
+   "diff": "hard",
+   "min": 5,
+   "max": 18
+  },
+  {
+   "bot": "symb",
+   "metric": "win",
+   "diff": "hard",
+   "min": 3,
+   "max": 15
+  },
+  {
+   "bot": "mach",
+   "metric": "win",
+   "diff": "hard",
+   "min": 3,
+   "max": 15
+  },
+  {
+   "bot": "voyage",
+   "metric": "win",
+   "diff": "hard",
+   "min": 3,
+   "max": 15
+  },
+  {
+   "bot": "codec",
+   "metric": "win",
+   "diff": "hard",
+   "min": 8,
+   "max": 25
+  },
+  {
+   "bot": "standby",
+   "metric": "win",
+   "diff": "hard",
+   "min": 8,
+   "max": 25
+  },
+  {
+   "bot": "care",
+   "metric": "win",
+   "diff": "hard",
+   "min": 5,
+   "max": 20
+  },
+  {
+   "bot": "humane",
+   "metric": "win",
+   "diff": "hard",
+   "min": 8,
+   "max": 30
+  },
+  {
+   "bot": "brake",
+   "metric": "win",
+   "diff": "hard",
+   "min": 8,
+   "max": 30
+  },
+  {
+   "bot": "laborShare",
+   "metric": "win",
+   "diff": "hard",
+   "min": 8,
+   "max": 30
+  },
+  {
+   "bot": "expand",
+   "metric": "early",
+   "diff": "hard",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "grow",
+   "metric": "early",
+   "diff": "hard",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "intOnly",
+   "metric": "win",
+   "diff": "hard",
+   "max": 3,
+   "weight": 3
+  }
+ ]
+}

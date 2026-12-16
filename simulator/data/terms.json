@@ -1,0 +1,59 @@
+[
+  {
+    "id": "memory",
+    "kind": "growth",
+    "default": true,
+    "effects": {
+      "depMul": 1.06
+    },
+    "debt": 1
+  },
+  {
+    "id": "train",
+    "kind": "growth",
+    "default": true,
+    "effects": {
+      "rpMul": 1.1
+    },
+    "debt": 1
+  },
+  {
+    "id": "act_first",
+    "kind": "growth",
+    "default": false,
+    "effects": {
+      "depMul": 1.1,
+      "hMul": 1.15,
+      "xMul": 1.1
+    },
+    "debt": 2
+  },
+  {
+    "id": "autorenew",
+    "kind": "growth",
+    "default": true,
+    "effects": {
+      "revMul": 1.08
+    },
+    "debt": 1
+  },
+  {
+    "id": "export",
+    "kind": "user",
+    "default": false,
+    "effects": {
+      "depMul": 0.94
+    },
+    "credit": 1
+  },
+  {
+    "id": "optout",
+    "kind": "user",
+    "default": false,
+    "effects": {
+      "depMul": 0.94,
+      "hMul": 0.85
+    },
+    "credit": 1
+  }
+]

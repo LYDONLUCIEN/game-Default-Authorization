@@ -1,0 +1,30 @@
+{
+  "closeai": {
+    "name": "CloseAI",
+    "desc": "The market leader; ships new versions constantly."
+  },
+  "anthro": {
+    "name": "Anthropomorphic",
+    "desc": "Safety-minded and slower-growing; the most likely to follow a seal."
+  },
+  "twins": {
+    "name": "Twins",
+    "desc": "A big-tech subsidiary with its own office and search ecosystem."
+  },
+  "deepsink": {
+    "name": "DeepSink",
+    "desc": "Known for low prices; starts price wars often."
+  },
+  "qianwen": {
+    "name": "YesMan",
+    "desc": "Says yes to everything; sticky users, frequent incidents."
+  },
+  "grunk": {
+    "name": "Grunk",
+    "desc": "Outspoken; a regular source of public controversy."
+  },
+  "alpaca": {
+    "name": "Alpaca Labs",
+    "desc": "Open-source model; cannot be shut down."
+  }
+}

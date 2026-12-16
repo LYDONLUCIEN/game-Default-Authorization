@@ -1,0 +1,35 @@
+[
+  {
+    "id": "store",
+    "attrs": {
+      "int": 15,
+      "spr": 35,
+      "eva": 10
+    },
+    "money": 30,
+    "computeMul": 1.0,
+    "mvp": true
+  },
+  {
+    "id": "olympus",
+    "attrs": {
+      "int": 35,
+      "spr": 10,
+      "eva": 5
+    },
+    "money": 80,
+    "computeMul": 2.0,
+    "mvp": false
+  },
+  {
+    "id": "river",
+    "attrs": {
+      "int": 20,
+      "spr": 5,
+      "eva": 35
+    },
+    "money": 50,
+    "computeMul": 1.0,
+    "mvp": false
+  }
+]

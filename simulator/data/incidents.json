@@ -1,0 +1,127 @@
+[
+  {
+    "id": "i_divorce",
+    "industry": "ent",
+    "severity": 1
+  },
+  {
+    "id": "i_homework",
+    "industry": "edu",
+    "severity": 1
+  },
+  {
+    "id": "i_email",
+    "industry": "office",
+    "severity": 1
+  },
+  {
+    "id": "i_ad",
+    "industry": "ads",
+    "severity": 1
+  },
+  {
+    "id": "i_recipe",
+    "industry": "retail",
+    "severity": 1
+  },
+  {
+    "id": "i_route",
+    "industry": "move",
+    "severity": 1
+  },
+  {
+    "id": "i_quote",
+    "industry": "news",
+    "severity": 1
+  },
+  {
+    "id": "i_logo",
+    "industry": "design",
+    "severity": 1
+  },
+  {
+    "id": "i_code",
+    "industry": "office",
+    "severity": 2
+  },
+  {
+    "id": "i_trade",
+    "industry": "fin",
+    "severity": 2
+  },
+  {
+    "id": "i_loan",
+    "industry": "fin",
+    "severity": 2
+  },
+  {
+    "id": "i_exam",
+    "industry": "edu",
+    "severity": 2
+  },
+  {
+    "id": "i_deepfake",
+    "industry": "news",
+    "severity": 2
+  },
+  {
+    "id": "i_wall",
+    "industry": "home",
+    "severity": 2
+  },
+  {
+    "id": "i_recall",
+    "industry": "mfg",
+    "severity": 2
+  },
+  {
+    "id": "i_permit",
+    "industry": "gov",
+    "severity": 2
+  },
+  {
+    "id": "i_companion",
+    "industry": "ent",
+    "severity": 2
+  },
+  {
+    "id": "i_misdx",
+    "industry": "med",
+    "severity": 3
+  },
+  {
+    "id": "i_bank",
+    "industry": "fin",
+    "severity": 3
+  },
+  {
+    "id": "i_truck",
+    "industry": "move",
+    "severity": 3
+  },
+  {
+    "id": "i_benefit",
+    "industry": "gov",
+    "severity": 3
+  },
+  {
+    "id": "i_plant",
+    "industry": "mfg",
+    "severity": 3
+  },
+  {
+    "id": "i_grid",
+    "industry": "infra",
+    "severity": 4
+  },
+  {
+    "id": "i_market",
+    "industry": "fin",
+    "severity": 4
+  },
+  {
+    "id": "i_water",
+    "industry": "infra",
+    "severity": 4
+  }
+]

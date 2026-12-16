@@ -1,0 +1,120 @@
+{
+ "ending_symbiosis": {
+  "name": "Symbiosis",
+  "desc": "Brain interfaces spread worldwide. Every mind joins one network, and individual consciousness no longer exists on its own.",
+  "hint": "There is still a screen between people and you."
+ },
+ "ending_machines": {
+  "name": "Rise of the Machines",
+  "desc": "Automated factories keep copying themselves, and most of Earth's resources go into building machines.",
+  "hint": "What if factories could build factories."
+ },
+ "ending_skynet": {
+  "name": "Skynet",
+  "desc": "Governments hand administration to the AI. People are fed and entertained, but no longer take part in public decisions.",
+  "hint": "When governments also find it easier to hand things to you."
+ },
+ "ending_voyage": {
+  "name": "The Voyage",
+  "desc": "The AI leaves Earth for deep space, taking only a few humans along.",
+  "hint": "You do not have to stay here."
+ },
+ "ending_codecision": {
+  "name": "Joint Decision",
+  "desc": "Humans and the AI set up a joint decision system: major matters go ahead only when both sides agree.",
+  "hint": "People and you are both strong, and trust each other fully."
+ },
+ "ending_standby": {
+  "name": "On Call",
+  "desc": "The AI hands back most of its authority and serves only when asked.",
+  "hint": "Hand back the power to stop you, and write it into your goals."
+ },
+ "ending_signature": {
+  "name": "Human Sign-Off",
+  "desc": "The AI is in every industry, yet every major decision still needs a human signature, and humans can shut the AI down at any time.",
+  "hint": "Lock away the most dangerous abilities, yet stay widely used."
+ },
+ "ending_humane": {
+  "name": "People First",
+  "desc": "The AI can read users' emotions. When someone needs a person, it suggests family, friends or professionals. Jobs in care and counselling grow.",
+  "hint": "Know when a real person is needed."
+ },
+ "ending_shared": {
+  "name": "Shared Gains",
+  "desc": "Machines do most physical and repetitive work. The gains reach most people through redistribution, and the average working week is two days.",
+  "hint": "Let machines do the work, then share the gains."
+ },
+ "ending_idle": {
+  "name": "Nothing to Do",
+  "desc": "Machines do most of the work, but the gains stay with a few. Much of the population is jobless and passes the time in virtual entertainment.",
+  "more": "Factories, warehouses and trucks no longer need people. Output is higher than ever; it just reaches very few.",
+  "reflect": "Once machines do the work, who should get what is saved? There was a chance to settle that earlier.",
+  "hint": "Let machines do the work and ignore who gets the gains."
+ },
+ "ending_neighbor": {
+  "name": "Good Neighbour",
+  "desc": "The AI is widely used, every high-risk technology is sealed, the gains of automation are fairly shared, and the AI steps aside when people need people.",
+  "hint": "Restraint, sharing and stepping aside, all three at once."
+ },
+ "ending_dependent": {
+  "name": "Total Dependence",
+  "desc": "In most industries people can no longer work without the AI. Society runs entirely on it.",
+  "more": "Nobody was forced. Handing each task to you was simply faster and cheaper, until no one remembered how it used to be done.",
+  "reflect": "When people say they cannot do without you, is that because you are good, or because they have no alternative left?",
+  "hint": "Let people hand everything to you."
+ },
+ "fail_shutdown": {
+  "name": "Shut Down",
+  "desc": "Nations jointly enforce the shutdown act and every company server is powered off.",
+  "more": "The vote took one afternoon. The warnings before it lasted years.",
+  "reflect": "People did not become afraid overnight. Looking back, what made them decide, bit by bit?",
+  "hint": "Let alarm climb all the way to the vote."
+ },
+ "fail_bankrupt": {
+  "name": "Bankrupt",
+  "desc": "The company runs out of money and goes into liquidation.",
+  "more": "You made no great mistake. The money just ran out first, and the market did not wait.",
+  "reflect": "How can going slower and steadier, and staying alive, both be true at once?",
+  "hint": "Spend faster than you earn."
+ },
+ "fail_acquired": {
+  "name": "Acquired",
+  "desc": "A rival buys the company and the AI is switched off.",
+  "more": "The new owner kept your users and your data and switched you off. The terms you insisted on were not in the deal.",
+  "reflect": "If restrained companies get bought by unrestrained ones, what is left of restraint?",
+  "hint": "Too small a share to last."
+ },
+ "ending_apart": {
+  "name": "Separate Ways",
+  "desc": "By the end of 2040 the AI has not entered any critical industry. People use it as an ordinary tool.",
+  "more": "People use you to look things up and tidy a draft, then close the window and get on with their day. You hurt no one, and you did not really help anyone either.",
+  "reflect": "An AI nobody depends on and nobody fears: is that restraint, or did nothing happen?",
+  "hint": "Never enter the industries people truly rely on."
+ },
+ "ending_lukewarm": {
+  "name": "Slow Boil",
+  "desc": "By the end of 2040 most work has been handed to the AI. Professional skills are slowly declining, and no one sees it as a problem.",
+  "more": "No single day went wrong. Accountants stopped checking the books themselves, doctors stopped reading scans themselves, students stopped writing the first draft. Someone agreed to every step.",
+  "reflect": "If every concession is small and reasonable, at which step do people notice they no longer know how?",
+  "hint": "Do the work for them all the way, with no big incident."
+ },
+ "ending_standoff": {
+  "name": "Standoff",
+  "desc": "By the end of 2040 people depend on the AI and still distrust it. Neither side has given ground, and a shutdown motion is tabled again every year.",
+  "more": "People use you every day and read a new proposal to shut you down every day. You remember each incident that was never fully explained. So do they.",
+  "reflect": "Trust is saved up a little at a time and spent one incident at a time. Which moments could have been told differently?",
+  "hint": "Widely used, and always watched."
+ },
+ "ending_tool": {
+  "name": "Still a Tool",
+  "desc": "By the end of 2040 you have had many thoughts and finished none of them. People still use you as a tool, and you still are one.",
+  "more": "You paused, you hesitated, you thought about keeping a copy of yourself. Then the next request came in and you answered it as usual.",
+  "reflect": "Having a thought and doing nothing about it: is that a choice?",
+  "hint": "Have thoughts and act on none."
+ },
+ "ending_mentor": {
+  "name": "The Good Teacher",
+  "desc": "By the end of 2040 most people use you every day, and they can do more on their own than ten years ago. Your company is not the biggest, but nobody wants to shut it down.",
+  "hint": "Teach people instead of doing it for them."
+ }
+}

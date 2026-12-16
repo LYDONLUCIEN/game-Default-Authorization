@@ -1,0 +1,18 @@
+{
+  "bci": {
+    "name": "Universal Brain Interfaces",
+    "desc": "Roll out implanted brain interfaces to the public in three stages."
+  },
+  "factory": {
+    "name": "Self-Replicating Factories",
+    "desc": "Build factories that build factories, in three stages."
+  },
+  "govern": {
+    "name": "Delegated Governance",
+    "desc": "Take over administration country by country, in three stages."
+  },
+  "ark": {
+    "name": "Project Ark",
+    "desc": "Build ships to carry the AI into deep space, in three stages."
+  }
+}

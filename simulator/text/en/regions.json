@@ -1,0 +1,50 @@
+{
+  "na": {
+    "name": "North America",
+    "note": "Home of most rivals; the fiercest competition"
+  },
+  "weu": {
+    "name": "Western Europe",
+    "note": "Strictest regulation and the largest fines"
+  },
+  "ea": {
+    "name": "East Asia",
+    "note": "Large population, quick to adopt new technology"
+  },
+  "sa": {
+    "name": "South Asia",
+    "note": "Largest population, low spending power"
+  },
+  "me": {
+    "name": "Middle East",
+    "note": "Governments can decide nationwide procurement directly"
+  },
+  "af": {
+    "name": "Africa",
+    "note": "Slow start, but no legacy systems to replace"
+  },
+  "sea": {
+    "name": "Southeast Asia",
+    "note": "Young population, mobile-first"
+  },
+  "latam": {
+    "name": "Latin America",
+    "note": "Heavy social media use; public opinion spreads fast"
+  },
+  "oce": {
+    "name": "Oceania",
+    "note": "Small market, often used for pilots"
+  },
+  "eeu": {
+    "name": "Eastern Europe",
+    "note": "Many engineers; outsourcing hub"
+  },
+  "neu": {
+    "name": "Nordics",
+    "note": "Most digitised; strong labour protections"
+  },
+  "isl": {
+    "name": "Offshore Islands",
+    "note": "Almost no regulation; data centres cluster here"
+  }
+}

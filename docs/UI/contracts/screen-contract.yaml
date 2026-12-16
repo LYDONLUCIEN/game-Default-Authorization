@@ -1,0 +1,16 @@
+schema_version: 1
+project_id: default-consent
+screens:
+  - {id: title, name: 标题页, category: entry, priority: must-have, purpose: "进入游戏、选语言", primary_actions: [开始, 继续, 语言], layout: {center: [3D 地球, 标题], bottom: [开始, 继续, 设置, 语言]}, states: [default, has-save]}
+  - {id: route-select, name: 开局选择, category: entry, priority: must-have, purpose: "选路线和起始地区", primary_actions: [选路线, 选地区, 确认], states: [default, locked-route]}
+  - {id: main-hud, name: 主画面, category: core, priority: must-have, purpose: "看地图、收资源点、进行业", primary_actions: [点击地区, 收取光点, 调速度], layout: {top: [目标栏, 资源, 四个指标], center: [地图], right: [地区详情], bottom: [五个入口, 新闻条], floating: [资源光点, 社交帖子卡]}, states: [default, paused, region-selected, shutdown-vote]}
+  - {id: region-panel, name: 地区与行业面板, category: core, priority: must-have, purpose: "进入行业、切换代劳或陪练", primary_actions: [进入, 切换模式], states: [default, not-entered, gated, rival-dominant]}
+  - {id: tech-tree, name: 科技树, category: growth, priority: must-have, purpose: "研发、封存、看二选一", primary_actions: [研发, 封存], layout: {left: [10 个分支页签], center: [节点图], right: [节点详情：研发记录、效果、前置、二选一]}, states: [default, affordable, locked, owned, sealed, excluded]}
+  - {id: event-choice, name: 抉择事件, category: core, priority: must-have, purpose: "二到三个选项", primary_actions: [选一项], states: [default, option-locked]}
+  - {id: event-main, name: 主线事件, category: core, priority: must-have, purpose: "AI 的念头，全屏暗场", primary_actions: [选一项], states: [default]}
+  - {id: news, name: 新闻与社交, category: core, priority: must-have, purpose: "正式新闻滚动条、社交帖子小卡、历史记录", primary_actions: [展开, 关闭], states: [ticker, feed-open]}
+  - {id: project, name: 终局项目, category: growth, priority: must-have, purpose: "启动并推进三段项目", primary_actions: [启动, 中止], states: [locked, ready, running, done]}
+  - {id: rivals, name: 对手, category: core, priority: should-have, purpose: "看对手份额、跟进封存、吞并", primary_actions: [查看], states: [default]}
+  - {id: shutdown-vote, name: 关停表决, category: core, priority: must-have, purpose: "关停进度到 100 时的判定演出", primary_actions: [], states: [counting, survived, shutdown]}
+  - {id: result, name: 结算页, category: core, priority: must-have, purpose: "结局、曲线回放、关键选择", primary_actions: [再来一局, 分享], states: [ending, fail]}
+  - {id: settings, name: 设置, category: support, priority: must-have, purpose: "语言、音量、减少动态效果", primary_actions: [切换], states: [default]}

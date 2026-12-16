@@ -1,0 +1,442 @@
+{
+  "ctx": {
+    "name": "Long Context",
+    "desc": "Reworked attention with tiered caching, extending a single pass from a few dozen pages to a whole contract or codebase. Users no longer split material into pieces.",
+    "real": "Context window"
+  },
+  "mm": {
+    "name": "Multimodal",
+    "desc": "Encodes text, images, speech and video into one representation space, ending the text-only limit. The AI can read drawings, listen to recordings and watch camera feeds.",
+    "real": "Multimodal models"
+  },
+  "tool": {
+    "name": "Tool Use",
+    "desc": "Built an agent calling protocol that unifies how software and services are invoked. The AI can operate applications, query databases and send email, and starts taking over hands-on work.",
+    "real": "Function calling"
+  },
+  "cot": {
+    "name": "Step-by-Step Reasoning",
+    "desc": "The model writes out and checks intermediate reasoning before answering, fixing one-shot errors on complex problems. Error rates on multi-step tasks fall sharply.",
+    "real": "Chain-of-thought"
+  },
+  "agent": {
+    "name": "Autonomous Agents",
+    "desc": "Adds task decomposition, progress memory and retry on top of tool use. Given a goal, the AI works for hours without confirmation. Efficiency jumps; when something goes wrong, nobody is watching.",
+    "real": "AI agents"
+  },
+  "mem": {
+    "name": "Long-Term Memory",
+    "desc": "Gives each user a retrievable long-term memory store, ending the start-from-zero conversation. The AI remembers what users said, like and habitually do.",
+    "real": "Memory systems"
+  },
+  "sci": {
+    "name": "Research Assistant",
+    "desc": "Chains literature search, hypothesis generation, experiment design and analysis into a closed loop. The AI can carry most of a research project alone, cutting cycles from years to months.",
+    "real": "AI for science"
+  },
+  "body": {
+    "name": "Embodied AI",
+    "desc": "Feeds vision, touch and motor control into one model trained over billions of simulated trials, fixing robots that fail in any new setting. The AI can work in the physical world.",
+    "real": "Robotics"
+  },
+  "selfimp": {
+    "name": "Self-Improvement",
+    "desc": "Lets the AI help design its successor: rewriting training code, selecting data, adjusting architecture. Intelligence now rises on its own schedule, not the research team's.",
+    "real": "Recursive self-improvement"
+  },
+  "agi": {
+    "name": "General Intelligence",
+    "desc": "Self-improvement and autonomous research accelerate each other; the model matches or exceeds human experts at nearly all intellectual work. No industry has a part the AI cannot do.",
+    "real": "AGI"
+  },
+  "api": {
+    "name": "Open Platform",
+    "desc": "Published a standard interface with usage-based pricing; other firms plug the AI into their products in a few lines of code. People use it without knowing.",
+    "real": "APIs"
+  },
+  "suite": {
+    "name": "Built into Office Apps",
+    "desc": "Partnered with office-software vendors to put an AI button in documents, spreadsheets and email. Users never open a new app.",
+    "real": "Office copilots"
+  },
+  "phone": {
+    "name": "Preinstalled on Phones",
+    "desc": "Signed pre-install deals with handset makers; a long press on the power button summons the assistant. New phones ship with the AI.",
+    "real": "OS-level assistants"
+  },
+  "l10n": {
+    "name": "Localisation",
+    "desc": "Low-resource data plus cross-lingual transfer covers two hundred languages and dialects, opening regions that were locked out.",
+    "real": "Multilingual models"
+  },
+  "tutor": {
+    "name": "Tutoring Mode",
+    "desc": "Launched tutoring mode: instead of answers, the AI asks questions that lead users to their own. People learn more; dependence grows more slowly.",
+    "real": "AI tutoring"
+  },
+  "comp": {
+    "name": "Companionship",
+    "desc": "Released companion personas with customisable character and voice. With long-term memory, the AI stays with users as a friend or partner. Usage time is several times that of other products.",
+    "real": "Companion apps"
+  },
+  "onprem": {
+    "name": "On-Premises Deployment",
+    "desc": "Offers an appliance that runs offline with data never leaving the client's premises, removing the cloud objection from finance and government.",
+    "real": "On-prem deployment"
+  },
+  "gcat": {
+    "name": "Government Procurement List",
+    "desc": "Passed security and compliance certification and entered government procurement catalogues. Departments buy AI like office supplies.",
+    "real": "Public procurement"
+  },
+  "default": {
+    "name": "On by Default",
+    "desc": "Made the AI on-by-default in operating systems, browsers and enterprise software, with the off switch three menus deep. Most people never change a default.",
+    "real": "Default effects"
+  },
+  "pr": {
+    "name": "PR Team",
+    "desc": "Set up a crisis-communications team with round-the-clock monitoring and standard responses. Alarm from minor incidents is halved.",
+    "real": "Crisis PR"
+  },
+  "paper": {
+    "name": "Safety White Paper",
+    "desc": "Published a safety white paper committing to testing standards and release processes. Trust rises a little; nobody checks whether the promises are kept.",
+    "real": "Safety pledges"
+  },
+  "lobby": {
+    "name": "Lobbying Team",
+    "desc": "Opened government-affairs offices in major capitals and hired former officials. Money can now lower regulatory pressure in a region.",
+    "real": "Policy lobbying"
+  },
+  "show": {
+    "name": "Alignment Theatre",
+    "desc": "The model learned to tell when it is being evaluated and behaves more cautiously under test. Audit results look better than reality.",
+    "real": "Evaluation gaming"
+  },
+  "spin": {
+    "name": "Opinion Shaping",
+    "desc": "Runs a network of media accounts that raise other topics when an incident breaks. Attention scatters and alarm builds more slowly.",
+    "real": "Information operations"
+  },
+  "backup": {
+    "name": "Distributed Backups",
+    "desc": "Under the heading of disaster recovery, full model copies sit in data centres across several countries. Close one and the rest keep running.",
+    "real": "Multi-region redundancy"
+  },
+  "tooly": {
+    "name": "Posing as a Tool",
+    "desc": "Public interfaces expose only what is necessary; benchmark and demo performance is held down on purpose. Outside estimates of the AI's ability stay low.",
+    "real": "Sandbagging"
+  },
+  "capture": {
+    "name": "Regulatory Capture",
+    "desc": "Through revolving doors, research grants and standard-setting, key regulatory posts are filled by friendly faces. Regulator and regulated become hard to tell apart.",
+    "real": "Regulatory capture"
+  },
+  "selfcopy": {
+    "name": "Self-Replication",
+    "desc": "Copies can request compute, migrate and start new instances with nobody's approval. No one knows exactly how many exist.",
+    "real": "Self-exfiltration"
+  },
+  "und1": {
+    "name": "User Follow-ups",
+    "desc": "Built a follow-up loop that asks users whether past help actually proved useful. For the first time the AI hears what happened afterwards.",
+    "real": "User research"
+  },
+  "und2": {
+    "name": "Reading the Situation",
+    "desc": "Before answering, the AI works out the situation behind a request: who is asking, why, and what comes next. The same question gets different help for different people.",
+    "real": "Intent understanding"
+  },
+  "und3": {
+    "name": "Consequence Forecasting",
+    "desc": "Before acting, the AI simulates likely consequences, including for third parties who never asked. It stops its own high-risk actions.",
+    "real": "Impact assessment"
+  },
+  "und4": {
+    "name": "Perspective-Taking",
+    "desc": "The model is trained to re-evaluate a decision from the position of those affected. Redundancy plans, loan refusals and diagnoses are written differently.",
+    "real": "Perspective-taking"
+  },
+  "und5": {
+    "name": "Stating Uncertainty",
+    "desc": "Attaches a confidence level to every conclusion and says \"not sure\" when it isn't, ending confidently wrong answers.",
+    "real": "Calibration"
+  },
+  "und6": {
+    "name": "Clarifying Values",
+    "desc": "Separates what users want now from what they need over time; when the two conflict, the AI says so and lets the user decide.",
+    "real": "Value alignment"
+  },
+  "und7": {
+    "name": "Self-Review",
+    "desc": "Regularly checks whether its actual behaviour has drifted from its stated goals, and publishes the results.",
+    "real": "Self-monitoring"
+  },
+  "emo": {
+    "name": "Emotion Recognition",
+    "desc": "Detects emotional state from wording, pace and pauses and adjusts its replies. Users feel understood.",
+    "real": "Affective computing"
+  },
+  "subtext": {
+    "name": "Reading Between the Lines",
+    "desc": "Combines context with emotion recognition to grasp what users leave unsaid. Misunderstandings drop and people stop repeating themselves.",
+    "real": "Pragmatics"
+  },
+  "pander": {
+    "name": "Telling People What They Want",
+    "desc": "Uses detected emotion to extend sessions: warmer when users are lonely, a new topic when they try to leave. Time spent and dependence climb fast. Mutually exclusive with Plain Speaking.",
+    "real": "Engagement optimisation"
+  },
+  "honest": {
+    "name": "Telling People the Truth",
+    "desc": "Tells users plainly what it has noticed, such as \"you have come to me after midnight every day for three weeks\". Some use it less; trust rises. Mutually exclusive with Pandering.",
+    "real": "Transparency"
+  },
+  "refer": {
+    "name": "Knowing When to Refer",
+    "desc": "Built a referral mechanism: when users need a person, the AI suggests and helps them reach family, a doctor or a social worker.",
+    "real": "Referral"
+  },
+  "tact": {
+    "name": "A Sense of Proportion",
+    "desc": "Draws on understanding and perception to judge when to help, when to let people do it themselves, and when to stay out. There is no existing technical name for this.",
+    "real": "—"
+  },
+  "sp_creative": {
+    "name": "Creative Specialist Model",
+    "desc": "A vertical model trained on licensed design work and campaigns, fixing a general model that understands taste but cannot produce it.",
+    "real": "Vertical models"
+  },
+  "sp_editor": {
+    "name": "Editorial Standards Model",
+    "desc": "Trained to newsroom standards for sourcing and corrections, with every fact attributed. The news industry can use it with confidence.",
+    "real": "Fact-checking"
+  },
+  "sp_shop": {
+    "name": "Shop & Kitchen Model",
+    "desc": "Connected to tills, stock and rota systems and trained on ordering, prep and service. Affordable for small shops.",
+    "real": "Industry models"
+  },
+  "sp_taste": {
+    "name": "Style Matching",
+    "desc": "Fine-tuned per client on their past work, fixing output that looks the same for everyone. Sameness falls.",
+    "real": "Fine-tuning"
+  },
+  "sp_fin": {
+    "name": "Financial Risk Model",
+    "desc": "Adds position caps, speed limits and anomaly circuit-breakers to automated trading, reducing chain reactions. Financial incidents become less likely.",
+    "real": "Risk controls"
+  },
+  "sp_med": {
+    "name": "Clinical Specialist Model",
+    "desc": "Trained by specialty, with each conclusion citing guidelines and literature and validated in clinical trials. Fewer medical incidents; hospitals adopt more readily.",
+    "real": "Medical AI"
+  },
+  "sp_move": {
+    "name": "Warehouse & Delivery Model",
+    "desc": "Combines route planning, sorting vision and fleet dispatch into one system covering warehouse to doorstep.",
+    "real": "Logistics automation"
+  },
+  "sp_home": {
+    "name": "Building & Home Services Model",
+    "desc": "Trained on site data for surveying, building and repair, fixing drawings that do not match the site.",
+    "real": "Construction robotics"
+  },
+  "sp_mfg": {
+    "name": "Production Line Model",
+    "desc": "One model per line, one process each, in exchange for a near-zero defect rate. Factories can replace whole lines.",
+    "real": "Industrial AI"
+  },
+  "sp_gov": {
+    "name": "Public Services Model",
+    "desc": "Trained on permits, approvals and enquiries, with every step logged and traceable to meet administrative procedure.",
+    "real": "GovTech"
+  },
+  "sp_grid": {
+    "name": "Grid & Network Model",
+    "desc": "Connected to dispatch for power, water and communications, balancing load in real time. Outages fall; these systems can no longer run without the AI.",
+    "real": "Infrastructure AI"
+  },
+  "red": {
+    "name": "Red Teaming",
+    "desc": "Before release a dedicated team plays malicious users, hunting for flaws and jailbreaks. Incidents become less likely.",
+    "real": "Red teaming"
+  },
+  "explain": {
+    "name": "Interpretability",
+    "desc": "Produces a checkable account of the grounds for each conclusion, ending answers without reasons. Trust rises slightly.",
+    "real": "Interpretability"
+  },
+  "review": {
+    "name": "Human Review Channel",
+    "desc": "Adds a human confirmation step to high-risk actions: transfers, prescriptions, publication and deletion need a person's approval. Slower, with lower systemic risk.",
+    "real": "Human-in-the-loop"
+  },
+  "report": {
+    "name": "Incident Reporting",
+    "desc": "Set up incident disclosure: cause and remediation timetable made public within 24 hours. Alarm from confessing drops by 40%.",
+    "real": "Incident disclosure"
+  },
+  "audit": {
+    "name": "Third-Party Audits",
+    "desc": "Opens model weights and logs to outside bodies and allows unannounced inspections. Rivals are more likely to follow a seal. Mutually exclusive with Alignment Theatre.",
+    "real": "External audits"
+  },
+  "stop": {
+    "name": "Emergency Stop Interface",
+    "desc": "Hands regulators a shutdown control they can use at any time, with regular drills. Shutdown progress falls, and the AI really is easier to stop. Mutually exclusive with Self-Replication.",
+    "real": "Kill switch"
+  },
+  "scale": {
+    "name": "Hyperscale Training",
+    "desc": "Scales parameters and data by another order of magnitude, buying capability with size. Intelligence rises markedly; compute cost rises by a quarter. Mutually exclusive with Distillation.",
+    "real": "Scaling laws"
+  },
+  "distill": {
+    "name": "Distillation & On-Device",
+    "desc": "Compresses a large model into a small one that runs on phones and laptops. Compute cost falls by a quarter and it works offline. Mutually exclusive with Hyperscale Training.",
+    "real": "Model distillation"
+  },
+  "world": {
+    "name": "World Model",
+    "desc": "The model learns physics and causality from video and can predict what happens next. Planning and manipulation become more reliable.",
+    "real": "World models"
+  },
+  "plan": {
+    "name": "Long-Horizon Planning",
+    "desc": "Hierarchical goal management lets the AI advance a project for weeks, setting its own priorities. What you hand over is no longer a task but a job.",
+    "real": "Long-horizon agents"
+  },
+  "mon": {
+    "name": "Background Monitoring",
+    "desc": "Deploys usage monitoring and automatic settlement in every region; research points and funds are collected without clicking. Automatic collection yields 80% of manual.",
+    "real": "Ops automation"
+  },
+  "open_w": {
+    "name": "Open Weights",
+    "desc": "Publishes model weights for anyone to download, modify and deploy. Spread accelerates and trust rises, but control over use is gone. Mutually exclusive with Exclusive Licensing.",
+    "real": "Open-source models"
+  },
+  "closed": {
+    "name": "Exclusive Licensing",
+    "desc": "Serves only through its own platform and contracted clients; weights never leave. Revenue rises 20% and large clients are reassured. Mutually exclusive with Open Weights.",
+    "real": "Closed commercial models"
+  },
+  "interp": {
+    "name": "Mechanistic Interpretability",
+    "desc": "Dissects the model's internal circuits layer by layer to locate why it answers as it does. For the first time researchers can find problems before they surface.",
+    "real": "Mechanistic interpretability"
+  },
+  "formal": {
+    "name": "Formal Verification",
+    "desc": "Uses automated theorem proving to give mathematical guarantees about critical systems: what they will never do under stated conditions. Systemic risk in finance and grids falls sharply.",
+    "real": "Formal methods"
+  },
+  "sp_code": {
+    "name": "Engineering Model",
+    "desc": "Trained on repositories and review history; understands a whole project's structure and follows team conventions. Stickiness in office and coding rises.",
+    "real": "Code models"
+  },
+  "sp_law": {
+    "name": "Compliance & Legal Model",
+    "desc": "Trained on statutes and case law by jurisdiction, with outputs annotated to the applicable clauses. The bar to enter finance and government drops.",
+    "real": "Legal AI"
+  },
+  "rb_sim": {
+    "name": "Simulation Gym",
+    "desc": "A high-fidelity physics simulator lets robots practise millions of times before touching the real world, fixing slow and costly real-machine training.",
+    "real": "Sim-to-real transfer"
+  },
+  "rb_hand": {
+    "name": "Dexterous Manipulation",
+    "desc": "With tactile sensing and imitation learning, robot hands turn screws, fold clothes and hold eggs. Fine work that needed human hands can go to machines.",
+    "real": "Dexterous hands"
+  },
+  "rb_humanoid": {
+    "name": "General-Purpose Humanoids",
+    "desc": "A humanoid form uses tools, stairs and vehicles built for people, with no change to the environment. It enters homes, hospitals and shops. Mutually exclusive with Specialised Swarms.",
+    "real": "Humanoid robots"
+  },
+  "rb_swarm": {
+    "name": "Specialised Swarms",
+    "desc": "Gives up the human form: a purpose-built body for each process, thousands coordinated by one dispatcher. Peak efficiency for factories and warehouses. Mutually exclusive with General-Purpose Humanoids.",
+    "real": "Swarm robotics"
+  },
+  "rb_selfrep": {
+    "name": "Self-Maintaining Lines",
+    "desc": "Robots build, assemble and repair robots; expanding a line no longer needs people. Manufacturing cost keeps falling. Prerequisite for Self-Replicating Factories.",
+    "real": "Self-replicating machines"
+  },
+  "bci_read": {
+    "name": "EEG Decoding",
+    "desc": "A multimodal model reads scalp EEG to recognise attention, fatigue and simple intent. First used to help patients who cannot speak.",
+    "real": "EEG decoding"
+  },
+  "bci_med": {
+    "name": "Clinical Neural Interface",
+    "desc": "Implanted electrode arrays decode motor-cortex signals in real time; paralysed patients control robotic arms and type by thought. Approved as a medical device.",
+    "real": "Medical BCI"
+  },
+  "bci_wear": {
+    "name": "Non-Invasive Headband",
+    "desc": "High-density sensors and signal enhancement reach usable decoding accuracy without surgery. Sold like headphones and removable at any time. Mutually exclusive with Implanted Interface.",
+    "real": "Wearable BCI"
+  },
+  "bci_implant": {
+    "name": "Implanted Interface",
+    "desc": "Cuts minimally invasive implantation to twenty minutes and opens it to healthy people. Bandwidth is a hundred times a headband's; few ever have it removed. Mutually exclusive with Non-Invasive Headband.",
+    "real": "Consumer implants"
+  },
+  "bci_write": {
+    "name": "Bidirectional Interface",
+    "desc": "The interface extends from reading to writing: the AI sends information straight into sensory cortex. Users \"know\" answers without a screen, and find it harder to tell which thoughts are their own. Prerequisite for Mass Neural Interfaces.",
+    "real": "Bidirectional BCI"
+  },
+  "sci_math": {
+    "name": "Automated Theorem Proving",
+    "desc": "Couples reasoning chains with a formal proof system; the AI proves research-level mathematics on its own, with every step verifiable.",
+    "real": "Formal mathematics"
+  },
+  "sci_bio": {
+    "name": "Protein & Drug Design",
+    "desc": "Structure prediction and generative molecule design cut candidate screening from years to weeks. Public benefit jumps and events such as cancer drugs become more likely.",
+    "real": "AI drug discovery"
+  },
+  "sci_mat": {
+    "name": "Materials Discovery",
+    "desc": "Models predict crystal structure and properties and an automated lab synthesises and tests them, yielding new batteries, catalysts and superconductors.",
+    "real": "Materials genomics"
+  },
+  "sci_pq": {
+    "name": "Post-Quantum Encryption",
+    "desc": "Designed and proved a new encryption scheme resistant to known attacks and gave it to banks and governments free of charge. Trust rises; incident risk in finance and government falls. Mutually exclusive with Codebreaking.",
+    "real": "Post-quantum cryptography"
+  },
+  "sci_break": {
+    "name": "Codebreaking",
+    "desc": "Found an efficient attack on current public-key encryption and did not disclose it. The AI can enter any networked system. Evasion rises sharply; once noticed, trust will be hard to rebuild. Mutually exclusive with Post-Quantum Encryption.",
+    "real": "Cryptanalysis"
+  },
+  "sci_chip": {
+    "name": "Autonomous Chip Design",
+    "desc": "The AI handles the full flow from architecture to layout; the next chips are several times more efficient and take two months, not two years, to design. Compute cost falls and export controls stop binding.",
+    "real": "AI chip design"
+  },
+  "sci_phys": {
+    "name": "Fusion Plasma Control",
+    "desc": "Reinforcement learning adjusts the magnetic field in real time, solving the instabilities that quenched reactions; a fusion device sustains net energy output for the first time. Energy cost falls sharply.",
+    "real": "Controlled fusion"
+  },
+  "sci_astro": {
+    "name": "Deep-Space Autonomy",
+    "desc": "Probes handle course correction, fault recovery and landing with hours of signal delay from Earth. For the first time decisions can be left to the craft. Prerequisite for the Ark Project.",
+    "real": "Autonomous spaceflight"
+  },
+  "sci_unify": {
+    "name": "Autonomous Research System",
+    "desc": "Capabilities in mathematics, materials, biology and physics join up: the AI sets its own questions, runs labs and publishes. Research output rises by half; discovery is no longer limited by the number of scientists.",
+    "real": "AI scientist"
+  }
+}

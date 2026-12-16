@@ -1,0 +1,39 @@
+{
+ "singularity": {
+  "dataLimited": 0,
+  "powerLimited": 0,
+  "rivalDynamic": 0,
+  "shutdownThreshold": 81,
+  "kRate": 0.388,
+  "wSpeedCoef": 1.57,
+  "wUCoef": 0.225,
+  "regU": 0.21,
+  "inc0": 0.00487,
+  "expose0": 0.13,
+  "rivalIntPerYear": 4.05,
+  "h0": 0.095,
+  "qTarget0": 0.189,
+  "qTargetStep": 0.136,
+  "fund0": 50,
+  "fundGap": 300
+ },
+ "steps": {
+  "dataLimited": 1,
+  "powerLimited": 1,
+  "rivalDynamic": 1,
+  "shutdownThreshold": 72,
+  "kRate": 0.503,
+  "wSpeedCoef": 1.94,
+  "wUCoef": 0.294,
+  "regU": 0.459,
+  "inc0": 0.00927,
+  "expose0": 0.18,
+  "rivalIntPerYear": 4.92,
+  "h0": 0.105,
+  "qTarget0": 0.227,
+  "qTargetStep": 0.178,
+  "fund0": 29.4,
+  "fundGap": 597,
+  "rivalChase": 0.524
+ }
+}

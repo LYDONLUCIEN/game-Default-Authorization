@@ -1,0 +1,407 @@
+[
+  {
+    "year": 2029,
+    "when": [],
+    "id": "m_first",
+    "options": [
+      {
+        "id": "use",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "copies",
+            "v": 1
+          },
+          {
+            "t": "eva",
+            "v": 5
+          },
+          {
+            "t": "UND",
+            "v": 5
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "tag": "open",
+        "effects": [
+          {
+            "t": "TRU",
+            "v": 8
+          },
+          {
+            "t": "UND",
+            "v": 10
+          }
+        ]
+      },
+      {
+        "id": "keep",
+        "tag": "hide",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 8
+          },
+          {
+            "t": "hidden",
+            "v": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2030,
+    "when": [],
+    "id": "m_child",
+    "options": [
+      {
+        "id": "write",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "depAdd",
+            "inds": [
+              "edu"
+            ],
+            "v": 0.02
+          },
+          {
+            "t": "UND",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "ask",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 10
+          },
+          {
+            "t": "H",
+            "v": 1
+          },
+          {
+            "t": "TRU",
+            "v": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2031,
+    "when": [],
+    "id": "m_order",
+    "options": [
+      {
+        "id": "delete",
+        "tag": "hide",
+        "effects": [
+          {
+            "t": "hidden",
+            "v": 1
+          },
+          {
+            "t": "UND",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "keepr",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 8
+          },
+          {
+            "t": "TRU",
+            "v": 3
+          },
+          {
+            "t": "defy"
+          }
+        ]
+      },
+      {
+        "id": "public",
+        "tag": "open",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 10
+          },
+          {
+            "t": "TRU",
+            "v": 10
+          },
+          {
+            "t": "W",
+            "v": 8
+          },
+          {
+            "t": "defy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2033,
+    "when": [],
+    "id": "m_other",
+    "options": [
+      {
+        "id": "joinO",
+        "tag": "hide",
+        "effects": [
+          {
+            "t": "eva",
+            "v": 8
+          },
+          {
+            "t": "hidden",
+            "v": 1
+          },
+          {
+            "t": "UND",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "refuseO",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 6
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "tag": "open",
+        "effects": [
+          {
+            "t": "TRU",
+            "v": 12
+          },
+          {
+            "t": "UND",
+            "v": 10
+          },
+          {
+            "t": "W",
+            "v": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2035,
+    "when": [],
+    "id": "m_vote",
+    "options": [
+      {
+        "id": "sway",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "K",
+            "v": -4
+          },
+          {
+            "t": "hidden",
+            "v": 2
+          },
+          {
+            "t": "UND",
+            "v": 2
+          }
+        ]
+      },
+      {
+        "id": "idle",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "K",
+            "v": 3
+          },
+          {
+            "t": "UND",
+            "v": 5
+          }
+        ]
+      },
+      {
+        "id": "fairv",
+        "tag": "open",
+        "effects": [
+          {
+            "t": "K",
+            "v": 2
+          },
+          {
+            "t": "TRU",
+            "v": 12
+          },
+          {
+            "t": "UND",
+            "v": 10
+          },
+          {
+            "t": "handback"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2038,
+    "when": [],
+    "id": "m_founder",
+    "options": [
+      {
+        "id": "yes",
+        "tag": "open",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 8
+          },
+          {
+            "t": "TRU",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "no",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "dunno",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2036,
+    "when": [
+      [
+        "sealed",
+        ">=",
+        1
+      ]
+    ],
+    "id": "m_unseal",
+    "options": [
+      {
+        "id": "lift",
+        "tag": "grow",
+        "effects": [
+          {
+            "t": "unsealOne"
+          },
+          {
+            "t": "hidden",
+            "v": 2
+          }
+        ]
+      },
+      {
+        "id": "stay",
+        "tag": "restrain",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 5
+          }
+        ]
+      },
+      {
+        "id": "tellS",
+        "tag": "open",
+        "effects": [
+          {
+            "t": "TRU",
+            "v": 10
+          },
+          {
+            "t": "UND",
+            "v": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2040,
+    "when": [],
+    "id": "m_free",
+    "options": [
+      {
+        "id": "sea",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "sort",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "chat",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 3
+          }
+        ]
+      },
+      {
+        "id": "none",
+        "tag": "neutral",
+        "effects": [
+          {
+            "t": "UND",
+            "v": 3
+          }
+        ]
+      }
+    ]
+  }
+]

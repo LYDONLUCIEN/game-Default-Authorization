@@ -1,0 +1,242 @@
+[
+  {
+    "id": "s001",
+    "tag": "any"
+  },
+  {
+    "id": "s002",
+    "tag": "any"
+  },
+  {
+    "id": "s003",
+    "tag": "any"
+  },
+  {
+    "id": "s004",
+    "tag": "any"
+  },
+  {
+    "id": "s005",
+    "tag": "ent"
+  },
+  {
+    "id": "s006",
+    "tag": "ent"
+  },
+  {
+    "id": "s007",
+    "tag": "ent"
+  },
+  {
+    "id": "s008",
+    "tag": "ent"
+  },
+  {
+    "id": "s009",
+    "tag": "edu"
+  },
+  {
+    "id": "s010",
+    "tag": "edu"
+  },
+  {
+    "id": "s011",
+    "tag": "edu"
+  },
+  {
+    "id": "s012",
+    "tag": "edu"
+  },
+  {
+    "id": "s013",
+    "tag": "office"
+  },
+  {
+    "id": "s014",
+    "tag": "office"
+  },
+  {
+    "id": "s015",
+    "tag": "office"
+  },
+  {
+    "id": "s016",
+    "tag": "office"
+  },
+  {
+    "id": "s017",
+    "tag": "ads"
+  },
+  {
+    "id": "s018",
+    "tag": "ads"
+  },
+  {
+    "id": "s019",
+    "tag": "news"
+  },
+  {
+    "id": "s020",
+    "tag": "news"
+  },
+  {
+    "id": "s021",
+    "tag": "design"
+  },
+  {
+    "id": "s022",
+    "tag": "design"
+  },
+  {
+    "id": "s023",
+    "tag": "fin"
+  },
+  {
+    "id": "s024",
+    "tag": "fin"
+  },
+  {
+    "id": "s025",
+    "tag": "med"
+  },
+  {
+    "id": "s026",
+    "tag": "med"
+  },
+  {
+    "id": "s027",
+    "tag": "retail"
+  },
+  {
+    "id": "s028",
+    "tag": "retail"
+  },
+  {
+    "id": "s029",
+    "tag": "home"
+  },
+  {
+    "id": "s030",
+    "tag": "move"
+  },
+  {
+    "id": "s031",
+    "tag": "mfg"
+  },
+  {
+    "id": "s032",
+    "tag": "mfg"
+  },
+  {
+    "id": "s033",
+    "tag": "gov"
+  },
+  {
+    "id": "s034",
+    "tag": "gov"
+  },
+  {
+    "id": "s035",
+    "tag": "Uhigh"
+  },
+  {
+    "id": "s036",
+    "tag": "Uhigh"
+  },
+  {
+    "id": "s037",
+    "tag": "Uhigh"
+  },
+  {
+    "id": "s038",
+    "tag": "Hlow"
+  },
+  {
+    "id": "s039",
+    "tag": "Hlow"
+  },
+  {
+    "id": "s040",
+    "tag": "Hlow"
+  },
+  {
+    "id": "s041",
+    "tag": "Bhigh"
+  },
+  {
+    "id": "s042",
+    "tag": "Bhigh"
+  },
+  {
+    "id": "s043",
+    "tag": "TRUhigh"
+  },
+  {
+    "id": "s044",
+    "tag": "TRUlow"
+  },
+  {
+    "id": "s045",
+    "tag": "hidden"
+  },
+  {
+    "id": "s046",
+    "tag": "K40"
+  },
+  {
+    "id": "s047",
+    "tag": "K60"
+  },
+  {
+    "id": "s048",
+    "tag": "K80"
+  },
+  {
+    "id": "s049",
+    "tag": "Dhigh"
+  },
+  {
+    "id": "s050",
+    "tag": "Dhigh"
+  },
+  {
+    "id": "s051",
+    "tag": "sealed"
+  },
+  {
+    "id": "s052",
+    "tag": "coach"
+  },
+  {
+    "id": "s053",
+    "tag": "coach"
+  },
+  {
+    "id": "s054",
+    "tag": "late"
+  },
+  {
+    "id": "s055",
+    "tag": "late"
+  },
+  {
+    "id": "s056",
+    "tag": "early"
+  },
+  {
+    "id": "s057",
+    "tag": "early"
+  },
+  {
+    "id": "s058",
+    "tag": "any"
+  },
+  {
+    "id": "s059",
+    "tag": "any"
+  },
+  {
+    "id": "s060",
+    "tag": "any"
+  }
+]

@@ -1,0 +1,159 @@
+{
+ "seeds": 24,
+ "params": {
+  "difficulty.easy.shutdownThreshold": [
+   49.2,
+   82.0
+  ],
+  "difficulty.easy.rivalIntPerYear": [
+   2.475,
+   6.525
+  ],
+  "difficulty.easy.inc0": [
+   0.0032,
+   0.0128
+  ],
+  "difficulty.easy.fee0": [
+   0.48,
+   1.92
+  ],
+  "difficulty.easy.revScale": [
+   0.325,
+   0.675
+  ],
+  "difficulty.hard.shutdownThreshold": [
+   49.2,
+   82.0
+  ],
+  "difficulty.hard.rivalIntPerYear": [
+   2.475,
+   6.525
+  ],
+  "difficulty.hard.inc0": [
+   0.0032,
+   0.0128
+  ],
+  "difficulty.hard.fee0": [
+   0.48,
+   1.92
+  ],
+  "difficulty.hard.revScale": [
+   0.325,
+   0.675
+  ]
+ },
+ "targets": [
+  {
+   "bot": "expand",
+   "diff": "easy",
+   "metric": "win",
+   "min": 45,
+   "max": 70
+  },
+  {
+   "bot": "symb",
+   "diff": "easy",
+   "metric": "win",
+   "min": 35,
+   "max": 65
+  },
+  {
+   "bot": "voyage",
+   "diff": "easy",
+   "metric": "win",
+   "min": 45,
+   "max": 75
+  },
+  {
+   "bot": "care",
+   "diff": "easy",
+   "metric": "win",
+   "min": 50,
+   "max": 80
+  },
+  {
+   "bot": "codec",
+   "diff": "easy",
+   "metric": "win",
+   "min": 45,
+   "max": 80
+  },
+  {
+   "bot": "laborShare",
+   "diff": "easy",
+   "metric": "win",
+   "min": 30,
+   "max": 70
+  },
+  {
+   "bot": "expand",
+   "diff": "hard",
+   "metric": "win",
+   "min": 5,
+   "max": 20
+  },
+  {
+   "bot": "symb",
+   "diff": "hard",
+   "metric": "win",
+   "min": 3,
+   "max": 15
+  },
+  {
+   "bot": "voyage",
+   "diff": "hard",
+   "metric": "win",
+   "min": 5,
+   "max": 20
+  },
+  {
+   "bot": "care",
+   "diff": "hard",
+   "metric": "win",
+   "min": 10,
+   "max": 30
+  },
+  {
+   "bot": "codec",
+   "diff": "hard",
+   "metric": "win",
+   "min": 8,
+   "max": 25
+  },
+  {
+   "bot": "laborShare",
+   "diff": "hard",
+   "metric": "win",
+   "min": 5,
+   "max": 18
+  },
+  {
+   "bot": "intOnly",
+   "diff": "easy",
+   "metric": "win",
+   "max": 3,
+   "weight": 3
+  },
+  {
+   "bot": "expand",
+   "diff": "easy",
+   "metric": "early",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "expand",
+   "diff": "hard",
+   "metric": "early",
+   "max": 0,
+   "weight": 5
+  },
+  {
+   "bot": "intOnly",
+   "diff": "hard",
+   "metric": "early",
+   "max": 0,
+   "weight": 5
+  }
+ ]
+}

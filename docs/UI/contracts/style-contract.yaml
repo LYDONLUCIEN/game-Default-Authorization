@@ -1,0 +1,99 @@
+schema_version: 1
+project_id: default-consent   # 《默认授权》
+status: draft                 # 用户确认基准页后改为 approved
+platform:
+  target: web-desktop
+  orientation: landscape
+  aspect_ratio: "16:9"
+  reference_size: [1920, 1080]
+  min_size: [1280, 720]
+  ultrawide: "21:9 时地图向两侧延伸，面板位置和宽度不变"
+  safe_area: {top: 16, right: 24, bottom: 16, left: 24}
+  hit_target_min: 36          # 鼠标；将来触屏版改 48
+visual:
+  theme: 全球态势监控台
+  keywords: [矢量发光地图, 切角发光面板, 霓虹泛光, 数据流弧线, 有体积感的图标]
+  mood: 冷静、精确，有一点不安
+  complexity: medium          # 地图是主角，面板不抢
+  materials: [深蓝到靛紫的渐变底, 双线发光边框, 切角, 内发光胶囊按钮, 双色填充的发光图标]
+  lighting: {direction: none, note: "自发光界面，不设方向光；发光只来自线条和数据点"}
+  map: "真实国界和海岸线的矢量线，区域半透明填充，光点连片后变成整片亮色；禁止点阵和像素风"
+colors:
+  background: "#060A1C"       # 画面底色
+  surface: "#0B1533"          # 面板底
+  surface_raised: "#13224D"   # 卡片、悬停
+  line: "#2A4C9A"             # 分隔线、未激活描边
+  primary: "#3FE0FF"          # 青：玩家的 AI、主操作、选中
+  secondary: "#FF4FA3"        # 品红：对手、警觉、关停进度
+  accent: "#FFC857"           # 琥珀：研发点、可收取、提醒
+  positive: "#5BE8A0"         # 绿：信任、专业能力、陪练
+  warning: "#FF8A3D"          # 橙：事故、风险
+  danger: "#FF4D4D"           # 红：关停、失败
+  text_primary: "#E8F1FA"
+  text_secondary: "#8CA0B8"
+  disabled: "#4A5A6E"
+  violet: "#8A5CFF"           # 紫：装饰和中立选项，不承载数值含义
+  rule: "青、品红、紫为主色调；颜色含义见 tokens，不混用"
+typography:
+  language: [zh-CN, en]
+  family_ui: "思源黑体 / Noto Sans SC；英文 Inter"
+  family_number: "JetBrains Mono（等宽数字，数值跳动时不抖）"
+  title:   {size: 32, weight: 600}
+  section: {size: 20, weight: 600}
+  body:    {size: 16, weight: 400, line_height: 1.6}
+  caption: {size: 13, weight: 400}
+  number:  {size: 22, weight: 500}
+  button:  {size: 16, weight: 600}
+  min_size: 13
+  rule: "所有文字由 React 排版，不烘进图片；英文比中文长约三成，按钮和标签按英文长度留宽"
+geometry:
+  grid: 8
+  radius: {small: 8, card: 12, modal: 16, button: 999}   # 按钮为胶囊形；面板四角切角 12px
+  stroke: {thin: 1, regular: 1.5, strong: 2}
+  button_height: {small: 32, primary: 44}
+  icon_size: {utility: 24, navigation: 28, industry: 32, tech_node: 72}
+  corner_mark: "面板为切角双线发光边框，角上有小的折线装饰"
+effects:
+  glow: "边框、图标、地图都带泛光；选中和可操作的元素最亮"
+  panel_blur: "背景模糊 12px，底色透明度 82%"
+  selected: "primary 描边 + 发光 + 左侧 2px 实色条"
+  hover: "surface_raised + 描边提亮"
+  disabled: "disabled 色，无发光，透明度 50%"
+  locked: "虚线描边 + 锁形标记"
+  excluded: "二选一中被放弃的节点：划线、去色，永久保留在树上"
+tokens:
+  color:
+    action-primary: "#3FE0FF"
+    action-danger: "#FF4D4D"
+    surface-panel: "#0C1420"
+    text-primary: "#E8F1FA"
+    player: "#3FE0FF"
+    rival: "#FF4FA3"
+    mode-do: "#3FE0FF"        # 代劳
+    mode-coach: "#5BE8A0"     # 陪练
+    resource-rp: "#FFC857"
+    gauge-shutdown: "#FF4FA3"
+    gauge-trust: "#5BE8A0"
+    gauge-skill: "#5BE8A0"
+    gauge-risk: "#FF8A3D"
+  spacing: {xs: 4, sm: 8, md: 16, lg: 24, xl: 40}
+  motion:
+    fast-ms: 120
+    normal-ms: 220
+    slow-ms: 600              # 地图铺色、面板进出
+    flow-speed: "数据线上的光点 80–160 px/s"
+    reduce_motion: "设置里可关闭数据流和脉冲，只保留颜色变化"
+layout:                        # 1920×1080
+  top_bar:    {h: 64,  content: [目标栏, 日期与速度, 资金, 研发点, 关停进度, 信任, 专业能力]}
+  left_rail:  {w: 72,  content: [地图显示方式四个切换, 设置]}
+  map:        {area: "其余全部", note: "面板浮在地图上，不切割地图"}
+  right_panel:{w: 400, content: [地区或行业详情, 代劳/陪练切换, 进入按钮]}
+  bottom_bar: {h: 88,  content: [科技, 行业, 项目, 协议, 对手, 新闻条]}
+  news_ticker:{h: 32,  content: "正式新闻滚动；社交媒体帖子从右下角弹出小卡"}
+  modal:      {w: 880, note: "事件卡居中，地图变暗 60% 但仍在动"}
+consistency_rules:
+  - 青色只代表玩家的 AI，品红只代表对手和来自人类的压力。
+  - 图标为双色填充的发光图标，同一套视角和粗细。
+  - 地图区域用平滑的渐变填充和发光国界线，不用方格、点阵纹理。
+  - 图片里不放文字；参考图里的文字仅示意。
+  - 地图永远可见，任何界面都不全屏遮住它（标题页和结算页除外）。
