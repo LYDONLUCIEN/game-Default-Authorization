@@ -22,8 +22,9 @@
 
 1. `docs/GDD.md`：总体设计
 2. `docs/模式与世界.md`：三个模式、两个世界、结局归属、容错与引导
-3. `docs/数值模型_变量与公式清单.md`：变量、公式、可调参数
-4. `docs/决策记录.md`：每次确认过的设计决定
+3. `docs/行业与地区_v1.1.md`：v1.0.0 之后的改动（行业全球解锁、地区自动传播、地区策略、三段节奏、引导和命名）
+4. `docs/数值模型_变量与公式清单.md`：变量、公式、可调参数
+5. `docs/决策记录.md`：每次确认过的设计决定
 
 ## 运行
 
@@ -33,6 +34,7 @@
 cd simulator && npm ci
 node tools/batch.ts 30 brake,expand singularity   # 批量推演：局数、打法、世界（singularity / steps）
 node tools/trace.ts care 1000                      # 看单局
+node tools/pace.ts grow singularity                # 看节奏：每年的资金、数据、用户，行业和地区的时间
 node tools/tolerance.ts 24                         # 容错模拟，写到 out/tolerance.md
 node tools/search.ts data/targets_worlds.json 14   # 参数搜索，加 --apply 写回 data/
 mkdir -p out && node tools/build-web.mjs           # 生成 out/推演工具.html

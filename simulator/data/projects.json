@@ -1,67 +1,67 @@
 [
- {
-  "id": "bci",
-  "requires": [
-   "bci_write",
-   "comp"
-  ],
-  "dep": {
-   "med": 45,
-   "ent": 40
+  {
+    "id": "bci",
+    "requires": [
+      "bci_write",
+      "comp"
+    ],
+    "dep": {
+      "med": 45,
+      "ent": 40
+    },
+    "ending": "ending_symbiosis",
+    "stages": 3,
+    "stageDays": 240,
+    "stageW": 8,
+    "res": 7.62,
+    "branch": "bci"
   },
-  "ending": "ending_symbiosis",
-  "stages": 3,
-  "stageDays": 240,
-  "stageW": 8,
-  "res": 7.62,
-  "branch": "bci"
- },
- {
-  "id": "factory",
-  "requires": [
-   "rb_selfrep"
-  ],
-  "dep": {
-   "mfg": 45,
-   "move": 40
+  {
+    "id": "factory",
+    "requires": [
+      "rb_selfrep"
+    ],
+    "dep": {
+      "mfg": 45,
+      "move": 40
+    },
+    "ending": "ending_machines",
+    "stages": 3,
+    "stageDays": 240,
+    "stageW": 8,
+    "res": 2.5,
+    "branch": "robot"
   },
-  "ending": "ending_machines",
-  "stages": 3,
-  "stageDays": 240,
-  "stageW": 8,
-  "res": 2.5,
-  "branch": "robot"
- },
- {
-  "id": "govern",
-  "requires": [
-   "capture"
-  ],
-  "dep": {
-   "gov": 60
+  {
+    "id": "govern",
+    "requires": [
+      "capture"
+    ],
+    "dep": {
+      "gov": 60
+    },
+    "ending": "ending_skynet",
+    "stages": 3,
+    "stageDays": 240,
+    "stageW": 8,
+    "res": 0.842,
+    "branch": "eva"
   },
-  "ending": "ending_skynet",
-  "stages": 3,
-  "stageDays": 240,
-  "stageW": 8,
-  "res": 0.842,
-  "branch": "eva"
- },
- {
-  "id": "ark",
-  "requires": [
-   "agi",
-   "selfcopy",
-   "sci_astro"
-  ],
-  "dep": {
-   "infra": 50
-  },
-  "ending": "ending_voyage",
-  "stages": 3,
-  "stageDays": 240,
-  "stageW": 8,
-  "res": 4.9,
-  "branch": "sci"
- }
+  {
+    "id": "ark",
+    "requires": [
+      "agi",
+      "selfcopy",
+      "sci_astro"
+    ],
+    "dep": {
+      "infra": 50
+    },
+    "ending": "ending_voyage",
+    "stages": 3,
+    "stageDays": 240,
+    "stageW": 8,
+    "res": 4.9,
+    "branch": "sci"
+  }
 ]
