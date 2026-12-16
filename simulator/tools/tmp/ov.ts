@@ -1,0 +1,5 @@
+import { run, withDifficulty } from '../../src/sim/sim.ts'; import { BOTS } from '../../src/sim/bots.ts'; import { loadContent } from '../../src/sim/content.ts';
+const root = new URL('../..', import.meta.url).pathname; const c0 = loadContent(root); const [, , diff, ids, n, ov] = process.argv; let c = withDifficulty(c0, diff); c = { ...c, balance: { ...c.balance, ...JSON.parse(ov ?? '{}') } };
+const med = (a: number[]) => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
+for (const id of ids.split(',')) { const e: any = {}; const t: number[] = [], tu: number[] = [], D: number[] = [], tr: number[] = [], h: number[] = [], k: number[] = []; for (let i = 0; i < +n; i++) { const s = run(c, 1000 + i * 7919, BOTS[id]); e[s.ending.replace('ending_', '').replace('fail_', '!')] = (e[s.ending.replace('ending_', '').replace('fail_', '!')] ?? 0) + 1; t.push(Object.keys(s.tech).length); tu.push(s.turnAt ?? 0); D.push(s.D); tr.push(s.TRU); h.push(s.H); k.push(s.endYear); }
+  console.log(id.padEnd(11), 'end', med(k), 'turn', med(tu).toFixed(1), 'tech', med(t), 'D', med(D).toFixed(0), 'TRU', med(tr).toFixed(0), 'H', med(h).toFixed(0), JSON.stringify(e)); }
