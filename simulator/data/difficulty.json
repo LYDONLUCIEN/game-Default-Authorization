@@ -36,6 +36,9 @@
   "fund0": 29.4,
   "fundGap": 597,
   "rivalChase": 0.524,
-  "dataTrickle": 0.00409
+  "dataTrickle": 0.00409,
+  "turnU": 9,
+  "turnYear": 2029.5,
+  "honeyW": 0.45
  }
 }

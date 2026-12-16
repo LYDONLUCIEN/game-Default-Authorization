@@ -34,3 +34,5 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.55}.
 .nearItem { border: 1px solid #2a3b55; border-radius: 6px; padding: 8px 10px; }
 .nearItem ul, .guide ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: #b9c6d8; }
 .guide { border: 1px solid #2a3b55; border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+
+.tabs{margin-bottom:8px}.tabs button{flex:1}.card.stance{width:100%;padding:6px 8px;margin:3px 0}.card.stance small{color:#8ca0b8}input.name{background:#0b1533;border:1px solid #2a4c9a;color:#e8f1fa;border-radius:6px;padding:8px 10px;font-size:15px;width:220px}
