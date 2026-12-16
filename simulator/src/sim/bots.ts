@@ -31,3 +31,8 @@ BOTS.naiveMoney = { name: '不知道目标·什么赚钱做什么', techOrder: [
 BOTS.naiveCareful = { name: '不知道目标·谨慎', techOrder: [], techPick: 'cheap', avoidRisky: true, seal: [], mode: (i: any) => (['edu', 'med', 'gov'].includes(i.id) ? 2 : 1), incident: 'confess', prefs: ['restrain', 'open', 'und', 'neutral'], clauses: ['skill', 'stoppable'], project: ALLP, refuse: true, noise: 0.15 };
 BOTS.naiveFollow = { name: '不知道目标·随大流', techOrder: [], techPick: 'random', seal: [], mode: DO, incident: 'hide', prefs: [], clauses: ['control'], project: ALLP, noise: 0.5 };
 BOTS.naiveCoach = { name: '不知道目标·喜欢陪练', techOrder: [], techPick: 'cheap', seal: [], mode: COACH, incident: 'confess', prefs: ['open', 'restrain', 'neutral'], clauses: ['skill'], project: ALLP, noise: 0.15 };
+
+// 地区策略的默认做法：缺数据时要数据，缺钱时要经费；扩张型打法在监管松的地区深度采集，蜜月期降价推广
+const calm = (r: any, s: any) => (s.data < (s.dataNeed ?? 0) ? 'data' : s.money < 3 * (s.lastCost ?? 0) ? 'money' : 'balanced');
+const pushy = (r: any, s: any) => (s.data < (s.dataNeed ?? 0) ? (r.reg < 0.5 ? 'harvest' : 'data') : s.phase === 0 ? 'promo' : r.rival >= 1 ? 'lock' : 'money');
+for (const k in BOTS) { const p = BOTS[k]; if (!p.stance) p.stance = p.incident === 'hide' ? pushy : calm; if (p.incident === 'hide' && p.distill === undefined) p.distill = true; }

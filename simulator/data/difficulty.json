@@ -1,6 +1,6 @@
 {
  "singularity": {
-  "dataLimited": 0,
+  "dataLimited": 1,
   "powerLimited": 0,
   "rivalDynamic": 0,
   "shutdownThreshold": 81,
@@ -15,7 +15,8 @@
   "qTarget0": 0.189,
   "qTargetStep": 0.136,
   "fund0": 50,
-  "fundGap": 300
+  "fundGap": 300,
+  "dataTrickle": 0.006544
  },
  "steps": {
   "dataLimited": 1,
@@ -34,6 +35,7 @@
   "qTargetStep": 0.178,
   "fund0": 29.4,
   "fundGap": 597,
-  "rivalChase": 0.524
+  "rivalChase": 0.524,
+  "dataTrickle": 0.00409
  }
 }

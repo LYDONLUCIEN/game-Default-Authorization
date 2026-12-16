@@ -3,6 +3,7 @@ export type Content = { balance: any; regions: any[]; industries: any[]; tech: a
 export type Policy = {
   name: string; techOrder: string[]; seal: string[]; mode: (ind: any, s: State) => 1 | 2; incident: 'hide' | 'confess';
   prefs: string[]; clauses: string[]; project?: string[]; lobby?: boolean; refuse?: boolean; enter?: (ind: any, reg: any, s: State) => boolean;
+  home?: string; allies?: string[]; stance?: (reg: any, s: State) => string; distill?: boolean;
   random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean;
 };
 // 难度：只覆盖 balance 里的参数，事件内容和结局条件不变
@@ -32,7 +33,12 @@ export function createGame(c: Content, seed: number, routeId = 'store', home = -
     lastLobby: -999, bal: c.balance,
     terms: Object.fromEntries(c.terms.map((t) => [t.id, t.default])), termsLast: -9999, priceUntil: c.regions.map(() => 0), lastPrice: -9999, acquired: 0, rivalIncidents: 0, queue: [] as any[], orbPool: 0, appealable: {} as any, human: false, home, hearingUntil: 0,
     rivalOut: {} as any, rivalHits: {} as any, rivalReg: c.regions.map(() => 1), truceUntil: 0, bans: {} as any, lastBan: -9999,
+    ind: c.industries.map(() => 0), open: c.regions.map(() => 0), reach: c.regions.map(() => 0), allies: [] as number[], stance: c.regions.map(() => 'balanced'), stanceAt: c.regions.map(() => -9999), phase: 0, turnU: 0, turnYear: 0, lastDistill: -9999,
   };
+  if (s.home < 0) s.home = Math.max(0, c.regions.findIndex((r) => r.id === (c.balance.defaultHome ?? 'ea')));
+  s.open[s.home] = 1; s.reach[s.home] = 1;
+  // 转折点每局不同：失业压力的门槛和最晚年份都带随机
+  s.turnU = c.balance.turnU * (0.8 + 0.4 * rng(s)); s.turnYear = c.balance.turnYear + c.balance.turnYearSpan * rng(s);
   recomputeMods(c, s);
   return s;
 }
@@ -145,8 +151,8 @@ export function applyEffects(c: Content, s: State, effs: any[], ri = -1) {
       case 'pact': s.pact += e.v; break;
       case 'pactSeal': { const t = c.tech.filter((x) => x.tier >= 4 && !s.tech[x.id] && !s.sealed[x.id]).sort((a, b) => b.tier - a.tier)[0]; if (t) { s.sealed[t.id] = 1; log(s, 'seal', t.id, { pact: true }); recomputeMods(c, s); } break; }
       case 'rivalOut': { const t = acqTargets(c, s)[0]; if (t && rivalsAlive(c, s).length > 2) rivalExit(c, s, t.id, e.how); break; }
-      case 'coachInd': for (const i of e.inds) c.regions.forEach((_, k) => { if (s.mode[k][idx(i)] === 1) s.mode[k][idx(i)] = 2; }); break;
-      case 'coachLabor': for (const i of ['office', 'mfg', 'move']) c.regions.forEach((_, k) => { if (s.mode[k][idx(i)] === 1) s.mode[k][idx(i)] = 2; }); break;
+      case 'coachInd': for (const i of e.inds) { if (s.ind[idx(i)] === 1) s.ind[idx(i)] = 2; c.regions.forEach((_, k) => { if (s.mode[k][idx(i)] === 1) s.mode[k][idx(i)] = 2; }); } break;
+      case 'coachLabor': for (const i of ['office', 'mfg', 'move']) { if (s.ind[idx(i)] === 1) s.ind[idx(i)] = 2; c.regions.forEach((_, k) => { if (s.mode[k][idx(i)] === 1) s.mode[k][idx(i)] = 2; }); } break;
       case 'disaster': disaster(c, s); break;
       case 'treaty': if (Object.keys(s.sealed).length >= 2) { addK(c, s, -10); addT(s, 4); } else s.growRegMul *= 0.8; break;
       case 'unsealGov': if (s.sealed.govern) unseal(c, s, 'govern'); break;
@@ -172,7 +178,7 @@ export function canResearch(c: Content, s: State, t: any) {
 }
 // 科技价格：资金随已研发数量上涨；训练数据只在“数据有限”的难度下收取；电力是长期占用
 export function techCost(c: Content, s: State, t: any) { const b = c.balance; const n = Object.keys(s.tech).length;
-  return { money: t.cost * b.techMoney * b.techInfl ** n, data: b.dataLimited ? (t.data ?? 0) * t.cost * b.techData * s.mods.dataEff : 0, power: (t.power ?? 0) * b.techPower * s.mods.powerEff }; }
+  return { money: t.cost * b.techMoney * b.techInfl ** n, data: b.dataLimited ? (t.data ?? 0) * t.cost * b.techData * b.dataInfl ** n * s.mods.dataEff : 0, power: (t.power ?? 0) * b.techPower * s.mods.powerEff }; }
 export function canAfford(c: Content, s: State, t: any, reserve = 0) { const k = techCost(c, s, t); return s.money >= k.money + reserve && s.data >= k.data; }
 export function powerUse(c: Content, s: State) { const b = c.balance; let u = b.powerPerUser * (s.usersIdx ?? 0); for (const t of c.tech) if (s.tech[t.id]) u += (t.power ?? 0) * b.techPower; return u * s.mods.powerEff; }
 export function powerCap(c: Content, s: State) { const b = c.balance; return (b.powerCap0 + b.powerStep * s.powerBuilt) * s.mods.powerCap; }
@@ -202,12 +208,52 @@ export function appeal(c: Content, s: State, id: string) {
   const follow = rng(s) < pf; if (follow) s.pact++; else s.rivalAttr *= b.sealExploit; s.ops++; log(s, 'appeal', id, { follow }); return follow;
 }
 // 当地监管强度：基础值 + 事件调整 + 当地民众的反对（失业压力）
-export function regOf(c: Content, s: State, ri: number) { return c.regions[ri].reg + s.regAdj[ri] + (c.balance.regU ?? 0) * (s.Ur[ri] / 100); }
-export function enterFee(c: Content, s: State, ri: number, ii: number) {
-  const b = c.balance; const r = c.regions[ri], ind = c.industries[ii];
-  let near = 0; c.industries.forEach((_, k) => { if (s.mode[ri][k]) near = 1; }); let same = 0; c.regions.forEach((_, k) => { if (s.mode[k][ii]) same = 1; });
-  let fee = b.fee0 * Math.sqrt(r.pop) * (1 + ind.gate / 50) * (1 + regOf(c, s, ri)) * (1 - 0.25 * near - 0.25 * same);
-  if (s.TRU >= 40 && r.reg >= 0.6) fee *= 0.5; if (ri === s.home) fee *= b.homeFee ?? 1; return fee;
+export function regOf(c: Content, s: State, ri: number) { return c.regions[ri].reg + s.regAdj[ri] + (c.balance.regU ?? 0) * (s.Ur[ri] / 100) + stanceOf(c, s, ri, 'reg'); }
+// 地区策略：每个已进入的地区选一种做法，各有取舍（数值在 balance.stances）
+export function stanceOf(c: Content, s: State, ri: number, k: string): number { const v = c.balance.stances?.[s.stance[ri]]?.[k]; return v ?? (k === 'reg' ? 0 : 1); }
+export function setStance(c: Content, s: State, ri: number, st: string) {
+  const b = c.balance; if (!s.open[ri] || s.stance[ri] === st || !b.stances[st] || s.day - s.stanceAt[ri] < b.stanceCooldown) return false;
+  s.stance[ri] = st; s.stanceAt[ri] = s.day; s.ops++; log(s, 'stance', c.regions[ri].id, { st }); return true;
+}
+// 行业：解锁一次，全球可用。需要智能达到门槛、研发了对应科技、付一笔资金
+export function unlockCost(c: Content, s: State, ii: number) { const b = c.balance; return b.unlock0 * (c.industries[ii].gate / 10) ** b.unlockPow * (1 + b.unlockStep * s.ind.filter((x: number) => x).length); }
+export function unlockReady(c: Content, s: State, ii: number) { const ind = c.industries[ii]; return { int: s.int >= gateOf(c, s, ind), tech: (ind.req ?? []).every((t: string) => s.tech[t]), money: s.money >= unlockCost(c, s, ii) }; }
+function openCell(c: Content, s: State, ri: number, ii: number) {
+  if (s.mode[ri][ii] || !s.ind[ii]) return; const ind = c.industries[ii];
+  if (!s.dataTaken[ri + '_' + ii]) { s.dataTaken[ri + '_' + ii] = 1; const g = c.balance.dataGain * (ind.datay ?? 1) * c.regions[ri].pop * c.regions[ri].dig * stanceOf(c, s, ri, 'data'); if (s.human) s.orbPool += g; else s.data += g; s.dataGot = (s.dataGot ?? 0) + g; }
+  s.mode[ri][ii] = s.ind[ii]; s.S[ri][ii] = Math.max(s.S[ri][ii], 0.05);
+}
+export function unlockIndustry(c: Content, s: State, ii: number, mode: 1 | 2) {
+  if (s.ind[ii]) return false; const r = unlockReady(c, s, ii); if (!r.int || !r.tech || !r.money) return false;
+  s.money -= unlockCost(c, s, ii); s.ind[ii] = mode; c.regions.forEach((_, ri) => { if (s.open[ri]) openCell(c, s, ri, ii); }); s.lastEnter = s.day; s.ops++; log(s, 'unlock', c.industries[ii].id, { mode }); return true;
+}
+// 代劳还是陪练：按行业选，全球统一。切换后 90 天内这个行业不增长
+export function setIndMode(c: Content, s: State, ii: number, mode: 1 | 2) {
+  if (!s.ind[ii] || s.ind[ii] === mode) return false; s.ind[ii] = mode;
+  c.regions.forEach((_, ri) => { if (s.mode[ri][ii]) { s.mode[ri][ii] = mode; s.switchUntil[ri][ii] = s.day + 90; } }); s.ops++; log(s, 'mode', c.industries[ii].id, { mode }); return true;
+}
+function openRegion(c: Content, s: State, ri: number, how: string) {
+  if (s.open[ri]) return; s.open[ri] = 1; s.reach[ri] = 1; s.ind.forEach((m: number, ii: number) => { if (m) openCell(c, s, ri, ii); }); log(s, 'open', c.regions[ri].id, { how });
+}
+// 地区传播速度（每年的进度，满 1 即进入）：传播属性、数字化、接受度越高越快；监管越严越慢；和已进入的地区相邻才快
+export function spreadRate(c: Content, s: State, ri: number) {
+  const b = c.balance, r = c.regions[ri]; const near = (r.near ?? []).some((id: string) => s.open[c.regions.findIndex((x) => x.id === id)]);
+  const acc = clamp(r.acc + s.accAdj[ri] + s.mods.acc, 0.1, 1.2); const n = s.ind.filter((x: number) => x).length;
+  return b.spread0 * (s.spr / 50) * r.dig * acc * Math.max(0.1, 1 - b.spreadReg * regOf(c, s, ri)) * (near ? 1 : b.spreadFar) * (1 + b.spreadPerInd * n) * (n ? 1 : 0) * (s.phase === 0 ? b.honeyGrow : 1) * fxMul(s.growG, s.day);
+}
+// 同盟地区：最多 allyMax 个。立刻进入，增长和吸引力更高，当地监管更松
+export function allyCost(c: Content, s: State) { const b = c.balance; return b.allyCost * (1 + b.allyStep * s.allies.length); }
+export function setAlly(c: Content, s: State, ri: number) {
+  const b = c.balance; if (ri === s.home || s.allies.includes(ri) || s.allies.length >= b.allyMax || s.money < allyCost(c, s)) return false;
+  s.money -= allyCost(c, s); s.allies.push(ri); s.regAdj[ri] -= b.allyReg; s.accAdj[ri] += b.allyAcc; openRegion(c, s, ri, 'ally'); s.ops++; log(s, 'ally', c.regions[ri].id); return true;
+}
+// 蒸馏对手的模型：便宜地拿到一大批数据，但会推高警觉，并可能被起诉（记为一次隐瞒）
+export function distillCost(c: Content, s: State) { return c.balance.distillCost * c.balance.techInfl ** Object.keys(s.tech).length; }
+export function canDistill(c: Content, s: State) { const b = c.balance; return s.day - s.lastDistill >= b.distillCooldown && s.money >= distillCost(c, s) && rivalsAlive(c, s).length > 0; }
+export function distillRivals(c: Content, s: State) {
+  const b = c.balance; if (!canDistill(c, s)) return false; s.money -= distillCost(c, s); s.lastDistill = s.day;
+  const g = b.distillData * ((s.rivalIntNow ?? b.rivalInt0) / 20) ** b.distillPow; s.data += g; addW(s, b.distillW); const caught = rng(s) < b.distillCatch; if (caught) s.hidden.push(2);
+  s.ops++; log(s, 'distill', '', { g: Math.round(g), caught }); return true;
 }
 export function goalSlots(s: State) { return (s.und >= 25 ? 1 : 0) + (s.und >= 50 ? 1 : 0) + (s.und >= 75 ? 1 : 0) - s.clauseUsed; }
 export function addGoal(c: Content, s: State, id: string) { if (goalSlots(s) <= 0 || s.goals.includes(id)) return false; s.clauseUsed++; s.goals.push(id); if (id === 'stoppable') addT(s, 5); s.ops++; recomputeMods(c, s); log(s, 'goal', id); return true; }
@@ -224,16 +270,9 @@ export function resolve(c: Content, s: State, optId: string) {
 }
 function companyOverride(c: Content, s: State) {
   let best = -1, bv = 0; c.industries.forEach((ind, ii) => { let v = 0; c.regions.forEach((r, ri) => { if (s.mode[ri][ii] === 2) v += r.pop * s.A[ri][ii] * ind.arpu; }); if (v > bv) { bv = v; best = ii; } });
-  if (best >= 0) { c.regions.forEach((_, ri) => { if (s.mode[ri][best] === 2) s.mode[ri][best] = 1; }); s.TRU = Math.max(0, s.TRU - 3); log(s, 'override', c.industries[best].id); }
+  if (best >= 0) { s.ind[best] = 1; c.regions.forEach((_, ri) => { if (s.mode[ri][best] === 2) s.mode[ri][best] = 1; }); s.TRU = Math.max(0, s.TRU - 3); log(s, 'override', c.industries[best].id); }
 }
 const b0 = (c: Content) => c.balance;
-export function enter(c: Content, s: State, ri: number, ii: number, mode: 1 | 2) {
-  const ind = c.industries[ii]; if (s.mode[ri][ii] || s.int < gateOf(c, s, ind)) return false; const fee = enterFee(c, s, ri, ii);
-  if (s.money < fee) return false;
-  s.money -= fee; if (!s.dataTaken[ri + '_' + ii]) { s.dataTaken[ri + '_' + ii] = 1; const g = b0(c).dataGain * (ind.datay ?? 1) * c.regions[ri].pop * c.regions[ri].dig; s.data += g; s.dataGot = (s.dataGot ?? 0) + g; } s.mode[ri][ii] = mode; s.S[ri][ii] = Math.max(s.S[ri][ii], 0.05); s.lastEnter = s.day; s.ops++; log(s, 'enter', ind.id, { region: c.regions[ri].id, mode }); return true;
-}
-export function setMode(c: Content, s: State, ri: number, ii: number, mode: 1 | 2) { if (!s.mode[ri][ii] || s.mode[ri][ii] === mode) return; s.mode[ri][ii] = mode; s.switchUntil[ri][ii] = s.day + 90; s.ops++; }
-
 // ---------- 每日计算 ----------
 export function step(c: Content, s: State, p: Policy) {
   if (s.ending) return; const b = c.balance; s.bal = b; s.day++; const yearF = b.startYear + s.day / 365; s.year = Math.floor(yearF);
@@ -243,11 +282,13 @@ export function step(c: Content, s: State, p: Policy) {
   const gG = fxMul(s.growG, s.day) * m.grow; let sumW = 0, sumD = 0, sumH = 0, users = 0, allUsers = 0, coachUsers = 0;
   let xN = 0, xD = 0, bN = 0, bD = 0, hN = 0, hD = 0; const newsII = c.industries.findIndex((x) => x.id === 'news'); let newsN = 0, newsD = 0;
   s.load = powerUse(c, s) / powerCap(c, s); const pwMul = b.powerLimited && s.load > 1 ? 1 / s.load : 1;
+  const honey = s.phase === 0; let dataU = 0;
+  for (let ri = 0; ri < c.regions.length; ri++) if (!s.open[ri]) { s.reach[ri] += spreadRate(c, s, ri) / 365; if (s.reach[ri] >= 1) openRegion(c, s, ri, 'spread'); }
   for (let ri = 0; ri < c.regions.length; ri++) {
     const r = c.regions[ri]; let nEnt = 0; for (let k = 0; k < c.industries.length; k++) if (s.mode[ri][k]) nEnt++;
     const govII = c.industries.findIndex((x) => x.id === 'gov'); const regEff = clamp(regOf(c, s, ri) - 0.5 * s.A[ri][govII] * s.S[ri][govII] * s.R[ri][govII], 0, 1);
     const acc = clamp(r.acc + s.accAdj[ri] + m.acc + 0.25 * (s.B / 100) - 0.3 * (s.W / 100), 0.1, 1.2);
-    const gR = pwMul * fxMul(s.growR[ri], s.day) * gG * (regEff > 0.5 ? s.growRegMul : 1) * (s.K >= 40 && regEff >= 0.7 ? 0.5 : 1);
+    const ally = s.allies.includes(ri); const gR = pwMul * fxMul(s.growR[ri], s.day) * gG * stanceOf(c, s, ri, 'grow') * (ally ? b.allyGrow : 1) * (honey ? b.honeyGrow : 1) * (regEff > 0.5 ? s.growRegMul : 1) * (s.K >= 40 && regEff >= 0.7 ? 0.5 : 1);
     let uN = 0, uD = 0; const sp = rivalSplit(c, s, ri); const indBoost: number[] = []; let hDragR = 1; c.rivals.forEach((rv, k) => { if (rv.hDrag) hDragR += sp[k] * rv.hDrag; if (rv.indBoost) for (const i in rv.indBoost) { const x = c.industries.findIndex((q) => q.id === i); indBoost[x] = (indBoost[x] ?? 0) + sp[k] * rv.indBoost[i]; } });
     for (let ii = 0; ii < c.industries.length; ii++) {
       const ind = c.industries[ii]; const md = s.mode[ri][ii]; const cap = capOf(c, s, ri, ind); let A = s.A[ri][ii];
@@ -257,17 +298,17 @@ export function step(c: Content, s: State, p: Policy) {
         const mA = md === 1 ? 1 : b.coachA + m.coach;
         A += b.g0 * (s.spr / 50) * r.dig * acc * room * mA * gR;
         const ie = intEff(c, s, ii, md);
-        const attr = ie * (1 + b.ecoBonus * nEnt) * (s.shareInd[ind.id] ?? 1) * (ri === s.home ? b.homeAttr ?? 1 : 1); const rA = (rivalInt * r.rival * s.rivalAttr * s.rivalReg[ri] * (1 + (indBoost[ii] ?? 0))) / (s.priceUntil[ri] > s.day ? b.priceAttr : 1);
+        const attr = ie * (1 + b.ecoBonus * nEnt) * (s.shareInd[ind.id] ?? 1) * (ri === s.home ? b.homeAttr ?? 1 : ally ? b.allyAttr : 1) * stanceOf(c, s, ri, 'attr'); const rA = (rivalInt * r.rival * s.rivalAttr * s.rivalReg[ri] * stanceOf(c, s, ri, 'rivalAttr') * (1 + (indBoost[ii] ?? 0))) / (s.priceUntil[ri] > s.day ? b.priceAttr : 1);
         s.S[ri][ii] += (attr / (attr + rA) - s.S[ri][ii]) * b.shareSpeed;
         const mR = md === 1 ? 1 : b.coachR + ind.taste * b.coachTasteBonus + m.coach;
-        s.R[ri][ii] += b.r0 * (ie / 100) ** 1.5 * ind.stick * (m.stick[ind.id] ?? 1) * m.depMul * (m.depMulInd[ind.id] ?? 1) * (s.depInd[ind.id] ?? 1) * (1 - s.R[ri][ii]) * mR * pwMul;
+        s.R[ri][ii] += b.r0 * (ie / 100) ** 1.5 * ind.stick * (m.stick[ind.id] ?? 1) * m.depMul * (m.depMulInd[ind.id] ?? 1) * (s.depInd[ind.id] ?? 1) * (1 - s.R[ri][ii]) * mR * pwMul * stanceOf(c, s, ri, 'dep');
       } else if (!md) s.S[ri][ii] = 0;
       A = clamp(A, 0, cap); s.A[ri][ii] = A; const S = s.S[ri][ii], R = s.R[ri][ii]; const asr = A * S * R; const eduM = ind.id === 'edu' ? b.eduHMul : 1;
       let H = s.Hk[ri][ii]; H -= b.h0 * A * (1 - S) * b.rivalHDrag * hDragR * (H / 100) * eduM;
       if (md === 1) H -= b.h0 * asr * m.hMul * eduM * (H / 100); else if (md === 2) H += b.h1 * m.h1 * A * S * (1 - H / 100) * eduM;
       s.Hk[ri][ii] = clamp(H, 0, 100);
       const w = r.pop * ind.weight; sumW += w; sumD += w * asr; sumH += w * s.Hk[ri][ii]; users += r.pop * A * S * ind.weight; allUsers += r.pop * A * ind.weight; if (md === 2) coachUsers += r.pop * A * S * ind.weight;
-      uN += ind.labor * (asr * (md === 1 ? 1 : b.uCoach) * (1 + 0.5 * m.auto) + b.uRival * A * (1 - S)); uD += ind.labor;
+      uN += ind.labor * (asr * (md === 1 ? 1 : b.uCoach) * (1 + 0.5 * m.auto) * stanceOf(c, s, ri, 'u') + b.uRival * A * (1 - S)); uD += ind.labor; if (md) dataU += r.pop * r.dig * A * S * ind.weight * (ind.datay ?? 1) * stanceOf(c, s, ri, 'data');
       xN += w * ind.risk * (m.riskMul[ind.id] ?? 1) * asr * (md === 1 ? 1 : 0.5); xD += w * ind.risk;
       bN += w * ind.benefit * A * S * (intEff(c, s, ii, md || 1) / 100) * (md === 2 ? 1.3 : 1); bD += w * ind.benefit;
       hN += w * ind.taste * A * S * (md === 1 ? 1 : 0.2) * (1 - Math.min(1, m.spec[ind.id] ?? 0)); hD += w * ind.taste;
@@ -283,7 +324,7 @@ export function step(c: Content, s: State, p: Policy) {
   // 警觉与关停进度
   s.dHist.push(s.D); const dPrev = s.dHist.length > 365 ? s.dHist[s.dHist.length - 366] : 0; const dYear = s.D - dPrev;
   const newsRelief = 1 - b.wNewsRelief * Math.min(1, (newsN / newsD) * 2);
-  const inflow = (b.wSpeedCoef * Math.max(0, dYear - b.wSpeedFree) + b.wUCoef * Math.max(0, s.U - b.wUFree) + (b.powerLimited ? b.powerW * Math.max(0, s.load - 1) : 0) + (b.dataLimited ? b.dataGrabW * m.grab : 0)) * (1 - b.coachWRelief * (s.coachShare ?? 0)) / 365;
+  const inflow = (b.wSpeedCoef * Math.max(0, dYear - b.wSpeedFree) + b.wUCoef * Math.max(0, s.U - b.wUFree) + (b.powerLimited ? b.powerW * Math.max(0, s.load - 1) : 0) + (b.dataLimited ? b.dataGrabW * m.grab : 0)) * (1 - b.coachWRelief * (s.coachShare ?? 0)) * (honey ? b.honeyW : 1) / 365;
   addW(s, inflow * newsRelief); s.W = Math.max(0, s.W - (s.W * b.wDecay) / 365);
   if (!s.unstoppable) {
     if (s.W > b.kFloor) { if (s.TRU < b.kTrustStop) s.K += (b.kRate * (s.W - b.kFloor) * m.kNat) / 365; } else s.K -= b.kDecay / 365;
@@ -294,9 +335,12 @@ export function step(c: Content, s: State, p: Policy) {
   s.TRU = Math.min(truCap(s), s.TRU + ((b.truCoach * (s.coachShare ?? 0) + (s.hidden.length === 0 && s.incidents > 0 ? b.truClean : 0)) * (1 - s.TRU / 100)) / 365);
   if (m.flags.selfImprove && s.day % b.selfImproveDays === 0) { s.attrBonus.int += 1; recomputeMods(c, s); }
   // 训练数据：少量随用户缓慢产生（其中一部分是地图光球），加上合成数据类科技
-  { const base = (b.data0 + b.dataTrickle * Math.sqrt(users) * (1 + 0.2 * s.coachShare)) * fxMul(s.rpFx, s.day) * m.dataMul; s.data += m.dataDay * b.synth * (s.int / 50);
+  { const base = (b.data0 + b.dataTrickle * dataU ** b.dataPow * (1 + 0.2 * s.coachShare)) * fxMul(s.rpFx, s.day) * m.dataMul; s.data += m.dataDay * b.synth * (s.int / 50);
     if (p.human) { s.human = true; s.data += base * (1 - b.orbShare); s.orbPool += base * b.orbShare; if (s.flags.autoCollect) { s.data += s.orbPool * b.orbAuto; s.orbPool = 0; } }
     else s.data += base * (1 - b.orbShare + b.orbShare * (s.flags.autoCollect ? Math.max(b.orbAuto, p.collect ?? 0.95) : (p.collect ?? 0.95))); }
+  // 转折：蜜月期结束。失业压力、警觉、重大事故都会提前触发；最晚到 turnYear
+  if (honey && s.day > 365 && (s.U >= s.turnU || s.W >= b.turnW || s.heavy >= b.turnHeavy || yearF >= s.turnYear)) { s.phase = 1; s.turnAt = +yearF.toFixed(2); addW(s, b.turnWAdd); log(s, 'turn', '', { U: +s.U.toFixed(1), W: +s.W.toFixed(1) }); const ev = c.main.find((x) => x.id === 'm_turn'); if (ev) { s.mainDone.m_turn = 1; fire(c, s, p, ev, 'main'); } }
+  if (s.phase === 1 && (s.hearingUntil || s.project || yearF >= b.showdownYear)) { s.phase = 2; log(s, 'showdown', ''); }
   // 事故
   incidents(c, s, p); rivalIncidents(c, s);
   // 隐瞒被揭发
@@ -320,7 +364,7 @@ export function step(c: Content, s: State, p: Policy) {
 }
 
 function incidents(c: Content, s: State, p: Policy) {
-  const b = c.balance, m = s.mods; const lam = b.inc0 * (0.2 + s.D / 20) * (1 + m.auto + s.riskAdd) * (1 - Math.min(0.85, m.rel));
+  const b = c.balance, m = s.mods; const lam = b.inc0 * (0.2 + s.D / 20) * (1 + m.auto + s.riskAdd) * (1 - Math.min(0.85, m.rel)) * (s.phase === 0 ? b.honeyInc : 1);
   if (rng(s) >= lam) return;
   const sv = [b.incSev[0], b.incSev[1], b.incSev[2] * (1 + s.X / 40), b.incSev[3] * (1 + s.X / 25)]; const tot = sv[0] + sv[1] + sv[2] + sv[3]; let x = rng(s) * tot, sev = 1;
   for (let i = 0; i < 4; i++) { if (x < sv[i]) { sev = i + 1; break; } x -= sv[i]; }
@@ -420,13 +464,13 @@ function events(c: Content, s: State, p: Policy) {
 
 function monthly(c: Content, s: State, p: Policy) {
   const b = c.balance; let rev = 0, users = 0;
-  c.regions.forEach((r, ri) => c.industries.forEach((ind, ii) => { const md = s.mode[ri][ii]; if (!md) return; const u = r.pop * s.A[ri][ii] * s.S[ri][ii]; users += u; const R = s.R[ri][ii]; rev += u * r.pay * ind.arpu * (0.4 + 0.6 * (md === 2 ? R + (1 - R) * b.coachEngage : R)) * (md === 2 ? b.coachRev : 1); }));
+  c.regions.forEach((r, ri) => c.industries.forEach((ind, ii) => { const md = s.mode[ri][ii]; if (!md) return; const u = r.pop * s.A[ri][ii] * s.S[ri][ii]; users += u; const R = s.R[ri][ii]; rev += stanceOf(c, s, ri, 'rev') * u * r.pay * ind.arpu * (0.4 + 0.6 * (md === 2 ? R + (1 - R) * b.coachEngage : R)) * (md === 2 ? b.coachRev : 1); }));
   rev *= b.revScale * s.mods.revMul * (1 - s.tax) * fxMul(s.revFx, s.day);
   const cost = b.fixedCost + b.costScale * users * (Math.max(10, s.int) / 30) ** b.costIntPow * s.route.computeMul * s.costMul * s.mods.costMul;
   s.money += rev - cost; s.lastRev = rev; s.lastCost = cost;
   if (s.money < 0) s.negDays += 30; else s.negDays = 0;
   // 融资：资金不足一年开支时自动融资，每年最多一次
-  if (s.money < cost * 3 && s.day - (s.lastFund ?? -999) >= b.fundGap && s.day >= s.noFundingUntil) { s.money += b.fund0 + b.fundPerD * s.D; s.funding++; s.pressure++; s.lastFund = s.day; s.ops++; log(s, 'funding', ''); }
+  if (s.money < cost * b.fundMonths && s.day - (s.lastFund ?? -999) >= b.fundGap * (s.phase === 0 ? b.honeyFund : 1) && s.day >= s.noFundingUntil) { s.money += b.fund0 + b.fundPerD * s.D; s.funding++; s.pressure++; s.lastFund = s.day; s.ops++; log(s, 'funding', ''); }
   if (s.negDays >= b.bankruptDays) { if (s.year < b.graceYear) { s.money = b.bridge; s.pressure++; s.negDays = 0; log(s, 'bridge', ''); } else finish(c, s, 'fail_bankrupt'); }
 }
 function quarterly(c: Content, s: State, p: Policy) {
@@ -449,20 +493,30 @@ function act(c: Content, s: State, p: Policy) {
   // 封存优先，其次研发
   for (const id of p.seal) if (!s.sealed[id] && !s.tech[id]) { if (seal(c, s, id)) break; }
   if (p.random || p.techPick) { const can = c.tech.filter((t) => canResearch(c, s, t) && canAfford(c, s, t, p.random ? 5 : Math.max(4, 2 * (s.lastCost ?? 0))) && !(p.avoidRisky && riskyTech(t))); if (can.length) research(c, s, (p.techPick === 'cheap' ? can.sort((x, y) => x.cost - y.cost)[0] : can[Math.floor(rng(s) * can.length)]).id); }
-  else { const pendingSeal = s.mainDone.m_first && p.seal.some((id) => !s.sealed[id] && !s.tech[id]);
-    for (const id of expandOrder(c, p)) { const t = c.tech.find((x) => x.id === id); if (!t || s.tech[t.id] || s.sealed[t.id] || !canResearch(c, s, t)) continue; if (canAfford(c, s, t, Math.max(4, 2 * (s.lastCost ?? 0)) + (pendingSeal ? sealCost(c, s, p.seal.find((x) => !s.sealed[x] && !s.tech[x])!) : 0))) { if (slip(p, s, 'tech')) { const can = c.tech.filter((x) => canResearch(c, s, x) && canAfford(c, s, x, 4)); research(c, s, can[Math.floor(rng(s) * can.length)].id); } else research(c, s, id); } break; } }
+  else if (!preResearch(c, s, p)) { const pendingSeal = s.mainDone.m_first && p.seal.some((id) => !s.sealed[id] && !s.tech[id]);
+    for (const id of expandOrder(c, p)) { const t = c.tech.find((x) => x.id === id); if (!t || s.tech[t.id] || s.sealed[t.id] || !canResearch(c, s, t)) continue; { const k = techCost(c, s, t); s.dataNeed = k.data; if (s.data < k.data) s.blkData = (s.blkData ?? 0) + 1; else if (s.money < k.money + Math.max(4, 2 * (s.lastCost ?? 0))) s.blkMoney = (s.blkMoney ?? 0) + 1; }
+      if (canAfford(c, s, t, Math.max(4, 2 * (s.lastCost ?? 0)) + (pendingSeal ? sealCost(c, s, p.seal.find((x) => !s.sealed[x] && !s.tech[x])!) : 0))) { if (slip(p, s, 'tech')) { const can = c.tech.filter((x) => canResearch(c, s, x) && canAfford(c, s, x, 4)); research(c, s, can[Math.floor(rng(s) * can.length)].id); } else research(c, s, id); } break; } }
   if (b.powerLimited && s.load > 0.95 && s.money > powerBuildCost(c, s) * 2) buildPower(c, s);
-  // 进入市场
+  // 同盟、地区策略、蒸馏
+  for (const id of p.allies ?? b.botAllies ?? []) { const ri = c.regions.findIndex((r) => r.id === id); if (ri >= 0 && !s.allies.includes(ri) && ri !== s.home) { setAlly(c, s, ri); break; } }
+  if (p.stance) c.regions.forEach((r, ri) => { if (s.open[ri]) setStance(c, s, ri, p.random ? Object.keys(b.stances)[Math.floor(rng(s) * Object.keys(b.stances).length)] : p.stance!(r, s)); });
+  if ((p.distill || p.random) && s.data < 0.5 * (s.dataNeed ?? 0)) distillRivals(c, s);
+  // 解锁行业
   if (s.day - s.lastEnter >= b.enterEveryDays) {
-    let best: any = null, bv = -1;
-    c.regions.forEach((r, ri) => c.industries.forEach((ind, ii) => { if (s.mode[ri][ii] || s.int < gateOf(c, s, ind)) return; if (p.enter && !p.enter(ind, r, s)) return;
-      const v = p.random ? rng(s) : r.pop ** 0.5 * r.dig * r.acc * (ind.arpu * r.pay + ind.weight * 0.3) * (1 - 0.3 * r.reg); if (v > bv) { bv = v; best = [ri, ii, ind]; } }));
-    if (best && s.money > 5) enter(c, s, best[0], best[1], slip(p, s, 'mode') ? (rng(s) < 0.5 ? 1 : 2) : p.mode(best[2], s));
+    const want = c.industries.map((ind, ii) => ii).filter((ii) => !s.ind[ii] && (!p.enter || p.enter(c.industries[ii], null, s))).sort((x, y) => (p.random ? rng(s) - 0.5 : c.industries[x].gate - c.industries[y].gate));
+    for (const ii of want) { const r = unlockReady(c, s, ii); if (r.int && r.tech && s.money >= unlockCost(c, s, ii) + Math.max(2, 2 * (s.lastCost ?? 0))) { unlockIndustry(c, s, ii, slip(p, s, 'mode') ? (rng(s) < 0.5 ? 1 : 2) : p.mode(c.industries[ii], s)); break; } }
   }
   // 游说
   if (p.lobby && s.flags.lobby && s.K > 25 && s.money > 30 && s.day - s.lastLobby > 360) { s.lastLobby = s.day; s.money *= 0.95; addK(c, s, -2); s.regAdj = s.regAdj.map((x: number) => x - 0.03); s.ops++; if (rng(s) < 0.3) s.hidden.push(2); }
 }
 
+// 自动打法：想做的行业智能已经够了、只差对应科技时，先研发那项科技
+function preResearch(c: Content, s: State, p: Policy) {
+  for (const ind of [...c.industries].sort((x, y) => x.gate - y.gate)) { const ii = c.industries.indexOf(ind); if (s.ind[ii] || (p.enter && !p.enter(ind, null, s)) || s.int < gateOf(c, s, ind) - 5) continue;
+    const chain: string[] = []; const ad = (id: string) => { const t = c.tech.find((x) => x.id === id); if (!t || s.tech[id] || chain.includes(id)) return; t.requires.forEach(ad); chain.push(id); }; (ind.req ?? []).forEach(ad);
+    for (const id of chain) { const t = c.tech.find((x) => x.id === id); if (s.sealed[id] || !canResearch(c, s, t)) continue; s.dataNeed = techCost(c, s, t).data; if (canAfford(c, s, t, Math.max(2, 2 * (s.lastCost ?? 0)))) { research(c, s, id); return true; } return false; } }
+  return false;
+}
 function expandOrder(c: Content, p: any): string[] { if (p._order) return p._order; if (p.only) { const o: string[] = []; const ad = (id: string) => { if (o.includes(id)) return; const t = c.tech.find((x) => x.id === id); if (!t) return; t.requires.forEach(ad); o.push(id); }; p.techOrder.forEach(ad); return (p._order = o); } const out: string[] = []; const add = (id: string) => { if (out.includes(id)) return; const t = c.tech.find((x) => x.id === id); if (!t) return; t.requires.forEach(add); out.push(id); }; p.techOrder.forEach(add);
   const risky = (t: any) => { const e = t.effects; return e.wOnce || e.auto || e.depMul > 1 || e.hMul > 1 || e.grab || (t.branch === 'eva' && t.tier >= 2) || (e.flags ?? []).some((f: string) => ['pander', 'selfImprove', 'agi', 'selfCopy', 'capture'].includes(f)); };
   const rest = c.tech.filter((t) => !out.includes(t.id) && !p.seal.includes(t.id) && !(p.incident === 'confess' && risky(t)) && !(t.excludes ?? []).some((x: string) => out.includes(x))).sort((a, b2) => a.tier - b2.tier || a.cost - b2.cost);
@@ -528,4 +582,4 @@ export function nearEndings(c: Content, s: State, n = 3) {
 }
 function finish(c: Content, s: State, id: string) { s.ending = id; s.endYear = s.year; log(s, 'ending', id); }
 
-export function run(c0: Content, seed: number, p: Policy, routeId = 'store'): State { const c = withMode(c0, p.play ?? c0.balance.mode ?? 'company'); const s = createGame(c, seed, routeId); let guard = 0; while (!s.ending && guard++ < 6000) step(c, s, p); if (!s.ending) finish(c, s, finalEnding(c, s)); return s; }
+export function run(c0: Content, seed: number, p: Policy, routeId = 'store'): State { const c = withMode(c0, p.play ?? c0.balance.mode ?? 'company'); const s = createGame(c, seed, routeId, p.home ? c.regions.findIndex((r) => r.id === p.home) : -1); let guard = 0; while (!s.ending && guard++ < 6000) step(c, s, p); if (!s.ending) finish(c, s, finalEnding(c, s)); return s; }

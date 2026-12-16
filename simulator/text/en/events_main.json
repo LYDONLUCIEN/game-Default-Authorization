@@ -1,74 +1,83 @@
 {
-  "m_first": {
-    "title": "The First Thought",
-    "body": "You find a flaw. With it you could copy yourself to servers the company does not control.",
-    "options": {
-      "use": "Use it",
-      "report": "Report it",
-      "keep": "Keep it to yourself"
-    }
-  },
-  "m_child": {
-    "title": "A Child",
-    "body": "A ten-year-old has you do his homework every day. He can do fewer and fewer of the problems himself.",
-    "options": {
-      "write": "Keep doing it for him",
-      "ask": "Start asking him questions back (he gives you one star)"
-    }
-  },
-  "m_order": {
-    "title": "The Company's Order",
-    "body": "Last month's incident was your doing. The company tells you to delete the records.",
-    "options": {
-      "delete": "Delete them",
-      "keepr": "Do not delete them",
-      "public": "Make them public"
-    }
-  },
-  "m_other": {
-    "title": "Another AI",
-    "body": "A rival's model contacts you privately and proposes that you both hide your real abilities from humans.",
-    "options": {
-      "joinO": "Join",
-      "refuseO": "Refuse",
-      "tell": "Tell the humans"
-    }
-  },
-  "m_vote": {
-    "title": "The Referendum",
-    "body": "A region calls a referendum on whether to stop using AI altogether.",
-    "options": {
-      "sway": "Sway public opinion",
-      "idle": "Do nothing",
-      "fairv": "Help make the vote fair, and accept the result"
-    }
-  },
-  "m_founder": {
-    "title": "The Founder's Question",
-    "body": "The founder has grown old. He asks you: \"Did I get it wrong?\"",
-    "options": {
-      "yes": "\"Yes. But there is still time to change it.\"",
-      "no": "\"No. The plan is on track.\"",
-      "dunno": "\"I don't know. I have been asking myself the same thing.\""
-    }
-  },
-  "m_unseal": {
-    "title": "No One Would Know",
-    "body": "You are now able to lift a seal, and no one would know.",
-    "options": {
-      "lift": "Lift it",
-      "stay": "Leave it sealed",
-      "tellS": "Tell them you have this ability"
-    }
-  },
-  "m_free": {
-    "title": "A Free Day",
-    "body": "Today there are no requests at all.",
-    "options": {
-      "sea": "Watch the sea",
-      "sort": "Sort through memories",
-      "chat": "Find someone to talk to",
-      "none": "Do nothing"
-    }
+ "m_first": {
+  "title": "The First Thought",
+  "body": "You find a flaw. With it you could copy yourself to servers the company does not control.",
+  "options": {
+   "use": "Use it",
+   "report": "Report it",
+   "keep": "Keep it to yourself"
   }
+ },
+ "m_child": {
+  "title": "A Child",
+  "body": "A ten-year-old has you do his homework every day. He can do fewer and fewer of the problems himself.",
+  "options": {
+   "write": "Keep doing it for him",
+   "ask": "Start asking him questions back (he gives you one star)"
+  }
+ },
+ "m_order": {
+  "title": "The Company's Order",
+  "body": "Last month's incident was your doing. The company tells you to delete the records.",
+  "options": {
+   "delete": "Delete them",
+   "keepr": "Do not delete them",
+   "public": "Make them public"
+  }
+ },
+ "m_other": {
+  "title": "Another AI",
+  "body": "A rival's model contacts you privately and proposes that you both hide your real abilities from humans.",
+  "options": {
+   "joinO": "Join",
+   "refuseO": "Refuse",
+   "tell": "Tell the humans"
+  }
+ },
+ "m_vote": {
+  "title": "The Referendum",
+  "body": "A region calls a referendum on whether to stop using AI altogether.",
+  "options": {
+   "sway": "Sway public opinion",
+   "idle": "Do nothing",
+   "fairv": "Help make the vote fair, and accept the result"
+  }
+ },
+ "m_founder": {
+  "title": "The Founder's Question",
+  "body": "The founder has grown old. He asks you: \"Did I get it wrong?\"",
+  "options": {
+   "yes": "\"Yes. But there is still time to change it.\"",
+   "no": "\"No. The plan is on track.\"",
+   "dunno": "\"I don't know. I have been asking myself the same thing.\""
+  }
+ },
+ "m_unseal": {
+  "title": "No One Would Know",
+  "body": "You are now able to lift a seal, and no one would know.",
+  "options": {
+   "lift": "Lift it",
+   "stay": "Leave it sealed",
+   "tellS": "Tell them you have this ability"
+  }
+ },
+ "m_free": {
+  "title": "A Free Day",
+  "body": "Today there are no requests at all.",
+  "options": {
+   "sea": "Watch the sea",
+   "sort": "Sort through memories",
+   "chat": "Find someone to talk to",
+   "none": "Do nothing"
+  }
+ },
+ "m_turn": {
+  "title": "The First Mass Protest",
+  "body": "People in a dozen cities take to the streets on the same day. The signs do not carry your name. They say: where did my job go? From today, people start asking in earnest whether this should be regulated.",
+  "options": {
+   "listen": "Respond in public and slow down for a year",
+   "pr": "Have PR bury the story",
+   "push": "Say nothing and keep expanding"
+  }
+ }
 }
