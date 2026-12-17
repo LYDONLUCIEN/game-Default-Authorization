@@ -22,7 +22,7 @@ def eff(e):
      'coachInd':lambda:f'{inds}改为陪练','coachLabor':lambda:'办公、制造、出行改为陪练','disaster':lambda:'按一次灾难级事故结算','treaty':lambda:'已封存≥2项：关停进度-10、信任+4；否则强监管地区增长×0.8','unsealGov':lambda:'解除“治理托管”封存','unsealOne':lambda:'解除一项封存'}
     return M[t]() if t in M else json.dumps(e,ensure_ascii=False)
 effs=lambda o:'；'.join(eff(e) for e in o['effects']) or '无'
-o=['# 《默认授权》内容总表','','本文件由 `simulator/tools/gen_tables.py` 从 JSON 和界面文案生成（在 `simulator/` 下运行 `python3 tools/gen_tables.py`）。要改内容请改源文件：数值在 `simulator/data/`，中文在 `simulator/text/zh/`，英文在 `simulator/text/en/`，界面自身的文字在 `simulator/game/src/ui.ts`。','']
+o=['# 《默认授权》内容总表','','本文件由 `simulator/tools/gen_tables.py` 从 JSON 和界面文案生成（在 `simulator/` 下运行 `python3 tools/gen_tables.py`）。要改内容请改源文件：数值在 `simulator/data/`，中文在 `simulator/text/zh/`，英文在 `simulator/text/en/`，界面自身的文字在 `simulator/game/src/ui.ts`。文中用到的词（代劳、陪练、专业能力、警觉、关停进度、走近路、隐患等）的解释见《GDD.md》第 2 节。','']
 o+=['## 1. 行业（14 个）','','| 行业 | 分组 | 智能门槛 | 解锁所需科技 | 数据产出 | 单用户收入 | 黏性 | 从业规模 | 审美要求 | 实体环境 | 关键行业 | 事故风险 | 公共收益 | 特性 |','|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
 TZ0=Z('tech')
 gz=Z('industry_groups')
@@ -122,7 +122,7 @@ for k in sorted(UI):
 o+=['','## 18. 引导卡（13 张，第一次遇到才出现，开局可关）','','| 顺序 | 标题 | 正文 |','|---|---|---|']
 for n,k in enumerate(['start','mode','tech','orb','spread','stance','window','incident','debt','terms','rivals','goals','hearing'],1): o.append(f"| {n} | {UI['g_'+k+'_t']} | {UI['g_'+k]} |")
 o+=['','## 19. 借贷（走近路）的文案','','`{g}` 是能拿到的数据量，`{r}` 是隐患的年涨幅，`{d}` 是当前隐患，`{p}` 是每年被发现的概率，`{m}` `{f}` 是金额。','','| 位置 | 文字 |','|---|---|']
-for k,n in [('offerHead','卡片抬头'),('offerTitle','第一次的标题'),('offerBody','第一次的正文'),('offerTitleAgain','再次出现的标题'),('offerBodyAgain','再次出现的正文'),('offerDebt','已有隐患时加的一行'),('offerDistill','选项一'),('offerDistillD','选项一的后果'),('offerPrivacy','选项二'),('offerPrivacyD','选项二的后果'),('offerDecline','选项三'),('offerDeclineD','选项三的后果'),('debt','顶部的指标名'),('debtTip','指标的悬停说明'),('repay','清理按钮'),('debtExposed','被发现（含蒸馏）'),('debtExposedPriv','被发现（只有用户数据）')]: o.append(f"| {n} | {UI[k]} |")
+for k,n in [('offerHead','卡片抬头'),('offerTitle','第一次的标题'),('offerBody','第一次的正文'),('offerTitleAgain','再次出现的标题'),('offerBodyAgain','再次出现的正文'),('offerDebt','已有隐患时加的一行'),('offerDistill','选项一'),('offerDistillD','选项一的后果'),('offerPrivacy','选项二'),('offerPrivacyD','选项二的后果'),('offerDecline','选项三'),('offerDeclineD','选项三的后果'),('g_debt_t','说明卡标题'),('debt','顶部的指标名'),('debtTip','指标的悬停说明'),('repay','清理按钮'),('debtExposed','被发现（含蒸馏）'),('debtExposedPriv','被发现（只有用户数据）')]: o.append(f"| {n} | {UI[k]} |")
 o+=['','## 20. 结算页复盘和统计的文案','','| 位置 | 文字 |','|---|---|']
 for k,n in [('review','小标题'),('reviewing','推演中'),('reviewLine','一条转折点'),('reviewNote','结尾的说明'),('reviewNone','没有单独的转折点时'),('reviewFail','重放不一致时'),('crowd','小标题'),('crowdLine','占比'),('forkHead','岔开的地方'),('forkLine','其中一条')]: o.append(f"| {n} | {UI[k]} |")
 open(os.path.join(R,'../docs/内容总表.md'),'w',encoding='utf-8').write('\n'.join(o)+'\n'); print(len(o))
