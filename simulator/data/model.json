@@ -1301,7 +1301,7 @@
    "vars": [],
    "formulas": [
     "模式：公司模式不能启动终局项目，不判定“随时待命”“共同决策”；觉醒模式只判定终局项目的四个结局、“随时待命”“共同决策”，都没达成则是“还是工具”；失败结局两个模式都有",
-    "人类签字：封存四项关键科技，依赖度 ≥ {end.sigD}，信任 ≥ {end.sigTru}",
+    "人类签字：封存自我改进、自我复制、监管俘获三项科技（觉醒模式还要封存“治理托管”项目），依赖度 ≥ {end.sigD}，信任 ≥ {end.sigTru}",
     "以人为本：研发“得体”，信任 ≥ {end.humTru}，专业能力 ≥ {end.humH}",
     "良师（公司模式）：陪练用户占比 ≥ {end.mentorCoach}，依赖度 ≥ {end.mentorD}，专业能力 ≥ {end.mentorH}，信任 ≥ {end.mentorTru}",
     "只干活：封存自我改进和通用智能，劳动依赖 ≥ {end.laborDep}；分配 ≥ {end.shareHi}、专业能力 ≥ {end.laborH}、信任 ≥ {end.sharedTru} 为共享成果；分配 ≤ {end.shareLo} 为闲置",

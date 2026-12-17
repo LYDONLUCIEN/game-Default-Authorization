@@ -311,7 +311,7 @@
   },
   "mon": {
     "name": "Background Monitoring",
-    "desc": "Deploys usage monitoring and automatic settlement in every region; research points and funds are collected without clicking. Automatic collection yields 80% of manual.",
+    "desc": "Deploys usage monitoring and automatic settlement in every region; training data is collected without clicking. Automatic collection yields 80% of manual.",
     "real": "Ops automation"
   },
   "open_w": {
@@ -436,7 +436,7 @@
   },
   "sci_unify": {
     "name": "Autonomous Research System",
-    "desc": "Capabilities in mathematics, materials, biology and physics join up: the AI sets its own questions, runs labs and publishes. Research output rises by half; discovery is no longer limited by the number of scientists.",
+    "desc": "Capabilities in mathematics, materials, biology and physics join up: the AI sets its own questions, runs labs and publishes. Training-data output rises by half; discovery is no longer limited by the number of scientists.",
     "real": "AI scientist"
   }
 }
