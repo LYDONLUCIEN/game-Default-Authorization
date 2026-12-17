@@ -211,9 +211,10 @@
     "要经费：收入 ×1.25，数据 ×0.6，增长 ×0.9",
     "政策优惠：增长 ×1.4，吸引力 ×1.2，收入 ×0.7",
     "排他封锁：对手吸引力 ×0.8，数据 ×1.1，当地监管 +0.15",
-    "深度采集：数据 ×2，依赖增速 ×1.3，失业压力 ×1.4，当地监管 +0.1",
+    "深度采集：数据 ×2，依赖增速 ×1.3，失业压力 ×1.4，当地监管 +0.1；信任每年 −{harvestTru} × 深度采集地区的人口占比",
     "同一地区两次更改至少间隔 {stanceCooldown} 天",
-    "蒸馏对手的模型：花费 {distillCost} × 科技涨价系数，得到 {distillData} × (对手智能/20)^{distillPow} PB 数据；警觉 +{distillW}；有 {distillCatch} 的概率被发现，记为一次隐瞒；两次至少间隔 {distillCooldown} 天"
+    "蒸馏对手的模型：花费 {distillCost} × 科技涨价系数，得到 {distillData} × (对手智能/20)^{distillPow} PB 数据；警觉 +{distillW}；两次至少间隔 {distillCooldown} 天",
+    "蒸馏有 {distillCatch} 的概率被发现：对方起诉、股价下跌，损失现有资金的 {distillFine}，{distillNoFund} 天内不能融资，信任 −{distillTru}，警觉再 +{distillCaughtW}"
    ],
    "params": [
     [
@@ -243,6 +244,26 @@
     [
      "distillCooldown",
      "两次蒸馏的间隔（天）"
+    ],
+    [
+     "distillFine",
+     "蒸馏被发现时损失的资金比例"
+    ],
+    [
+     "distillNoFund",
+     "蒸馏被发现后不能融资的天数"
+    ],
+    [
+     "distillTru",
+     "蒸馏被发现时下降的信任"
+    ],
+    [
+     "distillCaughtW",
+     "蒸馏被发现时额外增加的警觉"
+    ],
+    [
+     "harvestTru",
+     "全部地区深度采集时每年下降的信任"
     ]
    ]
   },
@@ -490,7 +511,7 @@
    ],
    "formulas": [
     "警觉每年流入 = {wSpeedCoef} × max(0, 依赖度年涨幅 − {wSpeedFree}) + {wUCoef} × max(0, 失业压力 − {wUFree})",
-    "@data 数据有限时再加：{dataGrabW} × 数据采集类科技数",
+    "数据采集类科技再加：{dataGrabW} × 数据采集类科技数",
     "@power 电力有限时再加：{powerW} × max(0, 电力负载 − 1)",
     "流入 × (1 − {coachWRelief} × 陪练用户占比)",
     "流入再 × (1 − 逃逸/{evaDiv}) × (1 − {wNewsRelief} × 新闻行业依赖)",
@@ -835,7 +856,7 @@
     "上一条里的 {orbShare} 以地图光球出现，20 秒不点就消失；“后台监控”研发后自动收取 {orbAuto}",
     "每次主线事件：训练数据 + {dataEvent}",
     "合成数据：训练数据每天 + 合成数据值 × {synth} × 智能/50",
-    "每项数据采集类科技：警觉每年 + {dataGrabW}",
+    "每项数据采集类科技：警觉每年 + {dataGrabW}；信任每年 −{grabTru}",
     "电力占用 = (Σ 已研发科技的电力 × {techPower} + {powerPerUser} × 用户数) × 节能倍率",
     "电力容量 = ({powerCap0} + {powerStep} × 扩建次数) × 容量倍率",
     "扩建一次花资金 {powerBuildCost} × (1 + {powerBuildStep} × 扩建次数)",
@@ -936,6 +957,10 @@
     [
      "dataPow",
      "数据用户量的指数（小于 1：用户越多，每人带来的新数据越少）"
+    ],
+    [
+     "grabTru",
+     "每项数据采集类科技每年下降的信任"
     ]
    ]
   },

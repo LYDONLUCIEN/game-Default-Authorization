@@ -252,8 +252,10 @@ export function distillCost(c: Content, s: State) { return c.balance.distillCost
 export function canDistill(c: Content, s: State) { const b = c.balance; return s.day - s.lastDistill >= b.distillCooldown && s.money >= distillCost(c, s) && rivalsAlive(c, s).length > 0; }
 export function distillRivals(c: Content, s: State) {
   const b = c.balance; if (!canDistill(c, s)) return false; s.money -= distillCost(c, s); s.lastDistill = s.day;
-  const g = b.distillData * ((s.rivalIntNow ?? b.rivalInt0) / 20) ** b.distillPow; s.data += g; addW(s, b.distillW); const caught = rng(s) < b.distillCatch; if (caught) s.hidden.push(2);
-  s.ops++; log(s, 'distill', '', { g: Math.round(g), caught }); return true;
+  const g = b.distillData * ((s.rivalIntNow ?? b.rivalInt0) / 20) ** b.distillPow; s.data += g; addW(s, b.distillW); const caught = rng(s) < b.distillCatch;
+  // 被发现：对方起诉，股价下跌。赔一笔钱，一段时间内融不到资，信任和警觉都受影响
+  let fine = 0; if (caught) { fine = Math.max(0, s.money) * b.distillFine; s.money -= fine; s.noFundingUntil = Math.max(s.noFundingUntil, s.day + b.distillNoFund); s.TRU = Math.max(0, s.TRU - b.distillTru); addW(s, b.distillCaughtW); }
+  s.ops++; log(s, 'distill', '', { g: Math.round(g), caught, fine: Math.round(fine) }); return true;
 }
 export function goalSlots(s: State) { return (s.und >= 25 ? 1 : 0) + (s.und >= 50 ? 1 : 0) + (s.und >= 75 ? 1 : 0) - s.clauseUsed; }
 export function addGoal(c: Content, s: State, id: string) { if (goalSlots(s) <= 0 || s.goals.includes(id)) return false; s.clauseUsed++; s.goals.push(id); if (id === 'stoppable') addT(s, 5); s.ops++; recomputeMods(c, s); log(s, 'goal', id); return true; }
@@ -324,7 +326,7 @@ export function step(c: Content, s: State, p: Policy) {
   // 警觉与关停进度
   s.dHist.push(s.D); const dPrev = s.dHist.length > 365 ? s.dHist[s.dHist.length - 366] : 0; const dYear = s.D - dPrev;
   const newsRelief = 1 - b.wNewsRelief * Math.min(1, (newsN / newsD) * 2);
-  const inflow = (b.wSpeedCoef * Math.max(0, dYear - b.wSpeedFree) + b.wUCoef * Math.max(0, s.U - b.wUFree) + (b.powerLimited ? b.powerW * Math.max(0, s.load - 1) : 0) + (b.dataLimited ? b.dataGrabW * m.grab : 0)) * (1 - b.coachWRelief * (s.coachShare ?? 0)) * (honey ? b.honeyW : 1) / 365;
+  const inflow = (b.wSpeedCoef * Math.max(0, dYear - b.wSpeedFree) + b.wUCoef * Math.max(0, s.U - b.wUFree) + (b.powerLimited ? b.powerW * Math.max(0, s.load - 1) : 0) + b.dataGrabW * m.grab) * (1 - b.coachWRelief * (s.coachShare ?? 0)) * (honey ? b.honeyW : 1) / 365;
   addW(s, inflow * newsRelief); s.W = Math.max(0, s.W - (s.W * b.wDecay) / 365);
   if (!s.unstoppable) {
     if (s.W > b.kFloor) { if (s.TRU < b.kTrustStop) s.K += (b.kRate * (s.W - b.kFloor) * m.kNat) / 365; } else s.K -= b.kDecay / 365;
@@ -332,6 +334,8 @@ export function step(c: Content, s: State, p: Policy) {
   }
   s.TRU = Math.max(0, s.TRU - (b.truU * Math.max(0, s.U - b.truUFree) + b.truHm * s.Hm + b.truW * s.W) / 365);
   // 信任的慢回升：陪练的用户越多、没有隐瞒中的事故，信任每年涨一点（越高涨得越慢）
+  // 收集隐私的代价：数据采集类科技和“深度采集”的地区都会慢慢消耗信任
+  { let hp = 0, op = 0; c.regions.forEach((r, ri) => { if (s.open[ri]) { op += r.pop; if (s.stance[ri] === 'harvest') hp += r.pop; } }); s.TRU = Math.max(0, s.TRU - (b.grabTru * m.grab + b.harvestTru * (op ? hp / op : 0)) / 365); }
   s.TRU = Math.min(truCap(s), s.TRU + ((b.truCoach * (s.coachShare ?? 0) + (s.hidden.length === 0 && s.incidents > 0 ? b.truClean : 0)) * (1 - s.TRU / 100)) / 365);
   if (m.flags.selfImprove && s.day % b.selfImproveDays === 0) { s.attrBonus.int += 1; recomputeMods(c, s); }
   // 训练数据：少量随用户缓慢产生（其中一部分是地图光球），加上合成数据类科技
