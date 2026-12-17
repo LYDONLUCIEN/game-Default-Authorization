@@ -335,7 +335,7 @@ export function step(c: Content, s: State, p: Policy) {
   s.TRU = Math.max(0, s.TRU - (b.truU * Math.max(0, s.U - b.truUFree) + b.truHm * s.Hm + b.truW * s.W) / 365);
   // 信任的慢回升：陪练的用户越多、没有隐瞒中的事故，信任每年涨一点（越高涨得越慢）
   // 收集隐私的代价：数据采集类科技和“深度采集”的地区都会慢慢消耗信任
-  { let hp = 0, op = 0; c.regions.forEach((r, ri) => { if (s.open[ri]) { op += r.pop; if (s.stance[ri] === 'harvest') hp += r.pop; } }); s.TRU = Math.max(0, s.TRU - (b.grabTru * m.grab + b.harvestTru * (op ? hp / op : 0)) / 365); }
+  { let hp = 0, op = 0; c.regions.forEach((r, ri) => { op += r.pop; if (s.open[ri] && s.stance[ri] === 'harvest') hp += r.pop; }); s.TRU = Math.max(0, s.TRU - (b.grabTru * m.grab + b.harvestTru * (op ? hp / op : 0)) / 365); }
   s.TRU = Math.min(truCap(s), s.TRU + ((b.truCoach * (s.coachShare ?? 0) + (s.hidden.length === 0 && s.incidents > 0 ? b.truClean : 0)) * (1 - s.TRU / 100)) / 365);
   if (m.flags.selfImprove && s.day % b.selfImproveDays === 0) { s.attrBonus.int += 1; recomputeMods(c, s); }
   // 训练数据：少量随用户缓慢产生（其中一部分是地图光球），加上合成数据类科技
