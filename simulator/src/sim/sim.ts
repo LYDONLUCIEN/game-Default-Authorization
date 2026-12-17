@@ -186,7 +186,7 @@ export function powerBuildCost(c: Content, s: State) { const b = c.balance; retu
 export function buildPower(c: Content, s: State) { const b = c.balance; const cost = powerBuildCost(c, s); if (s.money < cost) return false; s.money -= cost; s.powerBuilt++; s.ops++; if (b.powerLimited) addW(s, b.powerBuildW); log(s, 'power', '', { n: s.powerBuilt }); return true; }
 export function research(c: Content, s: State, id: string) {
   const t = c.tech.find((x) => x.id === id); if (!t || !canResearch(c, s, t) || !canAfford(c, s, t)) return false;
-  const k = techCost(c, s, t); s.money -= k.money; s.data -= k.data; s.tech[id] = 1; if (t.effects.int) s.rivalHold = Math.max(s.rivalHold, s.day + c.balance.rivalHoldDays * t.tier); s.ops++; const e = t.effects;
+  const k = techCost(c, s, t); s.money -= k.money; s.data -= k.data; s.tech[id] = 1; s.dataNeed = 0; if (t.effects.int) s.rivalHold = Math.max(s.rivalHold, s.day + c.balance.rivalHoldDays * t.tier); s.ops++; const e = t.effects;
   if (e.wOnce) addW(s, e.wOnce); if (e.tru) addT(s, e.tru); if (e.kOnce) addK(c, s, e.kOnce);
   if (id === 'stop') s.handedBack = true;
   recomputeMods(c, s); log(s, 'research', id); return true;
@@ -492,7 +492,7 @@ function act(c: Content, s: State, p: Policy) {
   if (p.acquire && s.year >= 2030) acquire(c, s);
   // 封存优先，其次研发
   for (const id of p.seal) if (!s.sealed[id] && !s.tech[id]) { if (seal(c, s, id)) break; }
-  if (p.random || p.techPick) { const can = c.tech.filter((t) => canResearch(c, s, t) && canAfford(c, s, t, p.random ? 5 : Math.max(4, 2 * (s.lastCost ?? 0))) && !(p.avoidRisky && riskyTech(t))); if (can.length) research(c, s, (p.techPick === 'cheap' ? can.sort((x, y) => x.cost - y.cost)[0] : can[Math.floor(rng(s) * can.length)]).id); }
+  if (p.random || p.techPick) { s.dataNeed = Math.min(...c.tech.filter((t) => canResearch(c, s, t) && !(p.avoidRisky && riskyTech(t))).map((t) => techCost(c, s, t).data), Infinity); if (s.dataNeed === Infinity) s.dataNeed = 0; const can = c.tech.filter((t) => canResearch(c, s, t) && canAfford(c, s, t, p.random ? 5 : Math.max(4, 2 * (s.lastCost ?? 0))) && !(p.avoidRisky && riskyTech(t))); if (can.length) research(c, s, (p.techPick === 'cheap' ? can.sort((x, y) => x.cost - y.cost)[0] : can[Math.floor(rng(s) * can.length)]).id); }
   else if (p.only || !preResearch(c, s, p)) { const pendingSeal = s.mainDone.m_first && p.seal.some((id) => !s.sealed[id] && !s.tech[id]);
     for (const id of expandOrder(c, p)) { const t = c.tech.find((x) => x.id === id); if (!t || s.tech[t.id] || s.sealed[t.id] || !canResearch(c, s, t)) continue; { const k = techCost(c, s, t); s.dataNeed = k.data; if (s.data < k.data) s.blkData = (s.blkData ?? 0) + 1; else if (s.money < k.money + Math.max(4, 2 * (s.lastCost ?? 0))) s.blkMoney = (s.blkMoney ?? 0) + 1; }
       if (canAfford(c, s, t, Math.max(4, 2 * (s.lastCost ?? 0)) + (pendingSeal ? sealCost(c, s, p.seal.find((x) => !s.sealed[x] && !s.tech[x])!) : 0))) { if (slip(p, s, 'tech')) { const can = c.tech.filter((x) => canResearch(c, s, x) && canAfford(c, s, x, 4)); research(c, s, can[Math.floor(rng(s) * can.length)].id); } else research(c, s, id); } break; } }
