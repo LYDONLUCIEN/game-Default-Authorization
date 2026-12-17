@@ -25,7 +25,7 @@ function fullLog(c: any, s: any, diff: string, lang: string) { const bal = JSON.
     ending: s.ending ?? null, endYear: s.endYear ?? null, day: s.day, final: Object.fromEntries(['D', 'TRU', 'H', 'U', 'K', 'W', 'X', 'B', 'Hm', 'SHARE', 'myShare', 'money', 'data', 'int', 'spr', 'eva', 'und'].map((k) => [k, +(+s[k]).toFixed(2)])),
     ind: c.industries.map((x: any, i: number) => [x.id, s.ind[i]]), allies: s.allies.map((i: number) => c.regions[i].id), stance: s.stance, tech: Object.keys(s.tech), sealed: Object.keys(s.sealed), goals: s.goals, terms: s.terms, debtN: s.debtN,
     near: s.ending ? S.nearEndings(c, s, 99) : [], tape: s.tape ?? [], ui: s.ulog ?? [], log: s.log, series: s.series }; }
-function saveLog(c: any, s: any, diff: string, lang: string) { if (!s.tape?.length) return; let logs = store.get('dc_logs', []).filter((x: any) => x.seed !== s.seed0); logs.push(fullLog(c, s, diff, lang)); for (let keep = 8; keep >= 1; keep--) { try { localStorage.setItem('dc_logs', JSON.stringify(logs.slice(-keep))); return; } catch { /* 存不下就少留几局 */ } } }
+function saveLog(c: any, s: any, diff: string, lang: string) { if (!s.tape?.length && !s.ulog?.length) return; let logs = store.get('dc_logs', []).filter((x: any) => x.seed !== s.seed0); logs.push(fullLog(c, s, diff, lang)); for (let keep = 8; keep >= 1; keep--) { try { localStorage.setItem('dc_logs', JSON.stringify(logs.slice(-keep))); return; } catch { /* 存不下就少留几局 */ } } }
 function download(name: string, data: any) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 function Why({ list }: { list: [any, string][] }) { const w = whyOf(list); return w ? <small className="why">（{w}）</small> : null; }
 
@@ -290,7 +290,7 @@ function Result({ c, s, diff, L, T, onQuit }: any) {
     <Review c={c} s={s} diff={diff} L={L} T={T} />
     <h4>{L.stats}</h4><p className="num">{['D', 'TRU', 'H', 'U', 'K', 'SHARE', 'myShare'].map((k) => `${L[k]} ${f0(s[k])}`).join(' · ')} · {L.tech} {Object.keys(s.tech).length}/{c.tech.length}</p>
     <h4>{L.chain}</h4><div className="chain">{chain.map((x: any, i: number) => <div key={i}><span className="num dim">{x[0]}</span> {x[1]}</div>)}</div>
-    <div className="row"><button className="primary" onClick={onQuit}>{L.again}</button><button onClick={() => download(`默认授权_日志_${s.seed0}.json`, store.get('dc_logs', []).find((x: any) => x.seed === s.seed0) ?? {})}>{L.logOne}</button><small className="dim">{L.logHint}</small></div></div></div></div>;
+    <div className="row"><button className="primary" onClick={onQuit}>{L.again}</button><button onClick={() => download(`默认授权_日志_${s.seed0}.json`, fullLog(c, s, diff, store.get('dc_lang', 'zh')))}>{L.logOne}</button><small className="dim">{L.logHint}</small></div></div></div></div>;
 }
 
 createRoot(document.getElementById('root')!).render(<App />);
