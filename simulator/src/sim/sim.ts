@@ -33,7 +33,7 @@ export function createGame(c: Content, seed: number, routeId = 'store', home = -
     lastLobby: -999, bal: c.balance,
     terms: Object.fromEntries(c.terms.map((t) => [t.id, t.default])), termsLast: -9999, priceUntil: c.regions.map(() => 0), lastPrice: -9999, acquired: 0, rivalIncidents: 0, queue: [] as any[], orbPool: 0, appealable: {} as any, human: false, home, hearingUntil: 0,
     rivalOut: {} as any, rivalHits: {} as any, rivalReg: c.regions.map(() => 1), truceUntil: 0, bans: {} as any, lastBan: -9999,
-    ind: c.industries.map(() => 0), open: c.regions.map(() => 0), reach: c.regions.map(() => 0), allies: [] as number[], stance: c.regions.map(() => 'balanced'), stanceAt: c.regions.map(() => -9999), phase: 0, turnU: 0, turnYear: 0, lastDistill: -9999,
+    ind: c.industries.map(() => 0), indSwitchUntil: c.industries.map(() => 0), open: c.regions.map(() => 0), reach: c.regions.map(() => 0), allies: [] as number[], stance: c.regions.map(() => 'balanced'), stanceAt: c.regions.map(() => -9999), phase: 0, turnU: 0, turnYear: 0, lastDistill: -9999,
   };
   if (s.home < 0) s.home = Math.max(0, c.regions.findIndex((r) => r.id === (c.balance.defaultHome ?? 'ea')));
   s.open[s.home] = 1; s.reach[s.home] = 1;
@@ -221,7 +221,7 @@ export function unlockReady(c: Content, s: State, ii: number) { const ind = c.in
 function openCell(c: Content, s: State, ri: number, ii: number) {
   if (s.mode[ri][ii] || !s.ind[ii]) return; const ind = c.industries[ii];
   if (!s.dataTaken[ri + '_' + ii]) { s.dataTaken[ri + '_' + ii] = 1; const g = c.balance.dataGain * (ind.datay ?? 1) * c.regions[ri].pop * c.regions[ri].dig * stanceOf(c, s, ri, 'data'); s.data += g; s.dataGot = (s.dataGot ?? 0) + g; }
-  s.mode[ri][ii] = s.ind[ii]; s.S[ri][ii] = Math.max(s.S[ri][ii], 0.05);
+  s.mode[ri][ii] = s.ind[ii]; s.switchUntil[ri][ii] = s.indSwitchUntil[ii]; s.S[ri][ii] = Math.max(s.S[ri][ii], 0.05);
 }
 export function unlockIndustry(c: Content, s: State, ii: number, mode: 1 | 2) {
   if (s.ind[ii]) return false; const r = unlockReady(c, s, ii); if (!r.int || !r.tech || !r.money) return false;
@@ -229,7 +229,7 @@ export function unlockIndustry(c: Content, s: State, ii: number, mode: 1 | 2) {
 }
 // 代劳还是陪练：按行业选，全球统一。切换后 90 天内这个行业不增长
 export function setIndMode(c: Content, s: State, ii: number, mode: 1 | 2) {
-  if (!s.ind[ii] || s.ind[ii] === mode) return false; s.ind[ii] = mode;
+  if (!s.ind[ii] || s.ind[ii] === mode) return false; s.ind[ii] = mode; s.indSwitchUntil[ii] = s.day + 90;
   c.regions.forEach((_, ri) => { if (s.mode[ri][ii]) { s.mode[ri][ii] = mode; s.switchUntil[ri][ii] = s.day + 90; } }); s.ops++; log(s, 'mode', c.industries[ii].id, { mode }); return true;
 }
 function openRegion(c: Content, s: State, ri: number, how: string) {
