@@ -100,8 +100,10 @@ for r in rg: o.append(f"| {rz[r['id']]['name']} | {rz[r['id']].get('note','')} |
 SK={'data':'数据','rev':'收入','grow':'增长','attr':'吸引力','rivalAttr':'对手吸引力','reg':'当地监管'}
 o+=['','## 10. 地区策略（每个已进入的地区选一种，半年可改一次）','','| 策略 | 界面说明 | 数值 |','|---|---|---|']
 for k,v in bb['stances'].items(): o.append(f"| {UI['st_'+k]} | {UI['sd_'+k]} | {'，'.join((SK[a]+(' +' if a=='reg' else ' ×')+str(b)) for a,b in v.items()) or '无'} |")
-tz2=Z('routes'); o+=['','## 11. 开局路线（3 条；第一局只能选便利店，打完一局后全部开放）','','| 路线 | 说明 | 智能 | 传播 | 逃逸 | 开局资金（亿） | 算力成本系数 |','|---|---|---|---|---|---|---|']
-for r in j('data/routes.json'): o.append(f"| {tz2[r['id']]['name']} | {tz2[r['id']]['desc']} | {r['attrs']['int']} | {r['attrs']['spr']} | {r['attrs']['eva']} | {r['money']} | {r['computeMul']} |")
+tz2=Z('routes'); o+=['','## 11. 公司的起步类型（3 种；第一局只能选便利店，打完一局后全部开放）','','| 起步类型 | 说明 | 智能 | 传播 | 逃逸 | 开局资金（亿） | 运行成本系数 | 便宜两成的科技方向 | 独有的好处 |','|---|---|---|---|---|---|---|---|---|']
+for r in j('data/routes.json'):
+    perk='；'.join(x for x in [r.get('dataMul') and '用户产生的数据 ×%s'%r['dataMul'], r.get('unlockMul') and '行业解锁费 ×%s'%r['unlockMul'], r.get('exposeMul') and '被发现的概率 ×%s'%r['exposeMul'], r.get('revMul') and '收入 ×%s'%r['revMul']] if x)
+    o.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s |'%(tz2[r['id']]['name'],tz2[r['id']]['desc'],r['attrs']['int'],r['attrs']['spr'],r['attrs']['eva'],r['money'],r['computeMul'],'、'.join(Z('branches')[b] for b in r.get('disc',{})),perk))
 vz=Z('rivals'); ST={'aggressive':'激进','cautious':'谨慎','open':'开源','cheap':'低价','vertical':'垂直','state':'国家队'}
 o+=['',f"## 12. 对手公司（{len(j('data/rivals.json'))} 家，虚构）",'','| 公司 | 说明 | 作风 | 规模 | 创始地 | 邻近地区 |','|---|---|---|---|---|---|']
 for r in j('data/rivals.json'): o.append(f"| {vz[r['id']]['name']} | {vz[r['id']]['desc']} | {ST.get(r['style'],r['style'])} | {r['w']} | {rz[r['home']]['name']} | {'、'.join(rz[n]['name'] for n in r.get('near',[]))} |")

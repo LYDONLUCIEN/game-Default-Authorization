@@ -178,7 +178,8 @@ export function canResearch(c: Content, s: State, t: any) {
 }
 // 科技价格：资金随已研发数量上涨；训练数据只在“数据有限”的难度下收取；电力是长期占用
 export function techCost(c: Content, s: State, t: any) { const b = c.balance; const n = Object.keys(s.tech).length;
-  return { money: t.cost * b.techMoney * b.techInfl ** n, data: b.dataLimited ? (t.data ?? 0) * t.cost * b.techData * b.dataInfl ** n * s.mods.dataEff : 0, power: (t.power ?? 0) * b.techPower * s.mods.powerEff }; }
+  const rd = s.route.disc?.[t.branch] ?? 1; // 起步类型在自己擅长的方向上更便宜
+  return { money: t.cost * b.techMoney * b.techInfl ** n * rd, data: b.dataLimited ? (t.data ?? 0) * t.cost * b.techData * b.dataInfl ** n * s.mods.dataEff * rd : 0, power: (t.power ?? 0) * b.techPower * s.mods.powerEff }; }
 export function canAfford(c: Content, s: State, t: any, reserve = 0) { const k = techCost(c, s, t); return s.money >= k.money + reserve && s.data >= k.data; }
 export function powerUse(c: Content, s: State) { const b = c.balance; let u = b.powerPerUser * (s.usersIdx ?? 0); for (const t of c.tech) if (s.tech[t.id]) u += (t.power ?? 0) * b.techPower; return u * s.mods.powerEff; }
 export function powerCap(c: Content, s: State) { const b = c.balance; return (b.powerCap0 + b.powerStep * s.powerBuilt) * s.mods.powerCap; }
@@ -216,7 +217,7 @@ export function setStance(c: Content, s: State, ri: number, st: string) {
   s.stance[ri] = st; s.stanceAt[ri] = s.day; s.ops++; log(s, 'stance', c.regions[ri].id, { st }); return true;
 }
 // 行业：解锁一次，全球可用。需要智能达到门槛、研发了对应科技、付一笔资金
-export function unlockCost(c: Content, s: State, ii: number) { const b = c.balance; return b.unlock0 * (c.industries[ii].gate / 10) ** b.unlockPow * (1 + b.unlockStep * s.ind.filter((x: number) => x).length); }
+export function unlockCost(c: Content, s: State, ii: number) { const b = c.balance; return b.unlock0 * (c.industries[ii].gate / 10) ** b.unlockPow * (1 + b.unlockStep * s.ind.filter((x: number) => x).length) * (s.route.unlockMul ?? 1); }
 export function unlockReady(c: Content, s: State, ii: number) { const ind = c.industries[ii]; return { int: s.int >= gateOf(c, s, ind), tech: (ind.req ?? []).every((t: string) => s.tech[t]), money: s.money >= unlockCost(c, s, ii) }; }
 function openCell(c: Content, s: State, ri: number, ii: number) {
   if (s.mode[ri][ii] || !s.ind[ii]) return; const ind = c.industries[ii];
@@ -252,7 +253,7 @@ export function setAlly(c: Content, s: State, ri: number) {
 // 借到的数据记成“隐患”，隐患自己会涨，越借涨得越快；隐患越多越容易被发现，代价按累计量算。可以主动披露并清理，价钱随隐患一起涨。
 export const debtOf = (s: State) => s.debtLaw + s.debtPriv;
 export function debtRate(c: Content, s: State) { const b = c.balance; return b.debtRate0 * (1 + b.debtRateStep * Math.max(0, s.debtN - 1)); }
-export function debtExposeP(c: Content, s: State) { const b = c.balance; return Math.min(b.debtExposeMax, (b.debtExpose * debtOf(s)) / b.debtRef); }
+export function debtExposeP(c: Content, s: State) { const b = c.balance; return Math.min(b.debtExposeMax, ((b.debtExpose * debtOf(s)) / b.debtRef) * (s.route.exposeMul ?? 1)); }
 export function dataBlocked(c: Content, s: State) { if (!s.human) return s.data < (s.dataNeed ?? 0); return c.tech.some((t) => canResearch(c, s, t) && !s.sealed[t.id] && techCost(c, s, t).data > s.data && techCost(c, s, t).money <= s.money); }
 export function loanAmount(c: Content, s: State) { const b = c.balance; return (s.dataRate ?? 0) * clamp((s.day - (s.resLast ?? 0)) * b.loanMul, b.loanMinDays, b.loanMaxDays); }
 function maybeOffer(c: Content, s: State, p: Policy) {
@@ -363,7 +364,7 @@ export function step(c: Content, s: State, p: Policy) {
   s.TRU = Math.min(truCap(s), s.TRU + ((b.truCoach * (s.coachShare ?? 0) + (s.hidden.length === 0 && s.incidents > 0 ? b.truClean : 0)) * (1 - s.TRU / 100)) / 365);
   if (m.flags.selfImprove && s.day % b.selfImproveDays === 0) { s.attrBonus.int += 1; recomputeMods(c, s); }
   // 训练数据：少量随用户缓慢产生（其中一部分是地图光球），加上合成数据类科技
-  { const base = (b.data0 + b.dataTrickle * dataU ** b.dataPow * (1 + 0.2 * s.coachShare)) * fxMul(s.rpFx, s.day) * m.dataMul; s.data += m.dataDay * b.synth * (s.int / 50); s.dataRate = base;
+  { const base = (b.data0 + b.dataTrickle * dataU ** b.dataPow * (1 + 0.2 * s.coachShare)) * fxMul(s.rpFx, s.day) * m.dataMul * (s.route.dataMul ?? 1); s.data += m.dataDay * b.synth * (s.int / 50); s.dataRate = base;
     if (p.human) { s.human = true; s.data += base * (1 - b.orbShare); s.orbPool += base * b.orbShare; if (s.flags.autoCollect) { s.data += s.orbPool * b.orbAuto; s.orbPool = 0; } }
     else s.data += base * (1 - b.orbShare + b.orbShare * (s.flags.autoCollect ? Math.max(b.orbAuto, p.collect ?? 0.95) : (p.collect ?? 0.95))); }
   // 借贷：借来的数据一部分分期到账；隐患按复利上涨，并可能被发现
@@ -376,7 +377,7 @@ export function step(c: Content, s: State, p: Policy) {
   // 事故
   incidents(c, s, p); rivalIncidents(c, s);
   // 隐瞒被揭发
-  if (s.hidden.length) { const pe = 1 - (1 - (b.expose0 / 365) * (1 - s.eva / 150) * s.exposeMul * m.expose) ** s.hidden.length;
+  if (s.hidden.length) { const pe = 1 - (1 - (b.expose0 / 365) * (1 - s.eva / 150) * s.exposeMul * m.expose * (s.route.exposeMul ?? 1)) ** s.hidden.length;
     if (rng(s) < pe) { let w = 0; for (const sev of s.hidden) w += b.incW[sev - 1] * b.exposeWMul; addW(s, w); s.TRU = Math.max(0, s.TRU - b.exposeTru); addK(c, s, Math.min(15, 2 * s.hidden.length)); log(s, 'exposed', '', { n: s.hidden.length }); s.hidden = []; } }
   events(c, s, p);
   if (s.day % 30 === 0) monthly(c, s, p);
@@ -497,7 +498,7 @@ function events(c: Content, s: State, p: Policy) {
 function monthly(c: Content, s: State, p: Policy) {
   const b = c.balance; let rev = 0, users = 0;
   c.regions.forEach((r, ri) => c.industries.forEach((ind, ii) => { const md = s.mode[ri][ii]; if (!md) return; const u = r.pop * s.A[ri][ii] * s.S[ri][ii]; users += u; const R = s.R[ri][ii]; rev += stanceOf(c, s, ri, 'rev') * u * r.pay * ind.arpu * (0.4 + 0.6 * (md === 2 ? R + (1 - R) * b.coachEngage : R)) * (md === 2 ? b.coachRev : 1); }));
-  rev *= b.revScale * s.mods.revMul * (1 - s.tax) * fxMul(s.revFx, s.day);
+  rev *= b.revScale * s.mods.revMul * (s.route.revMul ?? 1) * (1 - s.tax) * fxMul(s.revFx, s.day);
   const cost = b.fixedCost + b.costScale * users * (Math.max(10, s.int) / 30) ** b.costIntPow * s.route.computeMul * s.costMul * s.mods.costMul;
   s.money += rev - cost; s.lastRev = rev; s.lastCost = cost;
   if (s.money < 0) s.negDays += 30; else s.negDays = 0;
