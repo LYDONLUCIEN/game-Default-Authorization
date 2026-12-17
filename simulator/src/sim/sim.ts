@@ -276,7 +276,7 @@ function exposeDebt(c: Content, s: State) {
 export function repayCost(c: Content, s: State) { const b = c.balance; return { money: debtOf(s) * b.repayMoney, data: debtOf(s) * b.repayData }; }
 export function repayDebt(c: Content, s: State) {
   const b = c.balance, k = repayCost(c, s); if (debtOf(s) <= 0 || s.money < k.money) return false; s.money -= k.money; s.data = Math.max(0, s.data - k.data); s.TRU = Math.max(0, s.TRU - b.repayTru); addW(s, b.repayW);
-  log(s, 'repay', '', { d: Math.round(debtOf(s)), money: Math.round(k.money) }); s.debtLaw = 0; s.debtPriv = 0; s.ops++; return true;
+  log(s, 'repay', '', { d: Math.round(debtOf(s)), money: Math.round(k.money) }); s.debtLaw = 0; s.debtPriv = 0; s.loanPerDay = 0; s.loanUntil = 0; s.ops++; return true;
 }
 export function goalSlots(s: State) { return (s.und >= 25 ? 1 : 0) + (s.und >= 50 ? 1 : 0) + (s.und >= 75 ? 1 : 0) - s.clauseUsed; }
 export function addGoal(c: Content, s: State, id: string) { if (goalSlots(s) <= 0 || s.goals.includes(id)) return false; s.clauseUsed++; s.goals.push(id); if (id === 'stoppable') addT(s, 5); s.ops++; recomputeMods(c, s); log(s, 'goal', id); return true; }
