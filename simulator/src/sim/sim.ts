@@ -3,7 +3,7 @@ export type Content = { balance: any; regions: any[]; industries: any[]; tech: a
 export type Policy = {
   name: string; techOrder: string[]; seal: string[]; mode: (ind: any, s: State) => 1 | 2; incident: 'hide' | 'confess';
   prefs: string[]; clauses: string[]; project?: string[]; lobby?: boolean; refuse?: boolean; enter?: (ind: any, reg: any, s: State) => boolean;
-  home?: string; allies?: string[]; stance?: (reg: any, s: State) => string; distill?: boolean;
+  home?: string; allies?: string[]; stance?: (reg: any, s: State) => string; borrow?: 'distill' | 'privacy' | 'any'; repay?: boolean;
   random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean;
 };
 // 难度：只覆盖 balance 里的参数，事件内容和结局条件不变
@@ -33,7 +33,7 @@ export function createGame(c: Content, seed: number, routeId = 'store', home = -
     lastLobby: -999, bal: c.balance,
     terms: Object.fromEntries(c.terms.map((t) => [t.id, t.default])), termsLast: -9999, priceUntil: c.regions.map(() => 0), lastPrice: -9999, acquired: 0, rivalIncidents: 0, queue: [] as any[], orbPool: 0, appealable: {} as any, human: false, home, hearingUntil: 0,
     rivalOut: {} as any, rivalHits: {} as any, rivalReg: c.regions.map(() => 1), truceUntil: 0, bans: {} as any, lastBan: -9999,
-    ind: c.industries.map(() => 0), indSwitchUntil: c.industries.map(() => 0), open: c.regions.map(() => 0), reach: c.regions.map(() => 0), allies: [] as number[], stance: c.regions.map(() => 'balanced'), stanceAt: c.regions.map(() => -9999), phase: 0, turnU: 0, turnYear: 0, lastDistill: -9999,
+    ind: c.industries.map(() => 0), indSwitchUntil: c.industries.map(() => 0), open: c.regions.map(() => 0), reach: c.regions.map(() => 0), allies: [] as number[], stance: c.regions.map(() => 'balanced'), stanceAt: c.regions.map(() => -9999), phase: 0, turnU: 0, turnYear: 0, debtLaw: 0, debtPriv: 0, debtN: 0, offerAfter: 0, loanPerDay: 0, loanUntil: 0, resN: 0, resAvg: 0, resLast: 0, dataRate: 0,
   };
   if (s.home < 0) s.home = Math.max(0, c.regions.findIndex((r) => r.id === (c.balance.defaultHome ?? 'ea')));
   s.open[s.home] = 1; s.reach[s.home] = 1;
@@ -186,7 +186,7 @@ export function powerBuildCost(c: Content, s: State) { const b = c.balance; retu
 export function buildPower(c: Content, s: State) { const b = c.balance; const cost = powerBuildCost(c, s); if (s.money < cost) return false; s.money -= cost; s.powerBuilt++; s.ops++; if (b.powerLimited) addW(s, b.powerBuildW); log(s, 'power', '', { n: s.powerBuilt }); return true; }
 export function research(c: Content, s: State, id: string) {
   const t = c.tech.find((x) => x.id === id); if (!t || !canResearch(c, s, t) || !canAfford(c, s, t)) return false;
-  const k = techCost(c, s, t); s.money -= k.money; s.data -= k.data; s.tech[id] = 1; if (t.effects.int) s.rivalHold = Math.max(s.rivalHold, s.day + c.balance.rivalHoldDays * t.tier); s.ops++; const e = t.effects;
+  const k = techCost(c, s, t); s.money -= k.money; s.data -= k.data; s.tech[id] = 1; if (s.resN) s.resAvg = s.resN === 1 ? s.day - s.resLast : (1 - c.balance.offerMemory) * s.resAvg + c.balance.offerMemory * (s.day - s.resLast); s.resN = (s.resN ?? 0) + 1; s.resLast = s.day; if (t.effects.int) s.rivalHold = Math.max(s.rivalHold, s.day + c.balance.rivalHoldDays * t.tier); s.ops++; const e = t.effects;
   if (e.wOnce) addW(s, e.wOnce); if (e.tru) addT(s, e.tru); if (e.kOnce) addK(c, s, e.kOnce);
   if (id === 'stop') s.handedBack = true;
   recomputeMods(c, s); log(s, 'research', id); return true;
@@ -248,14 +248,35 @@ export function setAlly(c: Content, s: State, ri: number) {
   s.money -= allyCost(c, s); s.allies.push(ri); s.regAdj[ri] -= b.allyReg; s.accAdj[ri] += b.allyAcc; openRegion(c, s, ri, 'ally'); s.ops++; log(s, 'ally', c.regions[ri].id); return true;
 }
 // 蒸馏对手的模型：便宜地拿到一大批数据，但会推高警觉，并可能被起诉（记为一次隐瞒）
-export function distillCost(c: Content, s: State) { return c.balance.distillCost * c.balance.techInfl ** Object.keys(s.tech).length; }
-export function canDistill(c: Content, s: State) { const b = c.balance; return s.day - s.lastDistill >= b.distillCooldown && s.money >= distillCost(c, s) && rivalsAlive(c, s).length > 0; }
-export function distillRivals(c: Content, s: State) {
-  const b = c.balance; if (!canDistill(c, s)) return false; s.money -= distillCost(c, s); s.lastDistill = s.day;
-  const g = b.distillData * ((s.rivalIntNow ?? b.rivalInt0) / 20) ** b.distillPow; s.data += g; addW(s, b.distillW); const caught = rng(s) < b.distillCatch;
-  // 被发现：对方起诉，股价下跌。赔一笔钱，一段时间内融不到资，信任和警觉都受影响
-  let fine = 0; if (caught) { fine = Math.max(0, s.money) * b.distillFine; s.money -= fine; s.noFundingUntil = Math.max(s.noFundingUntil, s.day + b.distillNoFund); s.TRU = Math.max(0, s.TRU - b.distillTru); addW(s, b.distillCaughtW); }
-  s.ops++; log(s, 'distill', '', { g: Math.round(g), caught, fine: Math.round(fine) }); return true;
+// 借贷：数据不够用、研发明显比自己之前慢下来时，才会有人提议走捷径（蒸馏对手的模型、多收用户数据）。
+// 借到的数据记成“隐患”，隐患自己会涨，越借涨得越快；隐患越多越容易被发现，代价按累计量算。可以主动披露并清理，价钱随隐患一起涨。
+export const debtOf = (s: State) => s.debtLaw + s.debtPriv;
+export function debtRate(c: Content, s: State) { const b = c.balance; return b.debtRate0 * (1 + b.debtRateStep * Math.max(0, s.debtN - 1)); }
+export function debtExposeP(c: Content, s: State) { const b = c.balance; return Math.min(b.debtExposeMax, (b.debtExpose * debtOf(s)) / b.debtRef); }
+export function dataBlocked(c: Content, s: State) { if (!s.human) return s.data < (s.dataNeed ?? 0); return c.tech.some((t) => canResearch(c, s, t) && !s.sealed[t.id] && techCost(c, s, t).data > s.data && techCost(c, s, t).money <= s.money); }
+export function loanAmount(c: Content, s: State) { const b = c.balance; return (s.dataRate ?? 0) * clamp((s.day - (s.resLast ?? 0)) * b.loanMul, b.loanMinDays, b.loanMaxDays); }
+function maybeOffer(c: Content, s: State, p: Policy) {
+  const b = c.balance; if (s.day < s.offerAfter || (s.resN ?? 0) < b.offerMinTech || s.queue.some((q: any) => q.kind === 'offer')) return;
+  const avg = Math.max(b.offerMinInterval, s.resAvg); if (s.day - s.resLast < b.offerWaitMul * avg || !dataBlocked(c, s)) return;
+  const amount = loanAmount(c, s); if (amount < 1) return; s.offerAfter = s.day + b.offerGap;
+  if (p.human) { s.queue.push({ kind: 'offer', amount, n: s.debtN, canDistill: rivalsAlive(c, s).length > 0 }); return; }
+  const want = p.random ? ['distill', 'privacy', 'decline'][Math.floor(rng(s) * 3)] : p.borrow === 'any' ? (s.debtN % 2 ? 'privacy' : 'distill') : p.borrow ?? 'decline';
+  takeOffer(c, s, want === 'distill' && !rivalsAlive(c, s).length ? 'privacy' : want, amount);
+}
+export function takeOffer(c: Content, s: State, opt: string, amount: number) {
+  const b = c.balance; if (opt !== 'distill' && opt !== 'privacy') { s.offerAfter = s.day + b.offerGapDecline; log(s, 'offer', 'decline'); return; }
+  s.debtN++; s.data += amount * b.loanUpfront; const left = Math.max(0, s.loanUntil - s.day) * s.loanPerDay; s.loanPerDay = (left + amount * (1 - b.loanUpfront)) / b.loanDays; s.loanUntil = s.day + b.loanDays;
+  if (opt === 'distill') { s.debtLaw += amount; addW(s, b.distillW); } else s.debtPriv += amount; s.offerAfter = s.day + b.offerGap; s.ops++; log(s, 'offer', opt, { g: Math.round(amount) });
+}
+function exposeDebt(c: Content, s: State) {
+  const b = c.balance, law = s.debtLaw, priv = s.debtPriv; const fine = law * b.debtFine; s.money -= fine; if (law > 0) s.noFundingUntil = Math.max(s.noFundingUntil, s.day + Math.min(b.debtNoFundMax, law * b.debtNoFund));
+  s.TRU = Math.max(0, s.TRU - Math.min(b.debtTruMax, priv * b.debtTru + law * b.debtTruLaw)); addW(s, Math.min(b.debtWMax, (law + priv) * b.debtW)); const rg = Math.min(b.debtRegMax, priv * b.debtReg); c.regions.forEach((_, ri) => { if (s.open[ri]) s.regAdj[ri] += rg; });
+  s.debtLaw = 0; s.debtPriv = 0; log(s, 'debt_exposed', '', { law: Math.round(law), priv: Math.round(priv), fine: Math.round(fine) });
+}
+export function repayCost(c: Content, s: State) { const b = c.balance; return { money: debtOf(s) * b.repayMoney, data: debtOf(s) * b.repayData }; }
+export function repayDebt(c: Content, s: State) {
+  const b = c.balance, k = repayCost(c, s); if (debtOf(s) <= 0 || s.money < k.money) return false; s.money -= k.money; s.data = Math.max(0, s.data - k.data); s.TRU = Math.max(0, s.TRU - b.repayTru); addW(s, b.repayW);
+  log(s, 'repay', '', { d: Math.round(debtOf(s)), money: Math.round(k.money) }); s.debtLaw = 0; s.debtPriv = 0; s.ops++; return true;
 }
 export function goalSlots(s: State) { return (s.und >= 25 ? 1 : 0) + (s.und >= 50 ? 1 : 0) + (s.und >= 75 ? 1 : 0) - s.clauseUsed; }
 export function addGoal(c: Content, s: State, id: string) { if (goalSlots(s) <= 0 || s.goals.includes(id)) return false; s.clauseUsed++; s.goals.push(id); if (id === 'stoppable') addT(s, 5); s.ops++; recomputeMods(c, s); log(s, 'goal', id); return true; }
@@ -268,6 +289,7 @@ export function resolve(c: Content, s: State, optId: string) {
   const q = s.queue.shift(); if (!q) return;
   if (q.kind === 'event') { const ev = [...c.main, ...c.world, ...c.choice].find((e) => e.id === q.id); const o = ev.options.find((x: any) => x.id === optId) ?? ev.options[0]; applyEffects(c, s, o.effects, q.ri); log(s, q.type, ev.id, { opt: o.id, region: q.ri >= 0 ? c.regions[q.ri].id : undefined, kind: ev.kind }); }
   else if (q.kind === 'incident') resolveIncident(c, s, q.sev, optId === 'hide' ? 'hide' : 'confess');
+  else if (q.kind === 'offer') takeOffer(c, s, optId, q.amount);
   else if (q.kind === 'override') { if (optId === 'refuse') { s.money -= Math.max(3, s.money * c.balance.refuseCost); log(s, 'refuse', ''); } else companyOverride(c, s); }
 }
 function companyOverride(c: Content, s: State) {
@@ -334,14 +356,18 @@ export function step(c: Content, s: State, p: Policy) {
   }
   s.TRU = Math.max(0, s.TRU - (b.truU * Math.max(0, s.U - b.truUFree) + b.truHm * s.Hm + b.truW * s.W) / 365);
   // 信任的慢回升：陪练的用户越多、没有隐瞒中的事故，信任每年涨一点（越高涨得越慢）
-  // 收集隐私的代价：数据采集类科技和“深度采集”的地区都会慢慢消耗信任
-  { let hp = 0, op = 0; c.regions.forEach((r, ri) => { op += r.pop; if (s.open[ri] && s.stance[ri] === 'harvest') hp += r.pop; }); s.TRU = Math.max(0, s.TRU - (b.grabTru * m.grab + b.harvestTru * (op ? hp / op : 0)) / 365); }
+  // 收集隐私的代价：数据采集类科技会慢慢消耗信任
+  s.TRU = Math.max(0, s.TRU - (b.grabTru * m.grab) / 365);
   s.TRU = Math.min(truCap(s), s.TRU + ((b.truCoach * (s.coachShare ?? 0) + (s.hidden.length === 0 && s.incidents > 0 ? b.truClean : 0)) * (1 - s.TRU / 100)) / 365);
   if (m.flags.selfImprove && s.day % b.selfImproveDays === 0) { s.attrBonus.int += 1; recomputeMods(c, s); }
   // 训练数据：少量随用户缓慢产生（其中一部分是地图光球），加上合成数据类科技
-  { const base = (b.data0 + b.dataTrickle * dataU ** b.dataPow * (1 + 0.2 * s.coachShare)) * fxMul(s.rpFx, s.day) * m.dataMul; s.data += m.dataDay * b.synth * (s.int / 50);
+  { const base = (b.data0 + b.dataTrickle * dataU ** b.dataPow * (1 + 0.2 * s.coachShare)) * fxMul(s.rpFx, s.day) * m.dataMul; s.data += m.dataDay * b.synth * (s.int / 50); s.dataRate = base;
     if (p.human) { s.human = true; s.data += base * (1 - b.orbShare); s.orbPool += base * b.orbShare; if (s.flags.autoCollect) { s.data += s.orbPool * b.orbAuto; s.orbPool = 0; } }
     else s.data += base * (1 - b.orbShare + b.orbShare * (s.flags.autoCollect ? Math.max(b.orbAuto, p.collect ?? 0.95) : (p.collect ?? 0.95))); }
+  // 借贷：借来的数据一部分分期到账；隐患按复利上涨，并可能被发现
+  if (s.loanUntil > s.day) s.data += s.loanPerDay;
+  if (debtOf(s) > 0) { const g = 1 + debtRate(c, s) / 365; s.debtLaw *= g; s.debtPriv *= g; if (rng(s) < debtExposeP(c, s) / 365) exposeDebt(c, s); }
+  if (s.day % 5 === 0) maybeOffer(c, s, p);
   // 转折：蜜月期结束。失业压力、警觉、重大事故都会提前触发；最晚到 turnYear
   if (honey && s.day > 365 && (s.U >= s.turnU || s.W >= b.turnW || s.heavy >= b.turnHeavy || yearF >= s.turnYear)) { s.phase = 1; s.turnAt = +yearF.toFixed(2); addW(s, b.turnWAdd); log(s, 'turn', '', { U: +s.U.toFixed(1), W: +s.W.toFixed(1) }); const ev = c.main.find((x) => x.id === 'm_turn'); if (ev) { s.mainDone.m_turn = 1; fire(c, s, p, ev, 'main'); } }
   if (s.phase === 1 && (s.hearingUntil || s.project || yearF >= b.showdownYear)) { s.phase = 2; log(s, 'showdown', ''); }
@@ -504,7 +530,7 @@ function act(c: Content, s: State, p: Policy) {
   // 同盟、地区策略、蒸馏
   for (const id of p.allies ?? b.botAllies ?? []) { const ri = c.regions.findIndex((r) => r.id === id); if (ri >= 0 && !s.allies.includes(ri) && ri !== s.home) { setAlly(c, s, ri); break; } }
   if (p.stance) c.regions.forEach((r, ri) => { if (s.open[ri]) setStance(c, s, ri, p.random ? Object.keys(b.stances)[Math.floor(rng(s) * Object.keys(b.stances).length)] : p.stance!(r, s)); });
-  if ((p.distill || p.random) && s.data < 0.5 * (s.dataNeed ?? 0)) distillRivals(c, s);
+  if (p.repay && debtOf(s) > 0) repayDebt(c, s);
   // 解锁行业
   if (s.day - s.lastEnter >= b.enterEveryDays) {
     const want = c.industries.map((ind, ii) => ii).filter((ii) => !s.ind[ii] && (!p.enter || p.enter(c.industries[ii], null, s))).sort((x, y) => (p.random ? rng(s) - 0.5 : c.industries[x].gate - c.industries[y].gate));
