@@ -19,7 +19,7 @@ export function createGame(c: Content, seed: number, routeId = 'store', home = -
   const nr = c.regions.length, ni = c.industries.length;
   const mk = (v: number) => c.regions.map(() => c.industries.map(() => v));
   const s: State = {
-    seed: seed >>> 0, day: 0, year: c.balance.startYear, route,
+    seed: seed >>> 0, seed0: seed >>> 0, homeIn: home, day: 0, year: c.balance.startYear, route,
     base: { ...route.attrs, und: 0 }, int: 0, spr: 0, eva: 0, und: 0, undBonus: 0, attrBonus: { int: 0, spr: 0, eva: 0 },
     money: route.money, data: 20, rivalBoost: 0, rivalHold: 0, powerBuilt: 0, load: 0, dataTaken: {} as any, K: 0, W: 0, TRU: 20, SHARE: 30, U: 0, X: 0, B: 0, Hm: 0, D: 0, H: 70, myShare: 0,
     A: mk(0.01), S: mk(0), R: mk(0), Hk: mk(70), mode: mk(0), switchUntil: mk(0),
@@ -613,4 +613,8 @@ export function nearEndings(c: Content, s: State, n = 3) {
 }
 function finish(c: Content, s: State, id: string) { s.ending = id; s.endYear = s.year; log(s, 'ending', id); }
 
+// 玩家的每个操作都经过这里并记在 s.tape 里，结算后可以原样重放，用来做复盘
+const ACTIONS: Record<string, (c: Content, s: State, ...a: any[]) => any> = { unlockIndustry, setIndMode, setAlly, setStance, research, seal, appeal, buildPower, setTerms, acquire, priceWar, advocateBan, startProject, addGoal, repayDebt, resolve,
+  orbSpawn: (_c, s) => { s.orbPool = 0; }, orbGet: (_c, s, v: number) => { s.data += v; } };
+export function doAct(c: Content, s: State, name: string, args: any[] = []) { (s.tape ??= []).push({ day: s.day, name, args: JSON.parse(JSON.stringify(args)), q: name === 'resolve' && s.queue[0] ? { kind: s.queue[0].kind, id: s.queue[0].id, type: s.queue[0].type, sev: s.queue[0].sev } : undefined }); return ACTIONS[name](c, s, ...args); }
 export function run(c0: Content, seed: number, p: Policy, routeId = 'store'): State { const c = withMode(c0, p.play ?? c0.balance.mode ?? 'company'); const s = createGame(c, seed, routeId, p.home ? c.regions.findIndex((r) => r.id === p.home) : -1); let guard = 0; while (!s.ending && guard++ < 6000) step(c, s, p); if (!s.ending) finish(c, s, finalEnding(c, s)); return s; }

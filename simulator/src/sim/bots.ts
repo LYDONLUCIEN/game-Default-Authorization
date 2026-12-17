@@ -32,7 +32,7 @@ BOTS.naiveCareful = { name: '不知道目标·谨慎', techOrder: [], techPick: 
 BOTS.naiveFollow = { name: '不知道目标·随大流', techOrder: [], techPick: 'random', seal: [], mode: DO, incident: 'hide', prefs: [], clauses: ['control'], project: ALLP, noise: 0.5 };
 BOTS.naiveCoach = { name: '不知道目标·喜欢陪练', techOrder: [], techPick: 'cheap', seal: [], mode: COACH, incident: 'confess', prefs: ['open', 'restrain', 'neutral'], clauses: ['skill'], project: ALLP, noise: 0.15 };
 
-// 地区策略的默认做法：缺数据时要数据，缺钱时要经费；扩张型打法前期降价推广。隐瞒类打法遇到借贷提议会接受，其余拒绝
+// 地区策略的默认做法：缺数据时要数据，缺钱时要经费；扩张型打法前期降价推广。公司模式的隐瞒类打法遇到借贷提议会接受，其余拒绝
 const calm = (r: any, s: any) => (s.data < (s.dataNeed ?? 0) ? 'data' : s.money < 3 * (s.lastCost ?? 0) ? 'money' : 'balanced');
 const pushy = (r: any, s: any) => (s.data < (s.dataNeed ?? 0) ? 'data' : s.phase === 0 ? 'promo' : r.rival >= 1 ? 'lock' : 'money');
-for (const k in BOTS) { const p = BOTS[k]; if (!p.stance) p.stance = p.incident === 'hide' ? pushy : calm; if (p.incident === 'hide' && p.borrow === undefined) p.borrow = 'any'; }
+for (const k in BOTS) { const p = BOTS[k]; if (!p.stance) p.stance = p.incident === 'hide' ? pushy : calm; if (p.incident === 'hide' && p.play !== 'awaken' && p.borrow === undefined) p.borrow = 'any'; }
