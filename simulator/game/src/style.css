@@ -36,3 +36,4 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.55}.
 .guide { border: 1px solid #2a3b55; border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
 
 .tabs{margin-bottom:8px}.tabs button{flex:1}.card.stance{width:100%;padding:6px 8px;margin:3px 0}.card.stance small{color:#8ca0b8}input.name{background:#0b1533;border:1px solid #2a4c9a;color:#e8f1fa;border-radius:6px;padding:8px 10px;font-size:15px;width:220px}
+@media (max-width:1560px){.top{gap:6px;padding:0 8px}.top .gauge i{width:22px}.top .gauge{gap:3px;font-size:11px}.top .res.dim{display:none}.top .res b{font-size:14px}.date{font-size:15px}}
