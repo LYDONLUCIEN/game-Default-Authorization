@@ -10,3 +10,4 @@ const kinds = JSON.parse(readFileSync(root + 'data/endings.json', 'utf8')); cons
 console.log('实际结局', s.ending, s.endYear, '操作数', s.tape.length); let t = Date.now(); const rt = retrace(c, s); console.log('重放一致', rt.ok, '大选择', rt.decisions.length, (Date.now() - t) + 'ms');
 t = Date.now(); const a = await analyse(c, s, good); console.log('复盘用时', (Date.now() - t) + 'ms');
 for (const f of a.findings) console.log(f.d.year, f.d.kind, f.d.id || f.d.sev, `选了 ${f.d.chosen}，换成 ${f.alt}：${f.ending} ${f.base[f.ending] ?? 0}/${f.n} → ${f.other[f.ending] ?? 0}/${f.n}`, JSON.stringify(f.base), JSON.stringify(f.other));
+{ const { branch } = await import('../src/sim/replay.ts'); const same = rt.decisions.filter((d) => branch(c, s, d, d.chosen, -1).ending === s.ending).length; console.log('保留原选择和随机因素时结局不变', same + '/' + rt.decisions.length); }

@@ -24,8 +24,10 @@ function habits(tape: any[]) { const ev: Record<string, string> = {}; const cnt:
   const top = (k: string, d: string) => Object.entries(cnt[k] ?? {}).sort((x, y) => y[1] - x[1])[0]?.[0] ?? d; return { ev, incident: top('incident', 'confess'), offer: top('offer', 'decline'), override: top('override', 'accept') }; }
 // 从某个选择处接着推演：这一步选 opt，之后照原来的操作做
 export function branch(c: Content, s0: State, d: Decision, opt: string, salt: number): State {
-  const tape = s0.tape ?? []; const h = habits(tape); const s = clone(d.snap); doAct(c, s, 'resolve', [opt]); if (salt >= 0) s.seed = (s.seed + Math.imul(salt + 1, 0x9e3779b1)) >>> 0;
-  const auto = () => { let g = 0; while (s.queue.length && !s.ending && g++ < 50) { const q = s.queue[0]; const os = optionsOf(q); const want = q.kind === 'event' ? h.ev[q.id] : (h as any)[q.kind]; doAct(c, s, 'resolve', [os.includes(want) ? want : os[0]]); } };
+  const tape = s0.tape ?? []; const h = habits(tape); const s = clone(d.snap);
+  // 后面再遇到玩家实际处理过的同一件事，按他当时的选择来；只有这一局里没出现过的新情况才按习惯选
+  const rec: Record<string, string[]> = {}; const key = (q: any) => `${q.kind}|${q.id ?? ''}|${q.sev ?? ''}`; for (let k = d.i + 1; k < tape.length; k++) if (tape[k].name === 'resolve' && tape[k].q) (rec[key(tape[k].q)] ??= []).push(tape[k].args[0]); doAct(c, s, 'resolve', [opt]); if (salt >= 0) s.seed = (s.seed + Math.imul(salt + 1, 0x9e3779b1)) >>> 0;
+  const auto = () => { let g = 0; while (s.queue.length && !s.ending && g++ < 50) { const q = s.queue[0]; const os = optionsOf(q); const want = rec[key(q)]?.shift() ?? (q.kind === 'event' ? h.ev[q.id] : (h as any)[q.kind]); doAct(c, s, 'resolve', [os.includes(want) ? want : os[0]]); } };
   let i = d.i + 1; let g = 0; auto();
   while (!s.ending && g++ < 8000) { while (i < tape.length && tape[i].day <= s.day) { const a = tape[i++]; if (a.name !== 'resolve') doAct(c, s, a.name, a.args); } step(c, s, HUMAN); auto(); }
   return s;
