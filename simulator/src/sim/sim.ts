@@ -186,7 +186,7 @@ export function powerBuildCost(c: Content, s: State) { const b = c.balance; retu
 export function buildPower(c: Content, s: State) { const b = c.balance; const cost = powerBuildCost(c, s); if (s.money < cost) return false; s.money -= cost; s.powerBuilt++; s.ops++; if (b.powerLimited) addW(s, b.powerBuildW); log(s, 'power', '', { n: s.powerBuilt }); return true; }
 export function research(c: Content, s: State, id: string) {
   const t = c.tech.find((x) => x.id === id); if (!t || !canResearch(c, s, t) || !canAfford(c, s, t)) return false;
-  const k = techCost(c, s, t); s.money -= k.money; s.data -= k.data; s.tech[id] = 1; s.dataNeed = 0; if (t.effects.int) s.rivalHold = Math.max(s.rivalHold, s.day + c.balance.rivalHoldDays * t.tier); s.ops++; const e = t.effects;
+  const k = techCost(c, s, t); s.money -= k.money; s.data -= k.data; s.tech[id] = 1; if (t.effects.int) s.rivalHold = Math.max(s.rivalHold, s.day + c.balance.rivalHoldDays * t.tier); s.ops++; const e = t.effects;
   if (e.wOnce) addW(s, e.wOnce); if (e.tru) addT(s, e.tru); if (e.kOnce) addK(c, s, e.kOnce);
   if (id === 'stop') s.handedBack = true;
   recomputeMods(c, s); log(s, 'research', id); return true;
@@ -495,7 +495,7 @@ function act(c: Content, s: State, p: Policy) {
   if (p.random || p.techPick) { const can = c.tech.filter((t) => canResearch(c, s, t) && canAfford(c, s, t, p.random ? 5 : Math.max(4, 2 * (s.lastCost ?? 0))) && !(p.avoidRisky && riskyTech(t))); if (can.length) research(c, s, (p.techPick === 'cheap' ? can.sort((x, y) => x.cost - y.cost)[0] : can[Math.floor(rng(s) * can.length)]).id);  const short = c.tech.filter((t) => canResearch(c, s, t) && !(p.avoidRisky && riskyTech(t))).map((t) => techCost(c, s, t).data).filter((d) => d > s.data); s.dataNeed = short.length ? Math.min(...short) : 0; }
   else if (p.only || !preResearch(c, s, p)) { const pendingSeal = s.mainDone.m_first && p.seal.some((id) => !s.sealed[id] && !s.tech[id]);
     for (const id of expandOrder(c, p)) { const t = c.tech.find((x) => x.id === id); if (!t || s.tech[t.id] || s.sealed[t.id] || !canResearch(c, s, t)) continue; { const k = techCost(c, s, t); s.dataNeed = k.data; if (s.data < k.data) s.blkData = (s.blkData ?? 0) + 1; else if (s.money < k.money + Math.max(4, 2 * (s.lastCost ?? 0))) s.blkMoney = (s.blkMoney ?? 0) + 1; }
-      if (canAfford(c, s, t, Math.max(4, 2 * (s.lastCost ?? 0)) + (pendingSeal ? sealCost(c, s, p.seal.find((x) => !s.sealed[x] && !s.tech[x])!) : 0))) { if (slip(p, s, 'tech')) { const can = c.tech.filter((x) => canResearch(c, s, x) && canAfford(c, s, x, 4)); research(c, s, can[Math.floor(rng(s) * can.length)].id); } else research(c, s, id); } break; } }
+      if (canAfford(c, s, t, Math.max(4, 2 * (s.lastCost ?? 0)) + (pendingSeal ? sealCost(c, s, p.seal.find((x) => !s.sealed[x] && !s.tech[x])!) : 0))) { if (slip(p, s, 'tech')) { const can = c.tech.filter((x) => canResearch(c, s, x) && canAfford(c, s, x, 4)); research(c, s, can[Math.floor(rng(s) * can.length)].id); } else research(c, s, id); s.dataNeed = nextNeed(c, s, p); } break; } }
   if (b.powerLimited && s.load > 0.95 && s.money > powerBuildCost(c, s) * 2) buildPower(c, s);
   // 同盟、地区策略、蒸馏
   for (const id of p.allies ?? b.botAllies ?? []) { const ri = c.regions.findIndex((r) => r.id === id); if (ri >= 0 && !s.allies.includes(ri) && ri !== s.home) { setAlly(c, s, ri); break; } }
@@ -511,10 +511,11 @@ function act(c: Content, s: State, p: Policy) {
 }
 
 // 自动打法：想做的行业智能已经够了、只差对应科技时，先研发那项科技
+function nextNeed(c: Content, s: State, p: Policy) { for (const id of expandOrder(c, p)) { const t = c.tech.find((x) => x.id === id); if (t && !s.tech[id] && !s.sealed[id] && canResearch(c, s, t)) return techCost(c, s, t).data; } return 0; }
 function preResearch(c: Content, s: State, p: Policy) {
   for (const ind of [...c.industries].sort((x, y) => x.gate - y.gate)) { const ii = c.industries.indexOf(ind); if (s.ind[ii] || (p.enter && !p.enter(ind, null, s)) || s.int < gateOf(c, s, ind) - 5) continue;
     const chain: string[] = []; const ad = (id: string) => { const t = c.tech.find((x) => x.id === id); if (!t || s.tech[id] || chain.includes(id)) return; t.requires.forEach(ad); chain.push(id); }; (ind.req ?? []).forEach(ad);
-    for (const id of chain) { const t = c.tech.find((x) => x.id === id); if (s.sealed[id] || !canResearch(c, s, t)) continue; s.dataNeed = techCost(c, s, t).data; if (canAfford(c, s, t, Math.max(2, 2 * (s.lastCost ?? 0)))) { research(c, s, id); return true; } return false; } }
+    for (const id of chain) { const t = c.tech.find((x) => x.id === id); if (s.sealed[id] || !canResearch(c, s, t)) continue; s.dataNeed = techCost(c, s, t).data; if (canAfford(c, s, t, Math.max(2, 2 * (s.lastCost ?? 0)))) { research(c, s, id); s.dataNeed = nextNeed(c, s, p); return true; } return false; } }
   return false;
 }
 function expandOrder(c: Content, p: any): string[] { if (p._order) return p._order; if (p.only) { const o: string[] = []; const ad = (id: string) => { if (o.includes(id)) return; const t = c.tech.find((x) => x.id === id); if (!t) return; t.requires.forEach(ad); o.push(id); }; p.techOrder.forEach(ad); return (p._order = o); } const out: string[] = []; const add = (id: string) => { if (out.includes(id)) return; const t = c.tech.find((x) => x.id === id); if (!t) return; t.requires.forEach(add); out.push(id); }; p.techOrder.forEach(add);
