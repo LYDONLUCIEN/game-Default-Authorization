@@ -220,7 +220,7 @@ export function unlockCost(c: Content, s: State, ii: number) { const b = c.balan
 export function unlockReady(c: Content, s: State, ii: number) { const ind = c.industries[ii]; return { int: s.int >= gateOf(c, s, ind), tech: (ind.req ?? []).every((t: string) => s.tech[t]), money: s.money >= unlockCost(c, s, ii) }; }
 function openCell(c: Content, s: State, ri: number, ii: number) {
   if (s.mode[ri][ii] || !s.ind[ii]) return; const ind = c.industries[ii];
-  if (!s.dataTaken[ri + '_' + ii]) { s.dataTaken[ri + '_' + ii] = 1; const g = c.balance.dataGain * (ind.datay ?? 1) * c.regions[ri].pop * c.regions[ri].dig * stanceOf(c, s, ri, 'data'); if (s.human) s.orbPool += g; else s.data += g; s.dataGot = (s.dataGot ?? 0) + g; }
+  if (!s.dataTaken[ri + '_' + ii]) { s.dataTaken[ri + '_' + ii] = 1; const g = c.balance.dataGain * (ind.datay ?? 1) * c.regions[ri].pop * c.regions[ri].dig * stanceOf(c, s, ri, 'data'); s.data += g; s.dataGot = (s.dataGot ?? 0) + g; }
   s.mode[ri][ii] = s.ind[ii]; s.S[ri][ii] = Math.max(s.S[ri][ii], 0.05);
 }
 export function unlockIndustry(c: Content, s: State, ii: number, mode: 1 | 2) {
