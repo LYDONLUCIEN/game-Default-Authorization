@@ -35,6 +35,8 @@ cd simulator && npm ci
 node tools/batch.ts 30 brake,expand singularity   # 批量推演：局数、打法、世界（singularity / steps）
 node tools/trace.ts care 1000                      # 看单局
 node tools/pace.ts grow singularity                # 看节奏：每年的资金、数据、用户，行业和地区的时间
+node tools/replay-test.ts singularity 7              # 复盘自测：记录一局、检查重放一致、跑复盘
+node tools/stats.ts singularity company 20 && node tools/stats.ts merge   # 生成结算页用的模拟大盘（四个 世界×模式 都要跑）
 node tools/tolerance.ts 24                         # 容错模拟，写到 out/tolerance.md
 node tools/search.ts data/targets_worlds.json 14   # 参数搜索，加 --apply 写回 data/
 mkdir -p out && node tools/build-web.mjs           # 生成 out/推演工具.html

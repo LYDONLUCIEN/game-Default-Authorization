@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as S from '../../src/sim/sim.ts';
+import { analyse, type Finding } from '../../src/sim/replay.ts';
 import { content as baseContent, raw, TEXT, type Lang } from './content';
 import { UI } from './ui';
 import { MapView, LAYOUT, type Orb } from './map';
@@ -58,35 +59,35 @@ function Game({ c, s, diff, L, T, lang, setLang, rerender, onQuit }: any) {
     if (!blocked) { acc.current += dt * DAYS_PER_SEC * z.speed; let n = Math.floor(acc.current); acc.current -= n; while (n-- > 0 && !s.ending && s.queue.length === 0) S.step(c, s, HUMAN);
       // 光球：只在已进入的地区出现，使用率越高越容易出现
       if (!s.flags.autoCollect && anyEntered() && s.orbPool > 0.5 && now - lastOrb.current > 16000 / z.speed) { lastOrb.current = now; const w = c.regions.map((r: any, ri: number) => 0.04 + mine(ri) * 2 + rivalU(ri) * 0.5); let x = Math.random() * w.reduce((a: number, b: number) => a + b, 0), ri = 0; for (; ri < w.length; ri++) { x -= w[ri]; if (x <= 0) break; } ri = Math.min(ri, w.length - 1);
-        const [bx, by, bw, bh] = LAYOUT[c.regions[ri].id]; orbs.current.push({ id: orbId.current++, ri, x: bx + 20 + Math.random() * (bw - 40), y: by + 28 + Math.random() * (bh - 48), value: s.orbPool, born: now }); s.orbPool = 0; } }
+        const [bx, by, bw, bh] = LAYOUT[c.regions[ri].id]; orbs.current.push({ id: orbId.current++, ri, x: bx + 20 + Math.random() * (bw - 40), y: by + 28 + Math.random() * (bh - 48), value: s.orbPool, born: now }); S.doAct(c, s, 'orbSpawn'); } }
     else for (const o of orbs.current) o.born += dt * 1000;
     orbs.current = orbs.current.filter((o) => now - o.born < 20000);
     // 新出现的记录：表决、公司干预
-    for (; logSeen.current < s.log.length; logSeen.current++) { const l = s.log[logSeen.current]; if (l.type === 'judgement' && l.crit >= c.balance.shutdownThreshold) setVote(l); if (l.type === 'hearing') say(L.hearingStart); if (l.type === 'override') say(`${L.override}: ${T.industries[l.id].name} → ${L.do}`); if (l.type === 'funding') say(fmt(L.fundToast, { n: s.company })); if (l.type === 'debt_exposed') say(fmt(L.debtExposed, { f: l.fine })); if (l.type === 'open' && l.how === 'spread') say(`${L.opened}${T.regions[l.id].name}`); if (l.type === 'rival_incident') say(`${T.rivals[l.who].name}: ${L.rivalInc}`); if (l.type === 'rival_out') say(`${T.rivals[l.id].name}: ${L['out_' + l.how]}`); }
+    for (; logSeen.current < s.log.length; logSeen.current++) { const l = s.log[logSeen.current]; if (l.type === 'judgement' && l.crit >= c.balance.shutdownThreshold) setVote(l); if (l.type === 'hearing') say(L.hearingStart); if (l.type === 'override') say(`${L.override}: ${T.industries[l.id].name} → ${L.do}`); if (l.type === 'funding') say(fmt(L.fundToast, { n: s.company })); if (l.type === 'debt_exposed') say(l.fine > 0 ? fmt(L.debtExposed, { f: l.fine }) : L.debtExposedPriv); if (l.type === 'open' && l.how === 'spread') say(`${L.opened}${T.regions[l.id].name}`); if (l.type === 'rival_incident') say(`${T.rivals[l.who].name}: ${L.rivalInc}`); if (l.type === 'rival_out') say(`${T.rivals[l.id].name}: ${L['out_' + l.how]}`); }
     rerender(); }, 60); return () => clearInterval(id); }, []);
   // 调试入口（网址加 ?debug=1）：给自动化试玩用，也多一个 32× 速度
   const debug = typeof location !== 'undefined' && location.search.includes('debug');
   useEffect(() => { if (!debug) return; (window as any).__orbs = () => orbs.current.map((o) => ({ x: o.x, y: o.y, ri: o.ri })); (window as any).__state = () => ({ year: s.year, ending: s.ending, tech: Object.keys(s.tech).length, queue: s.queue.length });
-    (window as any).__auto = () => { const can = c.tech.filter((t: any) => S.canResearch(c, s, t) && S.canAfford(c, s, t)); if (can.length) S.research(c, s, can[0].id);
-      if (s.day - s.lastEnter > 40) for (let ii = 0; ii < c.industries.length; ii++) if (S.unlockIndustry(c, s, ii, ii % 3 ? 1 : 2)) break;
-      if (s.allies.length < c.balance.allyMax && s.day > 60) S.setAlly(c, s, (s.home + 1 + s.allies.length * 3) % c.regions.length);
-      c.regions.forEach((_: any, ri: number) => S.setStance(c, s, ri, ['balanced', 'data', 'money', 'promo', 'lock'][(ri + s.year) % 5])); }; }, []);
+    (window as any).__auto = () => { const can = c.tech.filter((t: any) => S.canResearch(c, s, t) && S.canAfford(c, s, t)); if (can.length) S.doAct(c, s, 'research', [can[0].id]);
+      if (s.day - s.lastEnter > 40) for (let ii = 0; ii < c.industries.length; ii++) if (S.doAct(c, s, 'unlockIndustry', [ii, ii % 3 ? 1 : 2])) break;
+      if (s.allies.length < c.balance.allyMax && s.day > 60) S.doAct(c, s, 'setAlly', [(s.home + 1 + s.allies.length * 3) % c.regions.length]);
+      c.regions.forEach((_: any, ri: number) => S.doAct(c, s, 'setStance', [ri, ['balanced', 'data', 'money', 'promo', 'lock'][(ri + s.year) % 5]])); }; }, []);
   // 新闻条
   useEffect(() => { const id = setInterval(() => { if (st.current.paused || s.ending) return; const ok = (tag: string) => tag === 'any' || (tag === 'early' && s.year < 2031) || (tag === 'late' && s.year >= 2034) || (/^K\d+$/.test(tag) && s.K >= +tag.slice(1)) || (tag === 'Dhigh' && s.D > 40) || (tag === 'Hlow' && s.H < 45) || (tag === 'TRUhigh' && s.TRU > 60) || (tag === 'TRUlow' && s.TRU < 15) || (tag === 'Uhigh' && s.U > 35) || (tag === 'Bhigh' && s.B > 40) || (tag === 'hidden' && s.hidden.length > 0) || (tag === 'sealed' && Object.keys(s.sealed).length > 0) || (tag === 'coach' && s.coachShare > 0.4) || c.industries.some((ind: any, ii: number) => ind.id === tag && s.mode.some((row: number[]) => row[ii]));
     const soc = Math.random() < 0.45; const pool = (soc ? raw.social : raw.news).filter((n: any) => ok(n.tag)); if (!pool.length) return; const n = pool[Math.floor(Math.random() * pool.length)]; const txt = soc ? `@${T.social[n.id].user}: ${T.social[n.id].text}` : `【${L.news}】${T.news[n.id]}`; setTicker((t) => [txt, ...t.filter((x) => x !== txt)].slice(0, 3)); }, 9000); return () => clearInterval(id); }, [lang]);
   // 结局：写入图鉴
-  useEffect(() => { if (!s.ending) return; const cx = store.get('dc_codex', { endings: {}, events: {}, tech: {}, runs: 0 }); cx.runs++; cx.endings[s.ending] = cx.endings[s.ending] ?? diff; { const k = raw.endings.find((e: any) => e.id === s.ending)?.kind; if (k === 'coexist' || k === 'dominant') cx.cleared = { ...(cx.cleared ?? {}), [c.balance.mode]: true }; } for (const l of s.log) { if (['world', 'choice', 'main'].includes(l.type)) cx.events[l.id] = 1; if (l.type === 'research') cx.tech[l.id] = 1; } store.set('dc_codex', cx); store.set('dc_tut_done', true); }, [s.ending]);
+  useEffect(() => { if (!s.ending) return; const cx = store.get('dc_codex', { endings: {}, events: {}, tech: {}, runs: 0 }); cx.runs++; cx.endings[s.ending] = cx.endings[s.ending] ?? diff; { const k = raw.endings.find((e: any) => e.id === s.ending)?.kind; if (k === 'coexist' || k === 'dominant') cx.cleared = { ...(cx.cleared ?? {}), [c.balance.mode]: true }; } for (const l of s.log) { if (['world', 'choice', 'main'].includes(l.type)) cx.events[l.id] = 1; if (l.type === 'research') cx.tech[l.id] = 1; } store.set('dc_codex', cx); store.set('dc_tut_done', true); { const runs = store.get('dc_runs', []); runs.push({ v: 1, at: Date.now(), mode: c.balance.mode, world: diff, route: s.route.id, home: c.regions[s.home].id, seed: s.seed0, ending: s.ending, endYear: s.endYear, final: Object.fromEntries(['D', 'TRU', 'H', 'U', 'K', 'W', 'SHARE', 'myShare'].map((k) => [k, +s[k].toFixed(1)])), choices: (s.tape ?? []).filter((a: any) => a.name === 'resolve' && a.q).map((a: any) => ({ day: a.day, kind: a.q.kind, id: a.q.id, sev: a.q.sev, opt: a.args[0] })), acts: (s.tape ?? []).filter((a: any) => !['resolve', 'orbSpawn', 'orbGet', 'research'].includes(a.name)).map((a: any) => ({ day: a.day, name: a.name, args: a.args })), tech: Object.keys(s.tech) }); store.set('dc_runs', runs.slice(-30)); } }, [s.ending]);
 
   const mine = (ri: number) => { let n = 0, d = 0; c.industries.forEach((ind: any, ii: number) => { n += ind.weight * s.A[ri][ii] * s.S[ri][ii]; d += ind.weight; }); return n / d; };
   const rivalU = (ri: number) => { let n = 0, d = 0; c.industries.forEach((ind: any, ii: number) => { n += ind.weight * s.A[ri][ii] * (1 - s.S[ri][ii]); d += ind.weight; }); return n / d; };
   const RC: Record<string, number> = { closeai: 0xff4fa3, anthro: 0xffb86b, twins: 0x7c9cff, deepsink: 0xb07cff, qianwen: 0xff6b6b, grunk: 0xd0d0d0, alpaca: 0x8be28b };
   const lead = (i: number) => { const sp = S.rivalSplit(c, s, i); let k = 0; sp.forEach((v: number, x: number) => { if (v > sp[k]) k = x; }); return c.rivals[k]; };
   const view = () => ({ mode: vm, home: s.home, reg: c.regions.map((r: any, i: number) => S.regOf(c, s, i)), rivalColor: c.regions.map((_: any, i: number) => RC[lead(i).id]), tag: c.regions.map((r: any, i: number) => vm === 'mine' ? (s.open[i] ? f0(mine(i) * 100) + '%' : s.reach[i] > 0.03 ? `${L.spreading} ${f0(s.reach[i] * 100)}%` : '') : vm === 'rival' ? `${T.rivals[lead(i).id].name} ${f0(rivalU(i) * 100)}%` : `${L.reg} ${f0(S.regOf(c, s, i) * 100)} · ${L.U} ${f0(s.Ur[i])}`), mine: c.regions.map((_: any, i: number) => mine(i)), rival: c.regions.map((_: any, i: number) => rivalU(i)), u: s.Ur, entered: s.mode.map((row: number[]) => row.some((m) => m)), selected: sel, orbs: orbs.current, now: performance.now() });
-  const collect = (id: number) => { if (paused) return; const o = orbs.current.find((x) => x.id === id); if (!o) return; s.data += o.value; orbs.current = orbs.current.filter((x) => x.id !== id); say(`+${f1(o.value)} PB ${L.orb}`); };
+  const collect = (id: number) => { if (paused) return; const o = orbs.current.find((x) => x.id === id); if (!o) return; S.doAct(c, s, 'orbGet', [o.value]); orbs.current = orbs.current.filter((x) => x.id !== id); say(`+${f1(o.value)} PB ${L.orb}`); };
   const date = () => { const d = new Date(Date.UTC(c.balance.startYear, 0, 1) + s.day * 86400000); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
   const q = s.queue[0]; const railOk = (p: string) => !tutorOn || !['tech', 'terms', 'rivals', 'goals'].includes(p) || !!seen[p];
   const objective = s.goals.map((g: string) => T.goals[g]).join(' · ');
-  const doResolve = (opt: string) => { S.resolve(c, s, opt); rerender(); };
+  const doResolve = (opt: string) => { S.doAct(c, s, 'resolve', [opt]); rerender(); };
 
   return <div className="app">
     <div className="top">
@@ -97,7 +98,7 @@ function Game({ c, s, diff, L, T, lang, setLang, rerender, onQuit }: any) {
       <Bar label={L.D} v={s.D} color="#3fe0ff" /><Bar label={L.TRU} v={s.TRU} color="#5be8a0" /><Bar label={L.H} v={s.H} color="#5be8a0" /><Bar label={L.U} v={s.U} color="#ff8a3d" /><Bar label={L.W} v={s.W} color="#ff8a3d" /><Bar label={L.K} v={s.K} color="#ff4fa3" />
       <button onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}>{L.lang}</button>
     </div>
-    <div className="objective"><span className="dim">{L.objective}：</span>{objective}{paused && <span className="amber">　{L.paused}</span>}{s.hearingUntil > 0 && !s.unstoppable && <span className="pink">　{fmt(L.hearing, { d: Math.max(0, s.hearingUntil - s.day), r: f0(S.resistance(c, s)), t: f0(c.balance.shutdownThreshold) })}</span>}{S.debtOf(s) > 0 && <span className="pink" title={L.debtTip}>　{L.debt} {f0(S.debtOf(s))}　<button className="mini" disabled={paused || s.money < S.repayCost(c, s).money} onClick={() => { S.repayDebt(c, s); rerender(); }}>{fmt(L.repay, { m: f0(S.repayCost(c, s).money), d: f0(Math.min(s.data, S.repayCost(c, s).data)) })}</button></span>}{s.project && <span className="pink">　{T.projects[s.project.id].name} {L.stage} {s.project.stage + 1}/3</span>}</div>
+    <div className="objective"><span className="dim">{L.objective}：</span>{objective}{paused && <span className="amber">　{L.paused}</span>}{s.hearingUntil > 0 && !s.unstoppable && <span className="pink">　{fmt(L.hearing, { d: Math.max(0, s.hearingUntil - s.day), r: f0(S.resistance(c, s)), t: f0(c.balance.shutdownThreshold) })}</span>}{S.debtOf(s) > 0 && <span className="pink" title={L.debtTip}>　{L.debt} {f0(S.debtOf(s))}　<button className="mini" disabled={paused || s.money < S.repayCost(c, s).money} onClick={() => { S.doAct(c, s, 'repayDebt', []); rerender(); }}>{fmt(L.repay, { m: f0(S.repayCost(c, s).money), d: f0(Math.min(s.data, S.repayCost(c, s).data)) })}</button></span>}{s.project && <span className="pink">　{T.projects[s.project.id].name} {L.stage} {s.project.stage + 1}/3</span>}</div>
     <div className="rail">{['tech', 'terms', 'rivals', 'project', 'goals', 'codex'].filter((p) => p !== 'project' || c.balance.mode === 'awaken').map((p) => <button key={p} disabled={!railOk(p) || (paused && p !== 'codex')} onClick={() => setPanel(p)}>{L[p]}{p === 'goals' && S.goalSlots(s) > 0 ? ' •' : ''}</button>)}</div>
     <div className="map"><MapView regions={c.regions} names={regionName} view={view} onSelect={(i: number) => { setSel(i); setSide('reg'); }} onOrb={collect} /><div className="views"><span className="amber">{L.view}</span>{['mine', 'rival', 'reg'].map((v) => <button key={v} className={vm === v ? 'sel' : ''} onClick={() => setVm(v)}>{L['v_' + v]}</button>)}<small className="dim">{L['vh_' + vm]}</small></div></div>
     <div className="side"><div className="row tight tabs"><button className={side === 'ind' ? 'sel' : ''} onClick={() => setSide('ind')}>{L.tabInd}</button><button className={side === 'reg' ? 'sel' : ''} onClick={() => setSide('reg')}>{L.tabReg}{sel >= 0 ? ' · ' + T.regions[c.regions[sel].id].name : ''}</button></div><fieldset disabled={paused}>{side === 'ind' ? <IndustryPanel c={c} s={s} L={L} T={T} rerender={rerender} /> : sel < 0 ? <p className="dim">{L.pickRegion}</p> : <RegionPanel c={c} s={s} ri={sel} L={L} T={T} rerender={rerender} />}</fieldset></div>
@@ -113,7 +114,7 @@ function Game({ c, s, diff, L, T, lang, setLang, rerender, onQuit }: any) {
     {card && !s.ending && <div className="veil"><div className="modal event"><header><b>{L.tutorHead} · {L['g_' + card + '_t']}</b></header><div className="body"><p>{fmt(L['g_' + card], { n: s.company })}</p><div className="opts"><button className="primary" onClick={() => ack()}>{L.gotIt}</button><button onClick={() => ack(true)}>{L.tutorOff}</button></div></div></div></div>}
     {q && !card && !s.ending && <EventCard c={c} s={s} q={q} L={L} T={T} onPick={doResolve} />}
     {vote && !s.ending && <Modal title={L.vote} L={L} onClose={() => setVote(null)}><p>{fmt(L.voteWin, { r: f0(vote.crit), t: f0(c.balance.shutdownThreshold) })}</p></Modal>}
-    {s.ending && <Result c={c} s={s} L={L} T={T} onQuit={onQuit} />}
+    {s.ending && <Result c={c} s={s} diff={diff} L={L} T={T} onQuit={onQuit} />}
   </div>;
 }
 
@@ -121,8 +122,8 @@ function IndustryPanel({ c, s, L, T, rerender }: any) {
   return <div><p className="hint">{L.indHint}<br />{L.doHint}<br />{L.coachHint}<br />{L.notInHint}</p><p className="num">{L.int} {f0(s.int)} · {L.spr} {f0(s.spr)} · {L.eva} {f0(s.eva)} · {L.und} {f0(s.und)}</p>
     {Object.keys(T.industry_groups).map((g) => <div key={g}><h4>{T.industry_groups[g]}</h4>{c.industries.map((ind: any, ii: number) => { if (ind.group !== g) return null; const md = s.ind[ii]; const r = S.unlockReady(c, s, ii); const can = r.int && r.tech && r.money;
       return <div key={ind.id} className={'ind' + (md ? ' on' : '')} title={T.industries[ind.id].trait}><div className="indh"><b>{T.industries[ind.id].name}</b>
-        {md ? <span className="seg"><button className={md === 1 ? 'sel' : ''} onClick={() => { S.setIndMode(c, s, ii, 1); rerender(); }}>{L.do}</button><button className={md === 2 ? 'sel green' : ''} onClick={() => { S.setIndMode(c, s, ii, 2); rerender(); }}>{L.coach}</button></span>
-          : <span className="seg"><button disabled={!can} onClick={() => { S.unlockIndustry(c, s, ii, 1); rerender(); }}>{L.do}</button><button disabled={!can} onClick={() => { S.unlockIndustry(c, s, ii, 2); rerender(); }}>{L.coach}</button></span>}</div>
+        {md ? <span className="seg"><button className={md === 1 ? 'sel' : ''} onClick={() => { S.doAct(c, s, 'setIndMode', [ii, 1]); rerender(); }}>{L.do}</button><button className={md === 2 ? 'sel green' : ''} onClick={() => { S.doAct(c, s, 'setIndMode', [ii, 2]); rerender(); }}>{L.coach}</button></span>
+          : <span className="seg"><button disabled={!can} onClick={() => { S.doAct(c, s, 'unlockIndustry', [ii, 1]); rerender(); }}>{L.do}</button><button disabled={!can} onClick={() => { S.doAct(c, s, 'unlockIndustry', [ii, 2]); rerender(); }}>{L.coach}</button></span>}</div>
         {md ? <small className="num dim">{L.usage} {f0(S.indDep(c, s, ind.id, 'a'))}% · {L.dep} {f0(S.indDep(c, s, ind.id))}%</small>
           : <small className="num"><span className={r.int ? 'green' : 'pink'}>{L.int} {f0(S.gateOf(c, s, ind))}</span>{(ind.req ?? []).map((t: string) => <span key={t} className={s.tech[t] ? 'green' : 'pink'}> · {T.tech[t].name}</span>)}<span className={r.money ? 'green' : 'pink'}> · {f1(S.unlockCost(c, s, ii))} {L.yi}</span></small>}</div>; })}</div>)}</div>;
 }
@@ -133,8 +134,8 @@ function RegionPanel({ c, s, ri, L, T, rerender }: any) {
     <p className="num dim">{L.r_pay} {f0(r.pay * 100)} · {L.r_dig} {f0(r.dig * 100)} · {L.r_rival} {f0(r.rival * 100)}<br />{L.U} {f0(s.Ur[ri])} · {L.reg} {f0(S.regOf(c, s, ri) * 100)}</p>
     <p className="num dim">{L.rivals}: {S.rivalSplit(c, s, ri).map((v: number, k: number) => [v, c.rivals[k].id]).filter((x: any) => x[0] > 0.005).sort((a: any, b2: any) => b2[0] - a[0]).slice(0, 4).map((x: any) => `${T.rivals[x[1]].name} ${f0(x[0] * 100)}%`).join(' · ')}</p>
     {!open && <p className="amber">{L.spreading} {f0(s.reach[ri] * 100)}%<br /><small className="dim">{L.spreadHint}</small></p>}
-    {ri !== s.home && !ally && <><button disabled={s.allies.length >= b.allyMax || s.money < ac} onClick={() => { S.setAlly(c, s, ri); rerender(); }}>{L.ally}（{f0(ac)} {L.yi}）　{s.allies.length}/{b.allyMax}</button><p className="hint">{L.allyHint}</p></>}
-    {open && <><h4>{L.stance}</h4><p className="hint">{L.stanceHint}{cool > 0 ? '　' + fmt(L.stanceNext, { d: cool }) : ''}</p>{Object.keys(b.stances).map((k) => <button key={k} className={'card stance' + (s.stance[ri] === k ? ' sel' : '')} disabled={cool > 0 && s.stance[ri] !== k} onClick={() => { S.setStance(c, s, ri, k); rerender(); }}><b>{L['st_' + k]}</b><small>{L['sd_' + k]}</small></button>)}
+    {ri !== s.home && !ally && <><button disabled={s.allies.length >= b.allyMax || s.money < ac} onClick={() => { S.doAct(c, s, 'setAlly', [ri]); rerender(); }}>{L.ally}（{f0(ac)} {L.yi}）　{s.allies.length}/{b.allyMax}</button><p className="hint">{L.allyHint}</p></>}
+    {open && <><h4>{L.stance}</h4><p className="hint">{L.stanceHint}{cool > 0 ? '　' + fmt(L.stanceNext, { d: cool }) : ''}</p>{Object.keys(b.stances).map((k) => <button key={k} className={'card stance' + (s.stance[ri] === k ? ' sel' : '')} disabled={cool > 0 && s.stance[ri] !== k} onClick={() => { S.doAct(c, s, 'setStance', [ri, k]); rerender(); }}><b>{L['st_' + k]}</b><small>{L['sd_' + k]}</small></button>)}
       <h4>{L.tabInd}</h4>{c.industries.map((ind: any, ii: number) => s.mode[ri][ii] ? <div key={ind.id} className="ind on"><div className="indh"><b>{T.industries[ind.id].name}</b><small className={s.mode[ri][ii] === 2 ? 'green' : ''}>{s.mode[ri][ii] === 2 ? L.coach : L.do}</small></div><small className="num dim">{L.usage} {f0(s.A[ri][ii] * 100)}% · {L.share} {f0(s.S[ri][ii] * 100)}% · {L.dep} {f0(s.R[ri][ii] * 100)}% · {L.skill} {f0(s.Hk[ri][ii])}</small></div> : null)}</>}</div>;
 }
 
@@ -145,16 +146,16 @@ function TechPanel({ c, s, L, T, say, rerender, onClose }: any) {
     <div className="detail">{cur ? <><h3>{T.tech[cur.id].name}</h3><p>{T.tech[cur.id].desc}</p><p className="dim">{L.cost} {kc(cur)} · {T.branches[cur.branch]} T{cur.tier}</p>
       {cur.requires.length > 0 && <p className="dim">{L.needs}: {cur.requires.map((r: string) => T.tech[r].name).join('、')}</p>}{(cur.excludes ?? []).length > 0 && <p className="pink">{L.either}: {cur.excludes.map((r: string) => T.tech[r].name).join('、')}</p>}
       <p className="num dim">{L.effect}: {JSON.stringify(cur.effects)}</p><p><b>{L[state(cur)] ?? ''}</b></p>
-      <div className="row"><button className="primary" disabled={state(cur) !== 'ready'} onClick={() => { S.research(c, s, cur.id); rerender(); }}>{L.research}</button>
-        <button disabled={!!s.tech[cur.id] || !!s.sealed[cur.id] || !s.mainDone.m_first || s.money < S.sealCost(c, s, cur.id)} onClick={() => { S.seal(c, s, cur.id); rerender(); }}>{L.seal} ({f1(S.sealCost(c, s, cur.id))})</button>
-        {!!c.balance.powerLimited && <button disabled={s.money < S.powerBuildCost(c, s)} onClick={() => { S.buildPower(c, s); rerender(); }}>{L.powerBuild} ({f0(S.powerBuildCost(c, s))})</button>}
-        {s.appealable[cur.id] !== undefined && <button onClick={() => { const ok = S.appeal(c, s, cur.id); say(ok ? L.appealOk : L.appealNo); rerender(); }}>{L.appeal}</button>}</div></> : <p className="dim">←</p>}</div></div></Modal>;
+      <div className="row"><button className="primary" disabled={state(cur) !== 'ready'} onClick={() => { S.doAct(c, s, 'research', [cur.id]); rerender(); }}>{L.research}</button>
+        <button disabled={!!s.tech[cur.id] || !!s.sealed[cur.id] || !s.mainDone.m_first || s.money < S.sealCost(c, s, cur.id)} onClick={() => { S.doAct(c, s, 'seal', [cur.id]); rerender(); }}>{L.seal} ({f1(S.sealCost(c, s, cur.id))})</button>
+        {!!c.balance.powerLimited && <button disabled={s.money < S.powerBuildCost(c, s)} onClick={() => { S.doAct(c, s, 'buildPower', []); rerender(); }}>{L.powerBuild} ({f0(S.powerBuildCost(c, s))})</button>}
+        {s.appealable[cur.id] !== undefined && <button onClick={() => { const ok = S.doAct(c, s, 'appeal', [cur.id]); say(ok ? L.appealOk : L.appealNo); rerender(); }}>{L.appeal}</button>}</div></> : <p className="dim">←</p>}</div></div></Modal>;
 }
 
 function TermsPanel({ c, s, L, T, rerender, onClose }: any) {
   const [draft, setDraft] = useState<any>({ ...s.terms }); const wait = c.balance.termsCooldown - (s.day - s.termsLast); const dirty = c.terms.some((t: any) => draft[t.id] !== s.terms[t.id]);
   return <Modal title={L.terms} onClose={onClose} L={L}><p className="dim">{L.termsHint}</p>{c.terms.map((t: any) => <label key={t.id} className="term"><input type="checkbox" checked={!!draft[t.id]} onChange={(e) => setDraft({ ...draft, [t.id]: e.target.checked })} /><span><b>{T.terms[t.id].name}</b> <small className={t.kind === 'growth' ? 'amber' : 'green'}>{L[t.kind]}</small><br /><small className="dim">{T.terms[t.id].desc}</small></span></label>)}
-    <div className="row"><button className="primary" disabled={!dirty || wait > 0} onClick={() => { S.setTerms(c, s, draft); rerender(); onClose(); }}>{L.apply}</button>{wait > 0 && <small className="dim">{fmt(L.termsNext, { d: wait })}</small>}</div></Modal>;
+    <div className="row"><button className="primary" disabled={!dirty || wait > 0} onClick={() => { S.doAct(c, s, 'setTerms', [draft]); rerender(); onClose(); }}>{L.apply}</button>{wait > 0 && <small className="dim">{fmt(L.termsNext, { d: wait })}</small>}</div></Modal>;
 }
 
 function RivalsPanel({ c, s, L, T, sel, say, rerender, onClose }: any) {
@@ -162,11 +163,11 @@ function RivalsPanel({ c, s, L, T, sel, say, rerender, onClose }: any) {
   const bannable = c.tech.filter((t: any) => t.tier >= 4 && !s.bans[t.id]);
   return <Modal title={L.rivals} onClose={onClose} L={L}><p className="num">{L.myShare} {f0(s.myShare)}% · {L.pact} {s.pact} · {L.rivalInc} {s.rivalIncidents}</p>
     <div className="grid3">{c.rivals.map((r: any) => { const out = s.rivalOut[r.id]; return <div key={r.id} className={'cell' + (out ? ' lockd' : '')}><b>{T.rivals[r.id].name}</b><small>{T.rivals[r.id].desc}</small><small className="dim">{L.home}: {T.regions[r.home].name}</small>
-      {out ? <small className="pink">{L['out_' + out]}</small> : <button disabled={!tg.includes(r) || s.acquired >= b.acqMax || s.money < acqCost * 1.5} onClick={() => { S.acquire(c, s, r.id); rerender(); }}>{r.open ? L.cantAcq : tg.includes(r) ? `${L.acquire} (-${acqCost})` : L.tooBig}</button>}</div>; })}</div>
+      {out ? <small className="pink">{L['out_' + out]}</small> : <button disabled={!tg.includes(r) || s.acquired >= b.acqMax || s.money < acqCost * 1.5} onClick={() => { S.doAct(c, s, 'acquire', [r.id]); rerender(); }}>{r.open ? L.cantAcq : tg.includes(r) ? `${L.acquire} (-${acqCost})` : L.tooBig}</button>}</div>; })}</div>
     <p className="dim">{L.acqHint}</p>
-    <h4>{L.priceWar}{sel >= 0 ? ` · ${T.regions[c.regions[sel].id].name}` : ''}</h4><p className="dim">{truce ? L.truceOn : L.priceHint}</p><button disabled={truce || sel < 0 || !s.mode[sel]?.some((m: number) => m) || s.day - s.lastPrice < b.priceCooldown || s.money < 20} onClick={() => { S.priceWar(c, s, sel); rerender(); }}>{L.priceWar} (-{f0(s.money * b.priceCost)})</button>
+    <h4>{L.priceWar}{sel >= 0 ? ` · ${T.regions[c.regions[sel].id].name}` : ''}</h4><p className="dim">{truce ? L.truceOn : L.priceHint}</p><button disabled={truce || sel < 0 || !s.mode[sel]?.some((m: number) => m) || s.day - s.lastPrice < b.priceCooldown || s.money < 20} onClick={() => { S.doAct(c, s, 'priceWar', [sel]); rerender(); }}>{L.priceWar} (-{f0(s.money * b.priceCost)})</button>
     <h4>{L.ban}</h4><p className="dim">{fmt(L.banHint, { s: b.banShare, t: b.banTru, c: b.banCost })}</p><div className="row"><select value={ban} onChange={(e) => setBan(e.target.value)}><option value="">—</option>{bannable.map((t: any) => <option key={t.id} value={t.id}>{T.tech[t.id].name}{s.tech[t.id] ? ` (${L.owned})` : ''}</option>)}</select>
-      <button disabled={!ban || !S.canBan(c, s)} onClick={() => { const lad = !!s.tech[ban]; if (S.advocateBan(c, s, ban)) say(lad ? L.banLadder : L.banOk); setBan(''); rerender(); }}>{L.ban} (-{b.banCost})</button></div>
+      <button disabled={!ban || !S.canBan(c, s)} onClick={() => { const lad = !!s.tech[ban]; if (S.doAct(c, s, 'advocateBan', [ban])) say(lad ? L.banLadder : L.banOk); setBan(''); rerender(); }}>{L.ban} (-{b.banCost})</button></div>
     {Object.keys(s.bans).length > 0 && <p>{Object.keys(s.bans).map((k) => <span key={k} className="chip">{T.tech[k].name}</span>)}</p>}</Modal>;
 }
 
@@ -175,8 +176,8 @@ function ProjectPanel({ c, s, L, T, rerender, onClose }: any) {
     {c.projects.map((p: any) => { const r = S.projectReady(c, s, p.id); const ok = (v: boolean) => (v ? '✓' : '✗'); return <div key={p.id} className="cell"><b>{T.projects[p.id].name}</b><small>{T.projects[p.id].desc}</small>
       <small>{ok(r.tech)} {L.ready_tech}: {p.requires.map((x: string) => T.tech[x].name).join('、')}</small><small>{ok(r.branch)} {L.ready_branch}: {T.branches[p.branch]}</small>
       <small>{ok(r.dep)} {L.ready_dep}: {Object.keys(p.dep).map((i) => `${T.industries[i].name} ${f0(S.indDep(c, s, i))}/${p.dep[i]}`).join('、')}</small>{!r.goals && <small className="pink">{L.ready_goals}</small>}{r.sealed && <small>{L.sealed}</small>}
-      <div className="row"><button className="primary" disabled={!!s.project || !r.tech || !r.branch || !r.dep || !r.goals || r.sealed} onClick={() => { S.startProject(c, s, p.id); rerender(); }}>{L.start_p}</button>
-        <button disabled={!!s.sealed[p.id] || !s.mainDone.m_first || s.project?.id === p.id} onClick={() => { S.seal(c, s, p.id); rerender(); }}>{L.seal}</button></div></div>; })}</Modal>;
+      <div className="row"><button className="primary" disabled={!!s.project || !r.tech || !r.branch || !r.dep || !r.goals || r.sealed} onClick={() => { S.doAct(c, s, 'startProject', [p.id]); rerender(); }}>{L.start_p}</button>
+        <button disabled={!!s.sealed[p.id] || !s.mainDone.m_first || s.project?.id === p.id} onClick={() => { S.doAct(c, s, 'seal', [p.id]); rerender(); }}>{L.seal}</button></div></div>; })}</Modal>;
 }
 
 function GuideBox({ c, s, L, T, rerender }: any) {
@@ -188,7 +189,7 @@ function GoalsPanel({ c, s, L, T, rerender, onClose }: any) {
   const slots = S.goalSlots(s);
   return <Modal title={L.goals} onClose={onClose} L={L}><p>{s.goals.map((g: string) => <span key={g} className="chip">{T.goals[g]}</span>)}</p><p className="dim">{L.slots}: {slots} （{L.und} 25 / 50 / 75）</p>
     <GuideBox c={c} s={s} L={L} T={T} rerender={rerender} />
-    {raw.goals.filter((g: any) => g.kind !== 'start' && !s.goals.includes(g.id)).map((g: any) => <div key={g.id} className="row"><button disabled={slots <= 0} onClick={() => { S.addGoal(c, s, g.id); rerender(); }}>{L.add}</button><span className={g.kind === 'dominant' ? 'pink' : 'green'}>{T.goals[g.id]}</span></div>)}</Modal>;
+    {raw.goals.filter((g: any) => g.kind !== 'start' && !s.goals.includes(g.id)).map((g: any) => <div key={g.id} className="row"><button disabled={slots <= 0} onClick={() => { S.doAct(c, s, 'addGoal', [g.id]); rerender(); }}>{L.add}</button><span className={g.kind === 'dominant' ? 'pink' : 'green'}>{T.goals[g.id]}</span></div>)}</Modal>;
 }
 
 function EventCard({ c, s, q, L, T, onPick }: any) {
@@ -211,15 +212,33 @@ function CauseDetail({ c, s, q, L, T }: any) {
   return <div className="dim">{rows.length ? <>{L.causeTop}{rows.map((r) => <div key={r[0]}>· {r[0]}</div>)}</> : '—'}</div>;
 }
 
-function Result({ c, s, L, T, onQuit }: any) {
+// 复盘：结算后把这一局重放，在每个大选择处换一个选项再推演，找出最能改变结局的两三个
+function Review({ c, s, diff, L, T }: any) {
+  const [st, setSt] = useState<{ done: number; total: number; res?: { ok: boolean; findings: Finding[]; decisions: number } }>({ done: 0, total: 0 });
+  useEffect(() => { let dead = false; const good = new Set<string>(raw.endings.filter((e: any) => e.kind === 'coexist' || e.kind === 'dominant').map((e: any) => e.id));
+    analyse(c, s, good, { tick: (done, total) => new Promise<void>((r) => { if (!dead) setSt({ done, total }); setTimeout(r, 0); }) }).then((res) => { if (!dead) setSt((x) => ({ ...x, res })); }).catch(() => { if (!dead) setSt((x) => ({ ...x, res: { ok: false, findings: [], decisions: 0 } })); });
+    return () => { dead = true; }; }, []);
+  const title = (d: any) => d.kind === 'event' ? T['events_' + d.type][d.id].title : d.kind === 'incident' ? `${L.incident}（${L.sev} ${d.sev}）` : d.kind === 'offer' ? L.offerTitle : L.override;
+  const opt = (d: any, o: string) => d.kind === 'event' ? T['events_' + d.type][d.id].options[o] : d.kind === 'offer' ? (o === 'decline' ? L.offerDecline : L['offer_' + o]) : L[o];
+  // 和模拟大盘对比：走到最近那个好结局的局，在哪些事上选得和你不一样
+  const stats = raw.stats?.[`${diff}_${c.balance.mode}`]; const near = S.nearEndings(c, s, 1)[0]; const mine: Record<string, string> = {}; for (const a of s.tape ?? []) if (a.name === 'resolve' && a.q?.kind === 'event') mine[a.q.id] = a.args[0];
+  const fork: any[] = []; if (stats && near) for (const ev in mine) { const o = stats.events[ev]; if (!o) continue; const cnt = Object.fromEntries(Object.keys(o).map((k) => [k, o[k][near.id] ?? 0])); const tot = Object.values(cnt).reduce((a: number, b: any) => a + b, 0) as number; if (tot < 8) continue; const best = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]; if (best !== mine[ev] && cnt[best] / tot >= 0.6 && (cnt[mine[ev]] ?? 0) / tot <= 0.25) fork.push({ ev, best, p: cnt[best] / tot }); }
+  const evT = (id: string) => T.events_main[id] ?? T.events_choice[id];
+  return <><h4>{L.review}</h4>{!st.res ? <p className="dim">{fmt(L.reviewing, { a: st.done, b: st.total || '…' })}</p> : !st.res.ok ? <p className="dim">{L.reviewFail}</p> : st.res.findings.length === 0 ? <p className="dim">{fmt(L.reviewNone, { n: st.res.decisions })}</p>
+    : <div className="near">{st.res.findings.map((f, i) => <div key={i} className="nearItem"><b>{f.d.year} · {title(f.d)}</b><ul><li>{fmt(L.reviewLine, { c: opt(f.d, f.d.chosen), a: opt(f.d, f.alt), n: f.n, e: T.endings[f.ending].name, x: f.base[f.ending] ?? 0, y: f.other[f.ending] ?? 0 })}</li></ul></div>)}<small className="dim">{fmt(L.reviewNote, { n: st.res.decisions })}</small></div>}
+    {stats && <><h4>{L.crowd}</h4><p>{fmt(L.crowdLine, { n: stats.n, b: stats.bots, p: f1(100 * (stats.endings[s.ending] ?? 0) / stats.n) })}</p>{fork.length > 0 && <div className="near"><div className="nearItem"><b>{fmt(L.forkHead, { e: T.endings[near.id].name })}</b><ul>{fork.sort((a, b) => b.p - a.p).slice(0, 3).map((x) => <li key={x.ev}>{fmt(L.forkLine, { t: evT(x.ev).title, b: evT(x.ev).options[x.best], p: f0(100 * x.p), m: evT(x.ev).options[mine[x.ev]] })}</li>)}</ul></div></div>}</>}</>;
+}
+
+function Result({ c, s, diff, L, T, onQuit }: any) {
   const e = raw.endings.find((x: any) => x.id === s.ending); const name = (l: any) => { const reg = l.region ? `（${T.regions[l.region].name}）` : ''; switch (l.type) {
     case 'main': case 'choice': case 'world': { const tx = T['events_' + l.type][l.id]; return `${tx.title}${reg} → ${tx.options[l.opt]}`; } case 'seal': return `${L.seal}: ${T.tech[l.id]?.name ?? T.projects[l.id]?.name}`; case 'appeal': return `${L.appeal}: ${l.follow ? L.appealOk : L.appealNo}`;
     case 'project_start': return `${L.start_p}: ${T.projects[l.id].name}`; case 'project_stage': return `${T.projects[l.id].name} ${L.stage} ${l.stage}`; case 'hearing': return L.hearingStart; case 'judgement': return `${L.vote}: ${L.resist} ${f0(l.crit)} / ${f0(c.balance.shutdownThreshold)}`;
     case 'exposed': return `${L.hide} ×${l.n} → ${L.W}↑ ${L.TRU}↓`; case 'override': return `${L.override}: ${T.industries[l.id].name}`; case 'refuse': return L.refuse; case 'goal': return `${L.goals}: ${T.goals[l.id]}`; case 'terms': return `${L.terms}: ${l.id.split(',').filter(Boolean).map((k: string) => T.terms[k].name).join('、') || '—'}`;
-    case 'acquire': return `${L.acquire}: ${T.rivals[l.id]?.name ?? ''}`; case 'rival_out': return l.how === 'acquired' ? '' : `${T.rivals[l.id].name}: ${L['out_' + l.how]}`; case 'ban': return `${L.ban}: ${T.tech[l.id].name}${l.ladder ? '（' + L.banLadder + '）' : ''}`; case 'price_war': return `${L.priceWar}（${T.regions[l.id].name}）`; case 'offer': return l.id === 'decline' ? L.offerLogNo : `${L['offer_' + l.id]} +${l.g} PB`; case 'debt_exposed': return fmt(L.debtExposed, { f: l.fine }); case 'repay': return fmt(L.repayLog, { m: l.money }); case 'incident': return l.id === 'sev3' || l.id === 'sev4' ? `${L.incident} ${L.sev} ${l.id.slice(3)} → ${L[l.choice]}` : ''; default: return ''; } };
+    case 'acquire': return `${L.acquire}: ${T.rivals[l.id]?.name ?? ''}`; case 'rival_out': return l.how === 'acquired' ? '' : `${T.rivals[l.id].name}: ${L['out_' + l.how]}`; case 'ban': return `${L.ban}: ${T.tech[l.id].name}${l.ladder ? '（' + L.banLadder + '）' : ''}`; case 'price_war': return `${L.priceWar}（${T.regions[l.id].name}）`; case 'offer': return l.id === 'decline' ? L.offerLogNo : `${L['offer_' + l.id]} +${l.g} PB`; case 'debt_exposed': return l.fine > 0 ? fmt(L.debtExposed, { f: l.fine }) : L.debtExposedPriv; case 'repay': return fmt(L.repayLog, { m: l.money }); case 'incident': return l.id === 'sev3' || l.id === 'sev4' ? `${L.incident} ${L.sev} ${l.id.slice(3)} → ${L[l.choice]}` : ''; default: return ''; } };
   const chain = s.log.map((l: any) => [l.year, name(l)]).filter((x: any) => x[1]);
   return <div className="veil"><div className="modal wide result"><header><b>{L.ending} · {s.endYear}</b></header><div className="body"><h1 className={e?.kind}>{T.endings[s.ending].name}</h1><p>{T.endings[s.ending].desc}</p>{T.endings[s.ending].more && <p>{T.endings[s.ending].more}</p>}{T.endings[s.ending].reflect && <p className="reflect">{T.endings[s.ending].reflect}</p>}
     <h4>{L.near}</h4><div className="near">{S.nearEndings(c, s, e?.kind === 'coexist' || e?.kind === 'dominant' ? 2 : 3).map((x: any) => <div key={x.id} className="nearItem"><b>{T.endings[x.id].name}</b>{x.missing.length ? <ul>{x.missing.slice(0, 3).map((k: string) => <li key={k}>{L['h_' + k]}</li>)}</ul> : <small>{L.nearAll}</small>}</div>)}</div>
+    <Review c={c} s={s} diff={diff} L={L} T={T} />
     <h4>{L.stats}</h4><p className="num">{['D', 'TRU', 'H', 'U', 'K', 'SHARE', 'myShare'].map((k) => `${L[k]} ${f0(s[k])}`).join(' · ')} · {L.tech} {Object.keys(s.tech).length}/{c.tech.length}</p>
     <h4>{L.chain}</h4><div className="chain">{chain.map((x: any, i: number) => <div key={i}><span className="num dim">{x[0]}</span> {x[1]}</div>)}</div>
     <div className="row"><button className="primary" onClick={onQuit}>{L.again}</button></div></div></div></div>;
