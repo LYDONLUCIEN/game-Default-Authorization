@@ -265,7 +265,7 @@ function maybeOffer(c: Content, s: State, p: Policy) {
 }
 export function takeOffer(c: Content, s: State, opt: string, amount: number) {
   const b = c.balance; if (opt !== 'distill' && opt !== 'privacy') { s.offerAfter = s.day + b.offerGapDecline; log(s, 'offer', 'decline'); return; }
-  s.debtN++; s.data += amount * b.loanUpfront; const left = Math.max(0, s.loanUntil - s.day) * s.loanPerDay; s.loanPerDay = (left + amount * (1 - b.loanUpfront)) / b.loanDays; s.loanUntil = s.day + b.loanDays;
+  s.debtN++; s.data += amount * b.loanUpfront; s.data += Math.max(0, s.loanUntil - s.day) * s.loanPerDay; s.loanPerDay = (amount * (1 - b.loanUpfront)) / b.loanDays; s.loanUntil = s.day + b.loanDays;
   if (opt === 'distill') { s.debtLaw += amount; addW(s, b.distillW); } else s.debtPriv += amount; s.offerAfter = s.day + b.offerGap; s.ops++; log(s, 'offer', opt, { g: Math.round(amount) });
 }
 function exposeDebt(c: Content, s: State) {
