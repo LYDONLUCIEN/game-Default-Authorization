@@ -868,7 +868,7 @@
     "月成本 = {fixedCost} + {costScale} × 用户数 × (智能/30)^{costIntPow} × 路线算力系数",
     "资金不足 {fundMonths} 个月开支时融资：得到 {fund0} + {fundPerD} × 依赖度，两次至少间隔 {fundGap} 天",
     "资金连续 {bankruptDays} 天为负：保护期内给过桥贷款 {bridge}，之后破产",
-    "季度指标：依赖度本季要涨 {qTarget0} + {qTargetStep} × 季度指标压力；不达标时公司把一个行业从陪练改回代劳",
+    "季度指标：依赖度本季要涨 {qTarget0} + {qTargetStep} × 季度指标压力；从 {qStartYear} 年起，连续两个季度不达标时，公司要求把收入最高的陪练行业改回代劳（没有陪练行业时不发生）",
     "信任 ≥ {qRefuseTrust} 或目标里写了相关条款时可以拒绝，花费资金的 {refuseCost}"
    ],
    "params": [
@@ -931,6 +931,10 @@
     [
      "fundMonths",
      "资金低于几个月开支时融资"
+    ],
+    [
+     "qStartYear",
+     "董事会从哪一年开始追究季度指标"
     ]
    ]
   },

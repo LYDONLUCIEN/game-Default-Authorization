@@ -507,7 +507,8 @@ function monthly(c: Content, s: State, p: Policy) {
 }
 function quarterly(c: Content, s: State, p: Policy) {
   const b = c.balance; const tgt = b.qTarget0 + b.qTargetStep * s.pressure; const ok = s.D - s.qD >= tgt || s.D >= 60; s.qD = s.D;
-  if (ok) { s.qMiss = 0; s.money += 2; return; } if (++s.qMiss < 2) return; s.qMiss = 0;
+  if (ok || s.year < b.qStartYear) { s.qMiss = 0; if (ok) s.money += 2; return; } if (++s.qMiss < 2) return; s.qMiss = 0;
+  if (!s.ind.some((m: number) => m === 2)) return; // 没有陪练行业，董事会没有可改的
   const canRefuse = s.TRU >= b.qRefuseTrust || s.goals.includes('intent');
   if (p.human) { s.queue.push({ kind: 'override', canRefuse }); return; }
   if (canRefuse && p.refuse) { s.money -= Math.max(3, s.money * b.refuseCost); log(s, 'refuse', ''); return; }
@@ -618,5 +619,5 @@ function finish(c: Content, s: State, id: string) { s.ending = id; s.endYear = s
 // 玩家的每个操作都经过这里并记在 s.tape 里，结算后可以原样重放，用来做复盘
 const ACTIONS: Record<string, (c: Content, s: State, ...a: any[]) => any> = { unlockIndustry, setIndMode, setAlly, setStance, research, seal, appeal, buildPower, setTerms, acquire, priceWar, advocateBan, startProject, addGoal, repayDebt, resolve,
   orbSpawn: (_c, s) => { s.orbPool = 0; }, orbGet: (_c, s, v: number) => { s.data += v; } };
-export function doAct(c: Content, s: State, name: string, args: any[] = []) { (s.tape ??= []).push({ day: s.day, name, args: JSON.parse(JSON.stringify(args)), q: name === 'resolve' && s.queue[0] ? { kind: s.queue[0].kind, id: s.queue[0].id, type: s.queue[0].type, sev: s.queue[0].sev } : undefined }); return ACTIONS[name](c, s, ...args); }
+export function doAct(c: Content, s: State, name: string, args: any[] = []) { (s.tape ??= []).push({ day: s.day, rt: Date.now(), name, args: JSON.parse(JSON.stringify(args)), q: name === 'resolve' && s.queue[0] ? { kind: s.queue[0].kind, id: s.queue[0].id, type: s.queue[0].type, sev: s.queue[0].sev } : undefined }); return ACTIONS[name](c, s, ...args); }
 export function run(c0: Content, seed: number, p: Policy, routeId = 'store'): State { const c = withMode(c0, p.play ?? c0.balance.mode ?? 'company'); const s = createGame(c, seed, routeId, p.home ? c.regions.findIndex((r) => r.id === p.home) : -1); let guard = 0; while (!s.ending && guard++ < 6000) step(c, s, p); if (!s.ending) finish(c, s, finalEnding(c, s)); return s; }

@@ -305,5 +305,6 @@
  "offerMinTech": 6,
  "offerMemory": 0.3,
  "repayInt": 0.01,
- "repayIntMax": 5
+ "repayIntMax": 5,
+ "qStartYear": 2029
 }
