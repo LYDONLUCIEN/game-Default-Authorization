@@ -366,7 +366,7 @@ export function step(c: Content, s: State, p: Policy) {
     else s.data += base * (1 - b.orbShare + b.orbShare * (s.flags.autoCollect ? Math.max(b.orbAuto, p.collect ?? 0.95) : (p.collect ?? 0.95))); }
   // 借贷：借来的数据一部分分期到账；隐患按复利上涨，并可能被发现
   if (s.loanUntil > s.day) s.data += s.loanPerDay;
-  if (debtOf(s) > 0) { const g = 1 + debtRate(c, s) / 365; s.debtLaw *= g; s.debtPriv *= g; if (rng(s) < debtExposeP(c, s) / 365) exposeDebt(c, s); }
+  if (debtOf(s) > 0) { const g = 1 + debtRate(c, s) / 365; s.debtLaw *= g; s.debtPriv *= g; if (rng(s) < 1 - (1 - debtExposeP(c, s)) ** (1 / 365)) exposeDebt(c, s); }
   if (s.day % 5 === 0) maybeOffer(c, s, p);
   // 转折：蜜月期结束。失业压力、警觉、重大事故都会提前触发；最晚到 turnYear
   if (honey && s.day > 365 && (s.U >= s.turnU || s.W >= b.turnW || s.heavy >= b.turnHeavy || yearF >= s.turnYear)) { s.phase = 1; s.turnAt = +yearF.toFixed(2); addW(s, b.turnWAdd); log(s, 'turn', '', { U: +s.U.toFixed(1), W: +s.W.toFixed(1) }); const ev = c.main.find((x) => x.id === 'm_turn'); if (ev) { s.mainDone.m_turn = 1; fire(c, s, p, ev, 'main'); } }
