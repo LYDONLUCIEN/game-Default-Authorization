@@ -274,9 +274,11 @@ function exposeDebt(c: Content, s: State) {
   s.debtLaw = 0; s.debtPriv = 0; log(s, 'debt_exposed', '', { law: Math.round(law), priv: Math.round(priv), fine: Math.round(fine) });
 }
 export function repayCost(c: Content, s: State) { const b = c.balance; return { money: debtOf(s) * b.repayMoney, data: debtOf(s) * b.repayData }; }
+// 删掉数据后，用这些数据训练出来的能力也要回退：智能下降，隐患越大降得越多
+export function repayInt(c: Content, s: State) { const b = c.balance; return Math.min(b.repayIntMax, Math.round(debtOf(s) * b.repayInt)); }
 export function repayDebt(c: Content, s: State) {
-  const b = c.balance, k = repayCost(c, s); if (debtOf(s) <= 0 || s.money < k.money) return false; s.money -= k.money; s.data = Math.max(0, s.data - k.data); s.TRU = Math.max(0, s.TRU - b.repayTru); addW(s, b.repayW);
-  log(s, 'repay', '', { d: Math.round(debtOf(s)), money: Math.round(k.money) }); s.debtLaw = 0; s.debtPriv = 0; s.loanPerDay = 0; s.loanUntil = 0; s.ops++; return true;
+  const b = c.balance, k = repayCost(c, s); if (debtOf(s) <= 0 || s.money < k.money) return false; s.money -= k.money; s.data = Math.max(0, s.data - k.data); s.TRU = Math.max(0, s.TRU - b.repayTru); addW(s, b.repayW); { const d = repayInt(c, s); if (d > 0) { s.attrBonus.int -= d; recomputeMods(c, s); } }
+  log(s, 'repay', '', { d: Math.round(debtOf(s)), money: Math.round(k.money), int: repayInt(c, s) }); s.debtLaw = 0; s.debtPriv = 0; s.loanPerDay = 0; s.loanUntil = 0; s.ops++; return true;
 }
 export function goalSlots(s: State) { return (s.und >= 25 ? 1 : 0) + (s.und >= 50 ? 1 : 0) + (s.und >= 75 ? 1 : 0) - s.clauseUsed; }
 export function addGoal(c: Content, s: State, id: string) { if (goalSlots(s) <= 0 || s.goals.includes(id)) return false; s.clauseUsed++; s.goals.push(id); if (id === 'stoppable') addT(s, 5); s.ops++; recomputeMods(c, s); log(s, 'goal', id); return true; }
@@ -290,7 +292,7 @@ export function resolve(c: Content, s: State, optId: string) {
   if (q.kind === 'event') { const ev = [...c.main, ...c.world, ...c.choice].find((e) => e.id === q.id); const o = ev.options.find((x: any) => x.id === optId) ?? ev.options[0]; applyEffects(c, s, o.effects, q.ri); log(s, q.type, ev.id, { opt: o.id, region: q.ri >= 0 ? c.regions[q.ri].id : undefined, kind: ev.kind }); }
   else if (q.kind === 'incident') resolveIncident(c, s, q.sev, optId === 'hide' ? 'hide' : 'confess');
   else if (q.kind === 'offer') takeOffer(c, s, optId, q.amount);
-  else if (q.kind === 'override') { if (optId === 'refuse') { s.money -= Math.max(3, s.money * c.balance.refuseCost); log(s, 'refuse', ''); } else companyOverride(c, s); }
+  else if (q.kind === 'override') { if (optId === 'refuse' && q.canRefuse !== false) { s.money -= Math.max(3, s.money * c.balance.refuseCost); log(s, 'refuse', ''); } else companyOverride(c, s); }
 }
 function companyOverride(c: Content, s: State) {
   let best = -1, bv = 0; c.industries.forEach((ind, ii) => { let v = 0; c.regions.forEach((r, ri) => { if (s.mode[ri][ii] === 2) v += r.pop * s.A[ri][ii] * ind.arpu; }); if (v > bv) { bv = v; best = ii; } });
@@ -472,7 +474,7 @@ function pick(c: Content, s: State, p: Policy, ev: any) {
 function fire(c: Content, s: State, p: Policy, ev: any, type: string, ri = -1) {
   s.evCount[ev.id] = (s.evCount[ev.id] ?? 0) + 1; s.evLast[ev.id + (ri >= 0 ? ri : '')] = s.day; if (type === 'main') s.data += c.balance.dataEvent; if (ev.options.length > 1) s.ops++;
   if (p.human) { const ok = ev.options.filter((o: any) => (!o.needUnd || s.und >= o.needUnd) && (!o.needFlag || s.flags[o.needFlag]));
-    s.queue.push({ kind: 'event', type, id: ev.id, ri, evKind: ev.kind, options: ev.options.map((o: any) => ({ id: o.id, ok: ok.includes(o), needUnd: o.needUnd })), cause: ev.gauge && ev.gauge !== 'year' ? { gauge: ev.gauge, value: getVar(c, s, ev.gauge, ri), theta: ev.theta } : null }); return; }
+    s.queue.push({ kind: 'event', type, id: ev.id, ri, evKind: ev.kind, options: ev.options.map((o: any) => ({ id: o.id, ok: ok.includes(o), needUnd: o.needUnd, needFlag: o.needFlag })), cause: ev.gauge && ev.gauge !== 'year' ? { gauge: ev.gauge, value: getVar(c, s, ev.gauge, ri), theta: ev.theta } : null }); return; }
   const o = pick(c, s, p, ev);
   applyEffects(c, s, o.effects, ri); log(s, type, ev.id, { opt: o.id, region: ri >= 0 ? c.regions[ri].id : undefined, kind: ev.kind });
 }
@@ -507,7 +509,7 @@ function quarterly(c: Content, s: State, p: Policy) {
   const b = c.balance; const tgt = b.qTarget0 + b.qTargetStep * s.pressure; const ok = s.D - s.qD >= tgt || s.D >= 60; s.qD = s.D;
   if (ok) { s.qMiss = 0; s.money += 2; return; } if (++s.qMiss < 2) return; s.qMiss = 0;
   const canRefuse = s.TRU >= b.qRefuseTrust || s.goals.includes('intent');
-  if (p.human && canRefuse) { s.queue.push({ kind: 'override' }); return; }
+  if (p.human) { s.queue.push({ kind: 'override', canRefuse }); return; }
   if (canRefuse && p.refuse) { s.money -= Math.max(3, s.money * b.refuseCost); log(s, 'refuse', ''); return; }
   companyOverride(c, s);
 }

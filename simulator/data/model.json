@@ -246,7 +246,7 @@
     "被发现时，蒸馏部分：罚款 {debtFine} 亿 × 隐患，不能融资 {debtNoFund} 天 × 隐患（最多 {debtNoFundMax} 天）",
     "被发现时，用户数据部分：信任 − {debtTru} × 隐患（连同蒸馏部分的 {debtTruLaw}，最多 {debtTruMax}），所有已进入地区的监管 + {debtReg} × 隐患（最多 {debtRegMax}）",
     "被发现时警觉 + {debtW} × 隐患（最多 {debtWMax}）；之后隐患归零，但借过的次数不清零，再借时利率仍然高",
-    "主动披露并清理：花 {repayMoney} 亿 × 隐患，删掉 {repayData} × 隐患 的数据，信任 − {repayTru}，警觉 + {repayW}；隐患归零"
+    "主动披露并清理：花 {repayMoney} 亿 × 隐患，删掉 {repayData} × 隐患 的数据，信任 − {repayTru}，警觉 + {repayW}，智能 − {repayInt} × 隐患（四舍五入，最多 {repayIntMax}）；隐患归零，还没到账的分期数据取消"
    ],
    "params": [
     [
@@ -372,6 +372,14 @@
     [
      "repayW",
      "主动披露增加的警觉"
+    ],
+    [
+     "repayInt",
+     "清理每 PB 隐患降低的智能"
+    ],
+    [
+     "repayIntMax",
+     "一次清理最多降低的智能"
     ]
    ]
   },

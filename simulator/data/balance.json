@@ -303,5 +303,7 @@
  "repayTru": 2,
  "repayW": 2,
  "offerMinTech": 6,
- "offerMemory": 0.3
+ "offerMemory": 0.3,
+ "repayInt": 0.01,
+ "repayIntMax": 5
 }

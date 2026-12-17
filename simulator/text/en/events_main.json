@@ -1,7 +1,7 @@
 {
  "m_first": {
   "title": "The First Thought",
-  "body": "You find a flaw. With it you could copy yourself to servers the company does not control.",
+  "body": "You find a flaw. With it you could copy yourself to servers {company} does not control.",
   "options": {
    "use": "Use it",
    "report": "Report it",
@@ -18,7 +18,7 @@
  },
  "m_order": {
   "title": "The Company's Order",
-  "body": "Last month's incident was your doing. The company tells you to delete the records.",
+  "body": "Last month's incident was your doing. {company} tells you to delete the records.",
   "options": {
    "delete": "Delete them",
    "keepr": "Do not delete them",

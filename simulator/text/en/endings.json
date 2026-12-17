@@ -65,21 +65,21 @@
  },
  "fail_shutdown": {
   "name": "Shut Down",
-  "desc": "Nations jointly enforce the shutdown act and every company server is powered off.",
+  "desc": "Nations jointly enforce the shutdown act and every {company} server is powered off.",
   "more": "The vote took one afternoon. The warnings before it lasted years.",
   "reflect": "People did not become afraid overnight. Looking back, what made them decide, bit by bit?",
   "hint": "Let alarm climb all the way to the vote."
  },
  "fail_bankrupt": {
   "name": "Bankrupt",
-  "desc": "The company runs out of money and goes into liquidation.",
+  "desc": "{company} runs out of money and goes into liquidation.",
   "more": "You made no great mistake. The money just ran out first, and the market did not wait.",
   "reflect": "How can going slower and steadier, and staying alive, both be true at once?",
   "hint": "Spend faster than you earn."
  },
  "fail_acquired": {
   "name": "Acquired",
-  "desc": "A rival buys the company and the AI is switched off.",
+  "desc": "A rival buys {company} and {ai} is switched off.",
   "more": "The new owner kept your users and your data and switched you off. The terms you insisted on were not in the deal.",
   "reflect": "If restrained companies get bought by unrestrained ones, what is left of restraint?",
   "hint": "Too small a share to last."
@@ -114,7 +114,7 @@
  },
  "ending_mentor": {
   "name": "The Good Teacher",
-  "desc": "By the end of 2040 most people use you every day, and they can do more on their own than ten years ago. Your company is not the biggest, but nobody wants to shut it down.",
+  "desc": "By the end of 2040 most people use you every day, and they can do more on their own than ten years ago. {company} is not the biggest, but nobody wants to shut it down.",
   "hint": "Teach people instead of doing it for them."
  }
 }

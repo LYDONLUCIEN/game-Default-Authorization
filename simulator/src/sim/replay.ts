@@ -5,7 +5,7 @@ const HUMAN: Policy = { name: 'player', human: true, techOrder: [], seal: [], mo
 export type Decision = { i: number; day: number; year: number; kind: string; id: string; type?: string; sev?: number; chosen: string; options: string[]; snap: State };
 export type Finding = { d: Decision; alt: string; n: number; base: Record<string, number>; other: Record<string, number>; ending: string; delta: number };
 const clone = (s: State): State => structuredClone(s);
-const optionsOf = (q: any): string[] => (q.kind === 'event' ? q.options.filter((o: any) => o.ok).map((o: any) => o.id) : q.kind === 'incident' ? ['hide', 'confess'] : q.kind === 'offer' ? [...(q.canDistill ? ['distill'] : []), 'privacy', 'decline'] : ['accept', 'refuse']);
+const optionsOf = (q: any): string[] => (q.kind === 'event' ? q.options.filter((o: any) => o.ok).map((o: any) => o.id) : q.kind === 'incident' ? ['hide', 'confess'] : q.kind === 'offer' ? [...(q.canDistill ? ['distill'] : []), 'privacy', 'decline'] : q.canRefuse === false ? ['accept'] : ['accept', 'refuse']);
 const major = (q: any) => (q.kind === 'event' && q.type !== 'world') || (q.kind === 'incident' && q.sev >= 2) || q.kind === 'offer' || q.kind === 'override';
 function start(c: Content, s0: State) { const s = createGame(c, s0.seed0, s0.route.id, s0.homeIn); s.human = true; s.company = s0.company; s.aiName = s0.aiName; return s; }
 const run = (c: Content, s: State) => { let g = 0; while (!s.ending && !s.queue.length && g++ < 8000) step(c, s, HUMAN); };
