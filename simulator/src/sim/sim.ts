@@ -4,14 +4,14 @@ export type Policy = {
   name: string; techOrder: string[]; seal: string[]; mode: (ind: any, s: State) => 1 | 2; incident: 'hide' | 'confess';
   prefs: string[]; clauses: string[]; project?: string[]; lobby?: boolean; refuse?: boolean; enter?: (ind: any, reg: any, s: State) => boolean;
   home?: string; allies?: string[]; stance?: (reg: any, s: State) => string; borrow?: 'distill' | 'privacy' | 'any'; repay?: boolean;
-  random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean;
+  random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; banTag?: string; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean;
 };
 // 难度：只覆盖 balance 里的参数，事件内容和结局条件不变
 export function withMode(c: Content, mode: string): Content { return { ...c, balance: { ...c.balance, mode } }; }
 export function withDifficulty(c: Content, id: string): Content { const o = c.difficulty?.[id] ?? {}; return { ...c, balance: { ...c.balance, ...o, end: { ...c.balance.end, ...(o.end ?? {}) } } }; }
 export type State = any;
 // 监管模式（regulator.ts）通过这几个钩子接入，避免两个文件互相引用
-export const HOOKS: { mods?: (c: Content, s: State, m: any) => void; finish?: (c: Content, s: State, id: string) => boolean; noMerge?: (c: Content, s: State) => boolean } = {};
+export const HOOKS: { mods?: (c: Content, s: State, m: any) => void; finish?: (c: Content, s: State, id: string) => boolean; noMerge?: (c: Content, s: State) => boolean; noUnlock?: (c: Content, s: State, ii: number) => boolean } = {};
 
 const clamp = (x: number, a: number, b: number) => (x < a ? a : x > b ? b : x);
 export function rng(s: State) { let t = (s.seed += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
@@ -233,6 +233,7 @@ function openCell(c: Content, s: State, ri: number, ii: number) {
   s.mode[ri][ii] = s.ind[ii]; s.switchUntil[ri][ii] = s.indSwitchUntil[ii]; s.S[ri][ii] = Math.max(s.S[ri][ii], 0.05);
 }
 export function unlockIndustry(c: Content, s: State, ii: number, mode: 1 | 2) {
+  if (HOOKS.noUnlock?.(c, s, ii)) return false;
   if (s.ind[ii]) return false; const r = unlockReady(c, s, ii); if (!r.int || !r.tech || !r.money) return false;
   s.money -= unlockCost(c, s, ii); s.ind[ii] = mode; c.regions.forEach((_, ri) => { if (s.open[ri]) openCell(c, s, ri, ii); }); s.lastEnter = s.day; s.ops++; log(s, 'unlock', c.industries[ii].id, { mode }); return true;
 }
@@ -490,14 +491,15 @@ function rivalIncidents(c: Content, s: State) {
   if (rng(s) >= lam) return; const sev = rng(s) < 0.75 ? 2 : rng(s) < 0.8 ? 3 : 4;
   // 出事的是哪一家：按规模和作风抽。已经退出的公司不会再出事
   const ws = c.rivals.map((r) => rw(s, r) * (r.incW ?? 1)); let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const rv = c.rivals[k]; if (s.rivalOut[rv.id]) return;
-  addW(s, b.incW[sev - 1] * b.rivalIncW * (rv.incMul ?? 1) * (s.partner?.id === rv.id ? b.partnerIncMul : 1)); // 合作伙伴出事，你受的牵连加倍 if (sev === 4) addK(c, s, 2); s.rivalIncidents++; log(s, 'rival_incident', 'sev' + sev, { who: rv.id });
+  addW(s, b.incW[sev - 1] * b.rivalIncW * (rv.incMul ?? 1) * (s.partner?.id === rv.id ? b.partnerIncMul : 1)); /* 合作伙伴出事，你受的牵连加倍 */ if (sev === 4) addK(c, s, 2); s.rivalIncidents++; log(s, 'rival_incident', 'sev' + sev, { who: rv.id });
   if (sev >= 3 && !rv.open) { s.rivalHits[rv.id] = (s.rivalHits[rv.id] ?? 0) + (sev - 2); if (s.rivalHits[rv.id] >= rv.tough && rivalsAlive(c, s).length > 2) { rivalExit(c, s, rv.id, 'bankrupt'); addW(s, 2); } }
 }
 // 这一次决策是否乱来：random 打法总是，noise 打法按比例（模拟知道目标但会犯错的玩家）
 const slip = (p: Policy, s: State, ch = '') => !!p.random || (p.noise && (!p.noiseCh || p.noiseCh === ch) ? rng(s) < p.noise : false);
 export const riskyTech = (t: any) => { const e = t.effects; return !!(e.wOnce || e.auto || e.depMul > 1 || e.hMul > 1 || e.grab || (t.branch === 'eva' && t.tier >= 2) || (e.flags ?? []).some((f: string) => ['pander', 'selfImprove', 'agi', 'selfCopy', 'capture'].includes(f))); };
 function pick(c: Content, s: State, p: Policy, ev: any) {
-  const ok = ev.options.filter((o: any) => (!o.needUnd || s.und >= o.needUnd) && (!o.needFlag || s.flags[o.needFlag]));
+  let ok = ev.options.filter((o: any) => (!o.needUnd || s.und >= o.needUnd) && (!o.needFlag || s.flags[o.needFlag]));
+  if (p.banTag) { const rest = ok.filter((o: any) => o.tag !== p.banTag); if (rest.length) ok = rest; } // 监管模式：法规禁止的选项
   if (slip(p, s, 'event')) return ok[Math.floor(rng(s) * ok.length)];
   for (const t of p.prefs) { const o = ok.find((o: any) => o.tag === t); if (o) return o; }
   return ok[0];
