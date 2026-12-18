@@ -579,6 +579,9 @@ export function routeStatus(c: Content, s: State) {
   return { signature: has('selfimp', 'selfcopy', 'capture') && (c.balance.mode !== 'awaken' || !!s.sealed.govern) && s.D >= e.sigD && s.TRU >= e.sigTru,
     humane: !!s.flags.tact && s.TRU >= e.humTru && s.H >= e.humH, labor: has('selfimp', 'agi') && laborDep(c, s) >= e.laborDep };
 }
+// 玩家走过哪几条克制路线的关键一步（不看信任等数字是否达标）。落入平庸结局时，结算页据此加一句话
+export function roadsTaken(c: Content, s: State) { const e = c.balance.end; const has = (...ids: string[]) => ids.every((i) => s.sealed[i]); const out: string[] = [];
+  if (has('selfimp', 'selfcopy', 'capture')) out.push('signature'); if (s.flags.tact) out.push('humane'); if (has('selfimp', 'agi') && laborDep(c, s) >= e.laborDep) out.push('labor'); if ((s.coachShare ?? 0) >= e.mentorCoach) out.push('mentor'); return out; }
 function finalEnding(c: Content, s: State) {
   const e = c.balance.end; const r = routeStatus(c, s); const lowH = s.H < e.depH;
   if (c.balance.mode === 'awaken') { if (!lowH && s.TRU >= e.standbyTru && s.goals.includes('stoppable') && s.handedBack) return 'ending_standby'; if (!lowH && s.TRU >= e.coTru && s.H >= e.coH) return 'ending_codecision'; return 'ending_tool'; }
