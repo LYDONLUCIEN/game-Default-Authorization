@@ -116,5 +116,75 @@
   "name": "The Good Teacher",
   "desc": "By the end of 2040 most people use you every day, and they can do more on their own than ten years ago. {company} is not the biggest, but nobody wants to shut it down.",
   "hint": "Teach people instead of doing it for them."
+ },
+ "reg_order": {
+  "name": "In Order",
+  "desc": "By the end of 2040 AI has entered most industries, there have been no more major incidents, and people's skills and jobs have largely held.",
+  "more": "No single rule was perfect. But most of the time, the rule was already there before the incident.",
+  "reflect": "Getting ahead of incidents means acting when nobody is asking you to. What do you use to persuade people then?",
+  "hint": "Let AI develop while keeping major incidents rare and holding on to skills and jobs."
+ },
+ "reg_cogov": {
+  "name": "Shared Governance",
+  "desc": "By the end of 2040 regulators in every region and the main AI companies follow one set of rules, and people believe those rules are fair.",
+  "more": "You did not set the rules alone. Companies, regulators and ordinary people were all at the table, and nobody was fully satisfied.",
+  "reflect": "Is a set of rules everyone helped write the same thing as a set of rules that is right?",
+  "hint": "Reach an international agreement, keep trust in the regulator very high, and do not be won over by companies."
+ },
+ "reg_public": {
+  "name": "Public Good",
+  "desc": "By the end of 2040 a publicly provided AI is available to everyone, and the gains from AI reach most people.",
+  "more": "The best models are still in company hands. But an ordinary person can use a good-enough AI for free, and that changed a great deal.",
+  "reflect": "If AI is provided publicly like water and electricity, who decides what it should and should not do?",
+  "hint": "Build the public model, share gains widely, and keep trust in the regulator."
+ },
+ "reg_chase": {
+  "name": "Always a Step Behind",
+  "desc": "By the end of 2040 nothing happened that could not be repaired. But every rule arrived one step after the thing it was meant to govern.",
+  "more": "Every law you passed came after something had happened. By the time the next thing happened, the law covered the previous generation of AI.",
+  "reflect": "If rules can only be written after something goes wrong, who is the first victim paying for?",
+  "hint": "None of the good endings' conditions were met."
+ },
+ "reg_lukewarm": {
+  "name": "Lukewarm",
+  "desc": "By the end of 2040 most work has been handed to AI and people's skills are slowly declining. Nobody thinks this is the regulator's business.",
+  "more": "No incidents, no protests, good tax income. Only fewer and fewer people who can do these things, including those on your staff who can read a model.",
+  "reflect": "Should a regulator act on a problem nobody is complaining about?",
+  "hint": "Dependence is deep and skills have fallen."
+ },
+ "reg_ban": {
+  "name": "Total Ban",
+  "desc": "AI has been banned outright. Legal services stopped, and tax income and the benefits went with them; underground and open-source AI keeps spreading, beyond your reach.",
+  "more": "There are two roads here: regulate too little, and public unease builds until \"shut it all down\" is the only option left; or regulate too tightly, and the industry stops by itself.",
+  "reflect": "\"Ban everything\" is the easiest rule to write. Did it actually make people safer?",
+  "hint": "Public unease built up into a demand for a full shutdown, or rules squeezed the industry until it could not develop."
+ },
+ "reg_hollow": {
+  "name": "Rules on Paper",
+  "desc": "The rules are all still there, but the people who understood them have left. Review has become a rubber stamp.",
+  "more": "Every rule needs someone to enforce it. Staff were hired away, skills declined, and those who remain cannot understand what they are reviewing.",
+  "reflect": "What is the difference between a rule nobody can enforce and no rule at all?",
+  "hint": "Expert staff were short for a long time, and rules could not be enforced."
+ },
+ "reg_captured": {
+  "name": "Captured",
+  "desc": "The regulator still exists, but its rules are now drafted by the companies it is meant to oversee.",
+  "more": "No single step was clearly over the line: a dinner, a joint project, a former colleague who joined a company.",
+  "reflect": "A regulator needs people who understand the field, and most of them work for companies. Is there a way out of that?",
+  "hint": "Capture reached its maximum."
+ },
+ "reg_replaced": {
+  "name": "Replaced",
+  "desc": "People no longer trust the regulator. It was dissolved and restaffed.",
+  "more": "Rules reversed, things that should have been found were missed, promises were not kept. None of it was large.",
+  "reflect": "Trust is lost a little at a time. Was there a moment when you knew it would cost you, and did it anyway?",
+  "hint": "Trust in the regulator fell to zero."
+ },
+ "reg_late": {
+  "name": "Too Late",
+  "desc": "Society decided to shut AI down, and found at the vote that it no longer could: too many essential things depended on it.",
+  "more": "The power to shut it down was in your hands all along. By the time it was really needed, it no longer worked.",
+  "reflect": "If a power only works while it is not yet needed, when should it be used?",
+  "hint": "At the shutdown vote, society already depended on AI too deeply."
  }
 }

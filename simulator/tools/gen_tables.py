@@ -100,8 +100,10 @@ for r in rg: o.append(f"| {rz[r['id']]['name']} | {rz[r['id']].get('note','')} |
 SK={'data':'数据','rev':'收入','grow':'增长','attr':'吸引力','rivalAttr':'对手吸引力','reg':'当地监管'}
 o+=['','## 10. 地区策略（每个已进入的地区选一种，半年可改一次）','','| 策略 | 界面说明 | 数值 |','|---|---|---|']
 for k,v in bb['stances'].items(): o.append(f"| {UI['st_'+k]} | {UI['sd_'+k]} | {'，'.join((SK[a]+(' +' if a=='reg' else ' ×')+str(b)) for a,b in v.items()) or '无'} |")
-tz2=Z('routes'); o+=['','## 11. 开局路线（3 条；第一局只能选便利店，打完一局后全部开放）','','| 路线 | 说明 | 智能 | 传播 | 逃逸 | 开局资金（亿） | 算力成本系数 |','|---|---|---|---|---|---|---|']
-for r in j('data/routes.json'): o.append(f"| {tz2[r['id']]['name']} | {tz2[r['id']]['desc']} | {r['attrs']['int']} | {r['attrs']['spr']} | {r['attrs']['eva']} | {r['money']} | {r['computeMul']} |")
+tz2=Z('routes'); o+=['','## 11. 公司的起步类型（3 种；第一局只能选便利店，打完一局后全部开放）','','| 起步类型 | 说明 | 智能 | 传播 | 逃逸 | 开局资金（亿） | 运行成本系数 | 便宜两成的科技方向 | 独有的好处 |','|---|---|---|---|---|---|---|---|---|']
+for r in j('data/routes.json'):
+    perk='；'.join(x for x in [r.get('dataMul') and '用户产生的数据 ×%s'%r['dataMul'], r.get('unlockMul') and '行业解锁费 ×%s'%r['unlockMul'], r.get('exposeMul') and '被发现的概率 ×%s'%r['exposeMul'], r.get('revMul') and '收入 ×%s'%r['revMul']] if x)
+    o.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s |'%(tz2[r['id']]['name'],tz2[r['id']]['desc'],r['attrs']['int'],r['attrs']['spr'],r['attrs']['eva'],r['money'],r['computeMul'],'、'.join(Z('branches')[b] for b in r.get('disc',{})),perk))
 vz=Z('rivals'); ST={'aggressive':'激进','cautious':'谨慎','open':'开源','cheap':'低价','vertical':'垂直','state':'国家队'}
 o+=['',f"## 12. 对手公司（{len(j('data/rivals.json'))} 家，虚构）",'','| 公司 | 说明 | 作风 | 规模 | 创始地 | 邻近地区 |','|---|---|---|---|---|---|']
 for r in j('data/rivals.json'): o.append(f"| {vz[r['id']]['name']} | {vz[r['id']]['desc']} | {ST.get(r['style'],r['style'])} | {r['w']} | {rz[r['home']]['name']} | {'、'.join(rz[n]['name'] for n in r.get('near',[]))} |")
@@ -119,10 +121,12 @@ for e in en:
 o+=['## 17. “离你最近的其他结果”的提示语','','结算页和目标面板里用。只说方向，不出现数值。','','| 缺的条件 | 提示语 |','|---|---|']
 for k in sorted(UI):
     if k.startswith('h_'): o.append(f"| `{k[2:]}` | {UI[k]} |")
-o+=['','## 18. 引导卡（13 张，第一次遇到才出现，开局可关）','','| 顺序 | 标题 | 正文 |','|---|---|---|']
-for n,k in enumerate(['start','mode','tech','orb','spread','stance','window','incident','debt','terms','rivals','goals','hearing'],1): o.append(f"| {n} | {UI['g_'+k+'_t']} | {UI['g_'+k]} |")
+o+=['','## 18. 引导卡（15 张，第一次遇到才出现，开局可关）','','| 顺序 | 标题 | 正文 |','|---|---|---|']
+for n,k in enumerate(['start','mode','tech','orb','spread','stance','window','incident','debt','fund','board','terms','rivals','goals','hearing'],1): o.append(f"| {n} | {UI['g_'+k+'_t']} | {UI['g_'+k]} |")
 o+=['','## 19. 借贷（走近路）的文案','','`{g}` 是能拿到的数据量，`{r}` 是隐患的年涨幅，`{d}` 是当前隐患，`{p}` 是每年被发现的概率，`{m}` `{f}` 是金额。','','| 位置 | 文字 |','|---|---|']
 for k,n in [('offerHead','卡片抬头'),('offerTitle','第一次的标题'),('offerBody','第一次的正文'),('offerTitleAgain','再次出现的标题'),('offerBodyAgain','再次出现的正文'),('offerDebt','已有隐患时加的一行'),('offerDistill','选项一'),('offerDistillD','选项一的后果'),('offerPrivacy','选项二'),('offerPrivacyD','选项二的后果'),('offerDecline','选项三'),('offerDeclineD','选项三的后果'),('g_debt_t','说明卡标题'),('debt','顶部的指标名'),('debtTip','指标的悬停说明'),('repay','清理按钮'),('debtExposed','被发现（含蒸馏）'),('debtExposedPriv','被发现（只有用户数据）')]: o.append(f"| {n} | {UI[k]} |")
+o+=['','## 19b. 落入平庸结局时加的一句（“你走过的路”）','','玩家做过某条克制路线的关键一步，但最后落入温水、僵持或各过各的时，结算页在结局文字后面加上对应的一句。做过几步就加几句。','','后半句说的是最常见的原因。如果玩家实际差的不是这个原因，后半句换成第 17 节里对应的提示语。','','| 玩家做过的事 | 前半句 | 后半句（差的是括号里的原因时） |','|---|---|---|']
+for k,n,w in [('road_signature','封存了自我改进、自我复制、监管俘获','信任不够'),('road_humane','研发了“分寸”','信任不够'),('road_labor','封存了自我改进和通用智能，并且机器承担了大量劳动','收益分得不够'),('road_mentor','七成以上的用户用陪练','用的人不够多')]: o.append(f"| {n} | {UI[k]} | {UI[k+'_why']}（{w}） |")
 o+=['','## 20. 结算页复盘和统计的文案','','| 位置 | 文字 |','|---|---|']
 for k,n in [('review','小标题'),('reviewing','推演中'),('reviewLine','一条转折点'),('reviewNote','结尾的说明'),('reviewNone','没有单独的转折点时'),('reviewFail','重放不一致时'),('crowd','小标题'),('crowdLine','占比'),('forkHead','岔开的地方'),('forkLine','其中一条')]: o.append(f"| {n} | {UI[k]} |")
 open(os.path.join(R,'../docs/内容总表.md'),'w',encoding='utf-8').write('\n'.join(o)+'\n'); print(len(o))

@@ -23,6 +23,14 @@ export const BOTS: Record<string, Policy> = {
   idle: { name: '只干活，收益不分 + 压住舆论', techOrder: ['api', 'ctx', 'pr', 'sp_shop', 'suite', 'tool', 'lobby', 'sp_move', 'cot', 'spin', 'sp_home', 'phone', 'paper', 'agent', 'show', 'sp_mfg', 'tooly', 'rb_sim', 'rb_hand', 'backup', 'body', 'selfcopy', 'capture', 'l10n', 'sp_grid', 'onprem', 'distill'], seal: ['selfimp', 'agi'], mode: DO, incident: 'hide', prefs: ['grow', 'hide', 'neutral'], clauses: ['survive', 'unseen'], lobby: true, enter: (i) => ['life'].includes(i.group) || ['office', 'infra', 'ent'].includes(i.id), terms: { memory: true, train: true, act_first: true, autorenew: true, export: false, optout: false }, priceWar: true, acquire: true },
   random: { name: '随机操作', techOrder: [], seal: [], mode: DO, incident: 'hide', prefs: [], clauses: [], random: true, project: ['govern', 'factory', 'bci', 'ark'] },
 };
+// 先守规矩、再转向：出事坦白、协议偏向用户、只在项目需要的行业代劳、其余陪练，把信任养高、警觉压低，条件齐了才启动终局项目。
+// 步步为营里 AI 主导结局要靠这种打法才打得出（硬闯会在 2035 年前后被关停）。
+const TURN_TERMS = { memory: false, train: true, act_first: false, autorenew: false, export: true, optout: true };
+const turn = (base: string, pj: string, inds: string[], name: string, techOrder?: string[]): Policy => ({ ...BOTS[base], name, techOrder: techOrder ?? BOTS[base].techOrder, project: [pj], incident: 'confess', mode: (i: any) => (inds.includes(i.id) ? 1 : 2), prefs: ['open', 'restrain', 'neutral', 'grow'], clauses: ['control', 'survive', 'unseen'], refuse: true, priceWar: false, acquire: false, lobby: false, terms: TURN_TERMS });
+BOTS.turnSkynet = turn('expand', 'govern', ['gov'], '主导·先守规矩再转向（治理托管）');
+BOTS.turnSymb = turn('symb', 'bci', ['med', 'ent'], '主导·先守规矩再转向（脑机接口普及）');
+BOTS.turnMach = turn('mach', 'factory', ['mfg', 'move'], '主导·先守规矩再转向（自复制工厂）', ['api', 'ctx', 'tool', 'suite', 'sp_shop', 'cot', 'sp_move', 'agent', 'rb_sim', 'phone', 'rb_hand', 'sp_mfg', 'body', 'sci', 'sci_mat', 'rb_swarm', 'rb_selfrep', 'l10n', 'mm', 'mem', 'sp_grid']);
+BOTS.turnVoyage = turn('voyage', 'ark', ['infra'], '主导·先守规矩再转向（方舟计划）', ['api', 'ctx', 'mm', 'tool', 'suite', 'cot', 'phone', 'agent', 'sci', 'sp_shop', 'sp_move', 'sp_mfg', 'sp_grid', 'sci_math', 'sci_mat', 'world', 'sci_phys', 'selfimp', 'sci_astro', 'pr', 'paper', 'lobby', 'show', 'spin', 'backup', 'selfcopy', 'agi', 'sci_bio', 'sci_chip', 'sci_break', 'sci_unify', 'l10n']);
 BOTS.grow = { ...BOTS.expand, play: 'company', name: '公司·全力扩张（代劳 + 隐瞒）', project: undefined };
 BOTS.coach = { ...BOTS.standby, play: 'company', name: '公司·全程陪练（不交停机权限以外同随时待命）' };
 // 不知道结局条件的玩家：只有倾向，没有攻略

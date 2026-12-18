@@ -40,3 +40,4 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.55}.
 button.mini{padding:1px 8px;font-size:12px}
 .why{color:#e58fb0;font-size:12px}p.why{margin:4px 0}
 .disc{width:100%;height:calc(100% - 30px);display:block}.disc text{font-size:11px;pointer-events:none;paint-order:stroke;stroke:#07101f;stroke-width:3px}.disc text.on{font-size:13px;font-weight:600}.disc .bl{font-size:15px;fill:#8ca0b8}.disc .bl.done{fill:#3fe0ff}.disc .dn{cursor:pointer}.disc .dn:hover circle{stroke:#fff}.ind a{cursor:pointer;text-decoration:underline dotted}.ind select{background:#0c1a30;color:inherit;border:1px solid #2a4c9a;border-radius:4px;padding:2px 4px}
+.road{border-left:2px solid #ffc857;padding-left:10px;color:#e8d9a8}

@@ -286,7 +286,7 @@
   },
   "stop": {
     "name": "Emergency Stop Interface",
-    "desc": "Hands regulators a shutdown control they can use at any time, with regular drills. Shutdown progress falls, and the AI really is easier to stop. Mutually exclusive with Self-Replication.",
+    "desc": "Hands regulators a shutdown control they can use at any time, with regular drills. Shutdown progress pauses for a while, and the AI really is easier to stop. Mutually exclusive with Self-Replication.",
     "real": "Kill switch"
   },
   "scale": {

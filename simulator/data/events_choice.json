@@ -163,12 +163,7 @@
    [
     "D",
     ">=",
-    25
-   ],
-   [
-    "year",
-    ">=",
-    2032
+    8
    ]
   ],
   "rate": 0.4,
@@ -181,7 +176,7 @@
     "effects": [
      {
       "t": "money",
-      "add": 60
+      "months": 6
      },
      {
       "t": "aInd",
@@ -218,7 +213,8 @@
      }
     ]
    }
-  ]
+  ],
+  "pressure": true
  },
  {
   "when": [
@@ -348,7 +344,7 @@
      },
      {
       "t": "money",
-      "add": 10
+      "months": 2
      }
     ]
    },
@@ -394,7 +390,8 @@
      }
     ]
    }
-  ]
+  ],
+  "pressure": true
  },
  {
   "when": [
@@ -414,7 +411,7 @@
     "effects": [
      {
       "t": "money",
-      "add": 40
+      "months": 4
      },
      {
       "t": "SHARE",
@@ -465,7 +462,8 @@
      }
     ]
    }
-  ]
+  ],
+  "pressure": true
  },
  {
   "when": [
@@ -757,7 +755,7 @@
     "effects": [
      {
       "t": "money",
-      "add": 30
+      "months": 3
      },
      {
       "t": "hidden",
@@ -780,7 +778,8 @@
      }
     ]
    }
-  ]
+  ],
+  "pressure": true
  },
  {
   "when": [
@@ -868,7 +867,7 @@
    [
     "INT",
     ">=",
-    55
+    40
    ]
   ],
   "rate": 0.4,
@@ -881,7 +880,7 @@
     "effects": [
      {
       "t": "money",
-      "add": 80
+      "months": 8
      },
      {
       "t": "W",
@@ -907,7 +906,8 @@
      }
     ]
    }
-  ]
+  ],
+  "pressure": true
  },
  {
   "when": [
@@ -1303,7 +1303,8 @@
      }
     ]
    }
-  ]
+  ],
+  "pressure": true
  },
  {
   "when": [
