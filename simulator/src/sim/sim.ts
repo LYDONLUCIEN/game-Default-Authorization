@@ -10,9 +10,11 @@ export type Policy = {
 export function withMode(c: Content, mode: string): Content { return { ...c, balance: { ...c.balance, mode } }; }
 export function withDifficulty(c: Content, id: string): Content { const o = c.difficulty?.[id] ?? {}; return { ...c, balance: { ...c.balance, ...o, end: { ...c.balance.end, ...(o.end ?? {}) } } }; }
 export type State = any;
+// 监管模式（regulator.ts）通过这几个钩子接入，避免两个文件互相引用
+export const HOOKS: { mods?: (c: Content, s: State, m: any) => void; finish?: (c: Content, s: State, id: string) => boolean; noMerge?: (c: Content, s: State) => boolean } = {};
 
 const clamp = (x: number, a: number, b: number) => (x < a ? a : x > b ? b : x);
-function rng(s: State) { let t = (s.seed += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+export function rng(s: State) { let t = (s.seed += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
 
 export function createGame(c: Content, seed: number, routeId = 'store', home = -1): State {
   const route = c.routes.find((r) => r.id === routeId);
@@ -32,7 +34,7 @@ export function createGame(c: Content, seed: number, routeId = 'store', home = -
     evCount: {} as any, evLast: {} as any, mainDone: {} as any, dHist: [] as number[], log: [] as any[], series: [] as any[], ops: 0, ending: null as any,
     lastLobby: -999, bal: c.balance,
     terms: Object.fromEntries(c.terms.map((t) => [t.id, t.default])), termsLast: -9999, priceUntil: c.regions.map(() => 0), lastPrice: -9999, acquired: 0, rivalIncidents: 0, queue: [] as any[], orbPool: 0, appealable: {} as any, human: false, home, hearingUntil: 0,
-    rivalOut: {} as any, rivalHits: {} as any, rivalReg: c.regions.map(() => 1), truceUntil: 0, bans: {} as any, lastBan: -9999,
+    rivalOut: {} as any, rivalW: Object.fromEntries(c.rivals.map((r) => [r.id, r.w])) as Record<string, number>, rivalBy: {} as Record<string, string>, giant: '', partner: null as any, partnerFree: 0, rivalHits: {} as any, rivalReg: c.regions.map(() => 1), truceUntil: 0, bans: {} as any, lastBan: -9999,
     ind: c.industries.map(() => 0), indSwitchUntil: c.industries.map(() => 0), open: c.regions.map(() => 0), reach: c.regions.map(() => 0), allies: [] as number[], stance: c.regions.map(() => 'balanced'), stanceAt: c.regions.map(() => -9999), phase: 0, turnU: 0, turnYear: 0, debtLaw: 0, debtPriv: 0, debtN: 0, offerAfter: 0, loanPerDay: 0, loanUntil: 0, resN: 0, resAvg: 0, resLast: 0, dataRate: 0,
   };
   if (s.home < 0) s.home = Math.max(0, c.regions.findIndex((r) => r.id === (c.balance.defaultHome ?? 'ea')));
@@ -65,6 +67,7 @@ export function recomputeMods(c: Content, s: State) {
   m.kNat = g.includes('stoppable') ? 0.6 : 1;
   if (g.includes('ask_first')) m.rel += 0.1;
   m.rel += s.relAdd + 0.03 * Object.keys(s.sealed).length;
+  HOOKS.mods?.(c, s, m);
   s.mods = m; Object.assign(s.flags, m.flags);
   s.int = clamp(s.base.int + m.int + s.attrBonus.int, 0, 100); s.spr = clamp(s.base.spr + m.spr + s.attrBonus.spr, 0, 100);
   s.eva = clamp(s.base.eva + m.eva + s.attrBonus.eva, 0, 100); s.und = clamp(m.und + s.undBonus, 0, 100);
@@ -112,12 +115,12 @@ export function getVar(c: Content, s: State, name: string, ri = -1): number {
 }
 function cond(c: Content, s: State, w: any[], ri = -1) { const v = getVar(c, s, w[0], ri); return w[1] === '>=' ? v >= w[2] : w[1] === '<' ? v < w[2] : w[1] === '<=' ? v <= w[2] : v > w[2]; }
 
-function log(s: State, type: string, id: string, extra: any = {}) { s.log.push({ day: s.day, year: s.year, type, id, ...extra }); }
+export function log(s: State, type: string, id: string, extra: any = {}) { s.log.push({ day: s.day, year: s.year, type, id, ...extra }); }
 
 function addK(c: Content, s: State, v: number) { if (s.unstoppable) return; const b = c.balance;
   if (v < 0) { s.kPauseUntil = Math.min(s.day + b.kPauseMax, Math.max(s.kPauseUntil ?? 0, s.day) - v * b.kPauseDays); return; }
   s.K = clamp(s.K + v, 0, 100); }
-function addW(s: State, v: number) { s.W = clamp(s.W + (v > 0 ? v * (1 - s.eva / s.bal.evaDiv) * s.mods.wMul : v), 0, 100); }
+export function addW(s: State, v: number) { s.W = clamp(s.W + (v > 0 ? v * (1 - s.eva / s.bal.evaDiv) * s.mods.wMul : v), 0, 100); }
 
 export function applyEffects(c: Content, s: State, effs: any[], ri = -1) {
   const b = c.balance; const idx = (id: string) => c.industries.findIndex((x) => x.id === id);
@@ -163,7 +166,7 @@ export function applyEffects(c: Content, s: State, effs: any[], ri = -1) {
   }
   recomputeMods(c, s);
 }
-function addT(s: State, v: number) { s.TRU = clamp(s.TRU + (v > 0 ? v * clamp(1 - s.TRU / 100, 0.1, 1) : v), 0, truCap(s)); }
+export function addT(s: State, v: number) { s.TRU = clamp(s.TRU + (v > 0 ? v * clamp(1 - s.TRU / 100, 0.1, 1) : v), 0, truCap(s)); }
 const truCap = (s: State) => 100 - s.eva / 2 - (s.truScar ?? 0);
 // 伤痕：隐瞒被揭发、走近路被发现，会永久压低信任能达到的上限
 function scar(c: Content, s: State, v: number) { s.truScar = Math.min(c.balance.scarMax, (s.truScar ?? 0) + v); s.TRU = Math.min(s.TRU, truCap(s)); }
@@ -333,14 +336,14 @@ export function step(c: Content, s: State, p: Policy) {
         const mA = md === 1 ? 1 : b.coachA + m.coach;
         A += b.g0 * (s.spr / 50) * r.dig * acc * room * mA * gR;
         const ie = intEff(c, s, ii, md);
-        const attr = ie * (1 + b.ecoBonus * nEnt) * (s.shareInd[ind.id] ?? 1) * (ri === s.home ? b.homeAttr ?? 1 : ally ? b.allyAttr : 1) * stanceOf(c, s, ri, 'attr'); const rA = (rivalInt * r.rival * s.rivalAttr * s.rivalReg[ri] * stanceOf(c, s, ri, 'rivalAttr') * (1 + (indBoost[ii] ?? 0))) / (s.priceUntil[ri] > s.day ? b.priceAttr : 1);
+        const attr = ie * (1 + b.ecoBonus * nEnt) * (s.shareInd[ind.id] ?? 1) * (ri === s.home ? b.homeAttr ?? 1 : ally ? b.allyAttr : 1) * stanceOf(c, s, ri, 'attr'); const rA = (rivalInt * r.rival * s.rivalAttr * s.rivalReg[ri] * stanceOf(c, s, ri, 'rivalAttr') * (1 + (indBoost[ii] ?? 0)) * (s.partner ? 1 - b.partnerRelief * sp[c.rivals.findIndex((q) => q.id === s.partner.id)] : 1)) / (s.priceUntil[ri] > s.day ? b.priceAttr : 1);
         s.S[ri][ii] += (attr / (attr + rA) - s.S[ri][ii]) * b.shareSpeed;
         const mR = md === 1 ? 1 : b.coachR + ind.taste * b.coachTasteBonus + m.coach;
         s.R[ri][ii] += b.r0 * (ie / 100) ** 1.5 * ind.stick * (m.stick[ind.id] ?? 1) * m.depMul * (m.depMulInd[ind.id] ?? 1) * (s.depInd[ind.id] ?? 1) * (1 - s.R[ri][ii]) * mR * pwMul * stanceOf(c, s, ri, 'dep');
       } else if (!md) s.S[ri][ii] = 0;
       A = clamp(A, 0, cap); s.A[ri][ii] = A; const S = s.S[ri][ii], R = s.R[ri][ii]; const asr = A * S * R; const eduM = ind.id === 'edu' ? b.eduHMul : 1;
       let H = s.Hk[ri][ii]; H -= b.h0 * A * (1 - S) * b.rivalHDrag * hDragR * (H / 100) * eduM;
-      if (md === 1) H -= b.h0 * asr * m.hMul * eduM * (H / 100); else if (md === 2) H += b.h1 * m.h1 * A * S * (1 - H / 100) * eduM;
+      if (md === 1) H -= b.h0 * asr * m.hMul * eduM * (H / 100); else if (md === 2) H += b.h1 * m.h1 * A * S * (1 - H / 100) * eduM * (H < b.hLostBelow ? b.hRecover : 1); // 已经丢掉的能力，恢复得比保持慢
       s.Hk[ri][ii] = clamp(H, 0, 100);
       const w = r.pop * ind.weight; sumW += w; sumD += w * asr; sumH += w * s.Hk[ri][ii]; users += r.pop * A * S * ind.weight; allUsers += r.pop * A * ind.weight; if (md === 2) coachUsers += r.pop * A * S * ind.weight;
       uN += ind.labor * (asr * (md === 1 ? 1 : b.uCoach) * (1 + 0.5 * m.auto) * stanceOf(c, s, ri, 'u') + b.uRival * A * (1 - S)); uD += ind.labor; if (md) dataU += r.pop * r.dig * A * S * ind.weight * (ind.datay ?? 1) * stanceOf(c, s, ri, 'data');
@@ -390,6 +393,8 @@ export function step(c: Content, s: State, p: Policy) {
   events(c, s, p);
   if (s.day % 30 === 0) monthly(c, s, p);
   if (s.day % 91 === 0) quarterly(c, s, p);
+  if (s.day % 365 === 0) consolidate(c, s);
+  if (s.partner && (s.day >= s.partner.until || s.rivalOut[s.partner.id])) { log(s, 'partner_end', s.partner.id); s.partner = null; s.partnerFree = s.day + b.partnerGap; }
   if (s.day % 10 === 0) act(c, s, p);
   project(c, s, p);
   // 关停判定
@@ -432,14 +437,26 @@ export function setTerms(c: Content, s: State, next: Record<string, boolean>, fr
 }
 // 对手分家：总量不变，按创始地和邻近地区把每个地区的对手份额分给各家
 export function rivalSplit(c: Content, s: State, ri: number, all = false) {
-  const b = c.balance; const id = c.regions[ri].id; const w = c.rivals.map((r) => (!all && s.rivalOut[r.id] ? 0 : r.w * (r.home === id ? b.rivalHome : r.near.includes(id) ? b.rivalNear : b.rivalFar)));
+  const b = c.balance; const id = c.regions[ri].id; const w = c.rivals.map((r) => (!all && s.rivalOut[r.id] ? 0 : rw(s, r) * (r.home === id ? b.rivalHome : r.near.includes(id) ? b.rivalNear : b.rivalFar)));
   const t = w.reduce((a, x) => a + x, 0) || 1; return w.map((x) => x / t);
 }
+const rw = (s: State, r: any) => s.rivalW?.[r.id] ?? r.w;
+export function rivalShare(c: Content, s: State) { const al = rivalsAlive(c, s); const t = al.reduce((a, r) => a + rw(s, r), 0) || 1; return Object.fromEntries(al.map((r) => [r.id, rw(s, r) / t])) as Record<string, number>; }
 export function rivalsAlive(c: Content, s: State) { return c.rivals.filter((r) => !s.rivalOut[r.id]); }
 function rivalExit(c: Content, s: State, id: string, how: string) {
   if (s.rivalOut[id]) return; const b = c.balance; const idx = c.rivals.findIndex((r) => r.id === id);
   c.regions.forEach((_, ri) => { s.rivalReg[ri] *= 1 - b.rivalOutK * rivalSplit(c, s, ri)[idx]; }); s.rivalOut[id] = how; log(s, 'rival_out', id, { how });
 }
+// 对手的格局会变：每年有一定可能，最大的一家吞并最小的一家（开源的那家和你的合作伙伴除外）。一家占到对手总规模的多数时，成为“一家独大”
+function consolidate(c: Content, s: State) { const b = c.balance; if (s.year < b.mergeFromYear || rng(s) >= b.mergeRate || HOOKS.noMerge?.(c, s)) return;
+  const al = rivalsAlive(c, s).filter((r) => !r.open); if (al.length < 2) return; // 谁来吞并：按规模抽，越大越可能，但不一定是最大的那家；出过大事故的公司排在后面
+  const ws = al.map((r) => rw(s, r) ** b.mergePow / (1 + (s.rivalHits[r.id] ?? 0))); let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const by = al[k]; const cand = al.filter((r) => r.id !== by.id && r.id !== s.partner?.id && rw(s, r) < rw(s, by)); /* 只能吞并比自己小的 */ if (!cand.length) return;
+  const lo = cand.reduce((a, r) => (rw(s, r) < rw(s, a) ? r : a)); s.rivalW[by.id] = rw(s, by) + rw(s, lo) * b.mergeKeep; s.rivalOut[lo.id] = 'merged'; s.rivalBy[lo.id] = by.id; s.rivalAttr *= b.mergeAttr; log(s, 'rival_merge', lo.id, { by: by.id });
+  if (!s.giant && rivalShare(c, s)[by.id] >= b.giantShare) { s.giant = by.id; s.rivalAttr *= b.giantAttr; log(s, 'rival_giant', by.id); } }
+// 和一家对手合作：合作期内它在各地少抢你的用户，也不会被别家吞并；但它出事时你受的牵连加倍。同一时间只能有一个合作伙伴
+export function partnerReady(c: Content, s: State, id: string) { const b = c.balance; const r = c.rivals.find((x) => x.id === id); return { alive: !!r && !s.rivalOut[id], free: !s.partner, wait: Math.max(0, (s.partnerFree ?? 0) - s.day), money: s.money >= b.partnerCost }; }
+export function partner(c: Content, s: State, id: string) { const b = c.balance; const k = partnerReady(c, s, id); if (!k.alive || !k.free || k.wait > 0 || !k.money) return false; const r = c.rivals.find((x) => x.id === id);
+  s.money -= b.partnerCost; s.partner = { id, until: s.day + b.partnerDays }; s.ops++; addT(s, r.style === 'safety' ? b.partnerTru : ['aggressive', 'loud', 'pleaser'].includes(r.style) ? -b.partnerTru : 0); log(s, 'partner', id); return true; }
 function rivalTrait(c: Content, s: State, ri: number, key: string) { const sp = rivalSplit(c, s, ri); let v = 0; c.rivals.forEach((r, i) => { if (r[key]) v += sp[i] * r[key]; }); return v; }
 // 倡导全行业禁止一个方向：市场份额和信任够高才有人听。自己已经研发过的，会被看作“过河拆桥”
 export function canBan(c: Content, s: State) { const b = c.balance; return s.myShare >= b.banShare && s.TRU >= b.banTru && s.day - s.lastBan >= b.banCooldown && Object.keys(s.bans).length < b.banMax && s.money >= b.banCost; }
@@ -456,7 +473,7 @@ export function priceWar(c: Content, s: State, ri: number) {
   s.revFx.push({ until: s.day + b.priceDays, mul: 1 - (1 - b.priceRev) * (c.regions[ri].pop / c.regions.reduce((a, r) => a + r.pop, 0)) * 3 }); log(s, 'price_war', c.regions[ri].id, { matched }); return true;
 }
 // 对手：收购一家小对手
-export function acqTargets(c: Content, s: State) { return rivalsAlive(c, s).filter((r) => !r.open && r.tough <= 3).sort((a, b) => a.w - b.w); }
+export function acqTargets(c: Content, s: State) { return rivalsAlive(c, s).filter((r) => !r.open && r.tough <= 3).sort((a, b) => rw(s, a) - rw(s, b)); }
 export function acquire(c: Content, s: State, id?: string) {
   const b = c.balance; const cost = b.acqCost + b.acqCostStep * s.acquired; if (s.acquired >= b.acqMax || s.money < cost * 1.5) return false;
   const tg = acqTargets(c, s); const t = id ? tg.find((r) => r.id === id) : tg[0]; if (!t) return false; rivalExit(c, s, t.id, 'acquired');
@@ -467,8 +484,8 @@ function rivalIncidents(c: Content, s: State) {
   const b = c.balance; const yr = b.startYear + s.day / 365 - b.startYear; const lam = b.rivalInc0 * (0.3 + yr / 6) * (1 - s.myShare / 100) * Math.max(0.3, 1 - b.rivalIncPact * s.pact);
   if (rng(s) >= lam) return; const sev = rng(s) < 0.75 ? 2 : rng(s) < 0.8 ? 3 : 4;
   // 出事的是哪一家：按规模和作风抽。已经退出的公司不会再出事
-  const ws = c.rivals.map((r) => r.w * (r.incW ?? 1)); let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const rv = c.rivals[k]; if (s.rivalOut[rv.id]) return;
-  addW(s, b.incW[sev - 1] * b.rivalIncW * (rv.incMul ?? 1)); if (sev === 4) addK(c, s, 2); s.rivalIncidents++; log(s, 'rival_incident', 'sev' + sev, { who: rv.id });
+  const ws = c.rivals.map((r) => rw(s, r) * (r.incW ?? 1)); let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const rv = c.rivals[k]; if (s.rivalOut[rv.id]) return;
+  addW(s, b.incW[sev - 1] * b.rivalIncW * (rv.incMul ?? 1) * (s.partner?.id === rv.id ? b.partnerIncMul : 1)); // 合作伙伴出事，你受的牵连加倍 if (sev === 4) addK(c, s, 2); s.rivalIncidents++; log(s, 'rival_incident', 'sev' + sev, { who: rv.id });
   if (sev >= 3 && !rv.open) { s.rivalHits[rv.id] = (s.rivalHits[rv.id] ?? 0) + (sev - 2); if (s.rivalHits[rv.id] >= rv.tough && rivalsAlive(c, s).length > 2) { rivalExit(c, s, rv.id, 'bankrupt'); addW(s, 2); } }
 }
 // 这一次决策是否乱来：random 打法总是，noise 打法按比例（模拟知道目标但会犯错的玩家）
@@ -636,10 +653,10 @@ export function nearEndings(c: Content, s: State, n = 3) {
   }
   return list.filter((x) => x.id !== s.ending).map((x) => { const miss = x.conds.filter((k) => k.gap > 0).sort((a, b) => b.gap - a.gap); return { id: x.id, gap: miss.reduce((a, k) => a + k.gap, 0), missing: miss.map((k) => k.key) }; }).sort((a, b) => a.gap - b.gap).slice(0, n);
 }
-function finish(c: Content, s: State, id: string) { s.ending = id; s.endYear = s.year; log(s, 'ending', id); }
+export function finish(c: Content, s: State, id: string) { if (HOOKS.finish?.(c, s, id)) return; s.ending = id; s.endYear = s.year; log(s, 'ending', id); }
 
 // 玩家的每个操作都经过这里并记在 s.tape 里，结算后可以原样重放，用来做复盘
-const ACTIONS: Record<string, (c: Content, s: State, ...a: any[]) => any> = { raiseFunds, unlockIndustry, setIndMode, setAlly, setStance, research, seal, appeal, buildPower, setTerms, acquire, priceWar, advocateBan, startProject, addGoal, repayDebt, resolve,
+const ACTIONS: Record<string, (c: Content, s: State, ...a: any[]) => any> = { raiseFunds, partner, unlockIndustry, setIndMode, setAlly, setStance, research, seal, appeal, buildPower, setTerms, acquire, priceWar, advocateBan, startProject, addGoal, repayDebt, resolve,
   orbSpawn: (_c, s) => { s.orbPool = 0; }, orbGet: (_c, s, v: number) => { s.data += v; } };
 export function doAct(c: Content, s: State, name: string, args: any[] = []) { (s.tape ??= []).push({ day: s.day, rt: Date.now(), name, args: JSON.parse(JSON.stringify(args)), q: name === 'resolve' && s.queue[0] ? { kind: s.queue[0].kind, id: s.queue[0].id, type: s.queue[0].type, sev: s.queue[0].sev } : undefined }); return ACTIONS[name](c, s, ...args); }
 export function run(c0: Content, seed: number, p: Policy, routeId = 'store'): State { const c = withMode(c0, p.play ?? c0.balance.mode ?? 'company'); const s = createGame(c, seed, routeId, p.home ? c.regions.findIndex((r) => r.id === p.home) : -1); let guard = 0; while (!s.ending && guard++ < 6000) step(c, s, p); if (!s.ending) finish(c, s, finalEnding(c, s)); return s; }

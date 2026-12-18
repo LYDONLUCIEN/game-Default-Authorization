@@ -1,0 +1,193 @@
+{
+ "branches": {
+  "safety": "Safety rules",
+  "privacy": "Privacy and data",
+  "open": "Transparency and accountability",
+  "labor": "Labour and distribution",
+  "edu": "Education and skills",
+  "market": "Competition",
+  "public": "Public capacity"
+ },
+ "laws": {
+  "test": [
+   "Pre-release testing",
+   "New models must pass safety tests before release. Lowers the risk of incidents; AI spreads slightly more slowly."
+  ],
+  "redteam": [
+   "Mandatory red-teaming",
+   "Companies must hire outside teams to look for weaknesses. Lowers incident risk further; AI spreads slightly more slowly."
+  ],
+  "halt": [
+   "Emergency stop power",
+   "When something serious goes wrong, the regulator can order a service to stop at once. Lowers incident risk and public unease builds more slowly; AI spreads slightly more slowly."
+  ],
+  "cap": [
+   "Capability ceiling",
+   "AI capability may not exceed a set line. Greatly lowers incident risk; AI spreads much more slowly and tax income falls."
+  ],
+  "consent": [
+   "Informed consent",
+   "Companies must explain and get consent before collecting user data. Companies get less training data; trust in the regulator rises."
+  ],
+  "notrain": [
+   "No training by default",
+   "User data may not be used for training unless the user opts in. Companies get much less training data and AI spreads slightly more slowly; trust in the regulator rises."
+  ],
+  "report": [
+   "Duty to report incidents",
+   "Incidents must be reported and made public. Companies can no longer hide incidents."
+  ],
+  "whistle": [
+   "Whistleblower protection",
+   "Protects employees who reveal problems. Hidden problems come out more easily; it is harder for companies to win over the regulator."
+  ],
+  "liability": [
+   "Executive liability",
+   "Company leaders are personally responsible for serious incidents. Lowers incident risk and makes the regulator harder to win over; AI spreads slightly more slowly."
+  ],
+  "retrain": [
+   "Retraining",
+   "Pays to help people replaced by AI learn new work. Lowers unemployment pressure; costs budget every month."
+  ],
+  "tax": [
+   "AI tax",
+   "An extra tax on AI company revenue. More budget; companies earn less and AI spreads more slowly."
+  ],
+  "share": [
+   "Shared gains",
+   "Part of the gains from AI is paid directly to everyone. Gains are shared more widely; costs budget every month and AI spreads slightly more slowly."
+  ],
+  "literacy": [
+   "AI literacy classes",
+   "Schools and communities teach people to use AI without losing their own skills. Skills decline more slowly; costs budget every month."
+  ],
+  "exam": [
+   "Offline skill exams",
+   "Key professions must regularly pass exams without AI. Skills decline more slowly and recover faster; AI spreads slightly more slowly."
+  ],
+  "merger": [
+   "Merger review",
+   "Takeovers between AI companies must be reviewed. Rivals no longer absorb each other, and no single company becomes dominant."
+  ],
+  "interop": [
+   "Interoperability",
+   "Users can take their data and habits to another company's product. The leading company finds it harder to lock users in; the regulator is harder to win over."
+  ],
+  "compute": [
+   "Public compute",
+   "Publicly funded compute for researchers and the regulator. More expert staff available; costs budget every month."
+  ],
+  "model": [
+   "Public model",
+   "A public body offers an AI anyone can use. AI brings more benefits and gains are shared more widely; costs budget every month."
+  ],
+  "treaty": [
+   "International agreement",
+   "Regulators in all regions adopt one set of rules. Lowers incident risk, raises trust in the regulator, and makes it harder to win over."
+  ]
+ },
+ "access": [
+  "Open",
+  "Coaching first",
+  "Human review for key roles",
+  "Paused"
+ ],
+ "accessDesc": [
+  "No restriction.",
+  "In this industry AI may only teach and assist; it may not do the work for people.",
+  "AI may be used, but key decisions must be reviewed by a person. Dependence deepens more slowly and incident risk is halved.",
+  "New AI business in this industry is paused. Dependence almost stops deepening; AI spreads noticeably more slowly."
+ ],
+ "leaders": {
+  "grow": "All-out expansion: AI does the work for people everywhere, and incidents tend to be hidden",
+  "mixed": "Case by case: does the work in some industries, teaches in others",
+  "laborShare": "Heavy and repetitive work first, willing to share gains"
+ },
+ "events": {
+  "r_lobby": {
+   "title": "A private dinner",
+   "body": "The head of the leading company invites you to a private dinner to \"hear the regulator's thinking\", and offers to sponsor a joint research project.",
+   "options": {
+    "meet": "Attend and accept the sponsorship",
+    "public": "Turn it into a public hearing",
+    "refuse": "Decline"
+   }
+  },
+  "r_poach": {
+   "title": "Reviewers are being hired away",
+   "body": "Your most capable reviewers have received offers from AI companies at four times their current pay.",
+   "options": {
+    "raise": "Raise their pay",
+    "let": "Let them go",
+    "cool": "Ban moving to a regulated company for two years after leaving"
+   }
+  },
+  "r_leak": {
+   "title": "An anonymous letter",
+   "body": "A letter says the leading company has hidden an incident. It contains no evidence.",
+   "options": {
+    "probe": "Send auditors at once",
+    "wait": "Leave it for now"
+   }
+  },
+  "r_protest": {
+   "title": "A gathering of the unemployed",
+   "body": "People replaced by AI have gathered outside the regulator's office, asking for an answer.",
+   "options": {
+    "relief": "Pay temporary relief",
+    "promise": "Promise new rules soon",
+    "ignore": "Do not respond"
+   }
+  },
+  "r_panic": {
+   "title": "A video is spreading",
+   "body": "A video of an AI mistake is spreading online, with loud calls to \"do something\". The incident itself was minor.",
+   "options": {
+    "calm": "Explain what happened and calm the public",
+    "ride": "Use the moment to push legislation",
+    "hearing": "Hold a public hearing"
+   }
+  },
+  "r_exempt": {
+   "title": "A request for exemption",
+   "body": "A hospital asks for an exemption: let AI handle night-time emergency triage without human review, because it is short of staff.",
+   "options": {
+    "grant": "Approve",
+    "trial": "Approve a small pilot and monitor it",
+    "deny": "Refuse"
+   }
+  },
+  "r_minister": {
+   "title": "A call from above",
+   "body": "An official calls: growth has slowed, and regulation should be \"suitably relaxed\".",
+   "options": {
+    "defend": "Hold the current line",
+    "yield": "Relax some enforcement"
+   }
+  },
+  "r_abroad": {
+   "title": "An invitation to joint review",
+   "body": "Regulators in several regions propose a joint team to inspect large models, with shared costs.",
+   "options": {
+    "join": "Join",
+    "alone": "Stay out"
+   }
+  },
+  "r_selfreg": {
+   "title": "The company offers to regulate itself",
+   "body": "The leading company offers to set up its own safety board and inspect itself, in exchange for fewer regulator staff on site.",
+   "options": {
+    "accept": "Accept and move staff elsewhere",
+    "law": "Refuse; inspections must be done by the regulator"
+   }
+  },
+  "r_school": {
+   "title": "An exam report",
+   "body": "A report shows this year's graduates are clearly less able to do basic work without AI.",
+   "options": {
+    "fund": "Fund schools to restore training without AI",
+    "later": "Later"
+   }
+  }
+ }
+}

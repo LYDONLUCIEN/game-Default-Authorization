@@ -42,6 +42,7 @@
   "turnU": 9,
   "turnYear": 2029.5,
   "honeyW": 0.45,
-  "fundMax": 5
+  "fundMax": 5,
+  "mergeRate": 0.4
  }
 }

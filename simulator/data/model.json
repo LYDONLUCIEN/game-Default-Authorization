@@ -474,7 +474,8 @@
     "陪练：专业能力 += {h1} × 使用率×份额 × (1 − 专业能力/100)",
     "对手的用户：专业能力 −= {h0} × 使用率×(1−份额) × {rivalHDrag} × 专业能力/100",
     "教育行业的专业能力变化 × {eduHMul}",
-    "终局项目要求的行业依赖 × {depScale}"
+    "终局项目要求的行业依赖 × {depScale}",
+    "专业能力低于 {hLostBelow} 时，陪练带来的回升 × {hRecover}：丢掉的能力，恢复得比保持慢"
    ],
    "params": [
     [
@@ -520,6 +521,14 @@
     [
      "depScale",
      "终局项目依赖要求的倍率"
+    ],
+    [
+     "hLostBelow",
+     "专业能力低于多少算已经丢失"
+    ],
+    [
+     "hRecover",
+     "已经丢失的能力恢复速度的倍数"
     ]
    ]
   },
@@ -1236,7 +1245,11 @@
     "倡导全行业禁止：市场份额 ≥ {banShare}、信任 ≥ {banTru}，花 {banCost}，冷却 {banCooldown} 天，最多 {banMax} 项，关停进度 − {banK}",
     "禁止自己已研发的科技（过河拆桥）：对手吸引力 × {banLadderAttr}，信任 − {banLadderTru}，警觉 + {banLadderW}",
     "对手智能 = {rivalInt0} + {rivalIntPerYear} × 年数 + {rivalAccel} × 年数²：对手越往后进步越快",
-    "被收购：开局 {acqAfterYears} 年后，全球份额 < {acqShare}% 持续 {acqDays} 天"
+    "被收购：开局 {acqAfterYears} 年后，全球份额 < {acqShare}% 持续 {acqDays} 天",
+    "格局变化：从 {mergeFromYear} 年起，每年有 {mergeRate} 的可能发生一次吞并。由谁吞并按“规模^{mergePow} ÷ (1 + 出过的大事故数)”抽取，被吞并的是其余对手里规模最小的一家（开源的那家和玩家的合作伙伴除外）。被吞并的规模 × {mergeKeep} 并入赢家，全体对手的吸引力 × {mergeAttr}",
+    "一家独大：某家对手占到对手总规模的 {giantShare} 以上时，对手的吸引力再 × {giantAttr}",
+    "合作：花 {partnerCost} 亿和一家对手合作 {partnerDays} 天，同一时间只能有一个。合作期内，它在每个地区对玩家的竞争减少 {partnerRelief} × 它在当地占对手的比例；它不会被吞并；它出事时玩家受到的警觉 × {partnerIncMul}。合作结束后 {partnerGap} 天内不能再找新的伙伴",
+    "合作对信任的影响：伙伴是强调安全的公司，信任 + {partnerTru}；伙伴是激进、出格或讨好用户的公司，信任 − {partnerTru}"
    ],
    "params": [
     [
@@ -1402,6 +1415,58 @@
     [
      "rivalIntPerYear",
      "对手智能每年上涨"
+    ],
+    [
+     "mergeFromYear",
+     "从哪一年起对手之间会吞并"
+    ],
+    [
+     "mergeRate",
+     "每年发生吞并的可能性"
+    ],
+    [
+     "mergeKeep",
+     "被吞并的规模并入赢家的比例"
+    ],
+    [
+     "mergeAttr",
+     "每次吞并后对手吸引力的倍数"
+    ],
+    [
+     "giantShare",
+     "占对手总规模多少算一家独大"
+    ],
+    [
+     "giantAttr",
+     "一家独大后对手吸引力的倍数"
+    ],
+    [
+     "partnerCost",
+     "合作的花费"
+    ],
+    [
+     "partnerDays",
+     "合作持续的天数"
+    ],
+    [
+     "partnerGap",
+     "合作结束后多久才能再合作"
+    ],
+    [
+     "partnerRelief",
+     "合作减少的竞争"
+    ],
+    [
+     "partnerIncMul",
+     "伙伴出事时牵连的倍数"
+    ],
+    [
+     "partnerTru",
+     "合作对信任的影响"
+    ],
+    [
+     "mergePow",
+     "规模对“由谁吞并”的影响（指数）"
     ]
    ]
   },

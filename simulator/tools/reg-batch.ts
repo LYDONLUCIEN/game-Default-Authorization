@@ -1,0 +1,5 @@
+import { withDifficulty } from '../src/sim/sim.ts'; import { runReg, RBOTS, regStaff } from '../src/sim/regulator.ts'; import { loadContent } from '../src/sim/content.ts';
+const N = +(process.argv[2] ?? 8);
+for (const w of ['singularity', 'steps']) { const c0 = withDifficulty(loadContent(new URL('..', import.meta.url).pathname), w); console.log('==', w);
+  for (const id in RBOTS) { const t: any = {}; let cred = 0, cap = 0, op = 0, bud = 0, nl = 0, eff = 0, D = 0, yr = 0; for (let i = 0; i < N; i++) { const s = runReg(c0, 1000 + i * 7919, RBOTS[id]); const e = s.ending.replace('reg_', ''); t[e] = (t[e] ?? 0) + 1; const g = s.reg; cred += g.cred / N; cap += g.capture / N; op += g.opinion / N; bud += g.budget / N; nl += Object.keys(g.laws).length / N; eff += g.eff / N; D += s.D / N; yr += s.endYear / N; }
+    console.log(' ', id.padEnd(9), JSON.stringify(t).padEnd(60), `结束${yr.toFixed(0)} 法规${nl.toFixed(1)} 执行${eff.toFixed(2)} 公信${cred.toFixed(0)} 俘获${cap.toFixed(0)} 民意${op.toFixed(0)} 预算${bud.toFixed(0)} 依赖${D.toFixed(0)}`); } }
