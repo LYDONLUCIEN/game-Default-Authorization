@@ -512,7 +512,7 @@ export function fundReady(c: Content, s: State) { const b = c.balance; const wai
 export function raiseFunds(c: Content, s: State) { const r = fundReady(c, s); if (!r.rounds || r.wait > 0 || !r.growth || r.frozen > 0) return false;
   s.money += fundAmount(c, s); if (s.money >= 0) s.negDays = 0; s.funding++; s.pressure++; s.lastFund = s.day; s.fundD = s.D; s.ops++; log(s, 'funding', '', { n: s.funding }); return true; }
 // 压力：资金撑不了几个月、董事会指标没达到、或份额低到有被收购的危险。有些抉择只在这时出现
-export function underPressure(c: Content, s: State) { const b = c.balance; return s.money < (s.lastCost ?? 1) * b.pressMonths || s.qMiss >= 1 || s.lowShareDays > 0; }
+export function underPressure(c: Content, s: State) { const b = c.balance; return s.money < (s.lastCost ?? 1) * b.pressMonths || !!s.qMissedLast || s.lowShareDays > 0; }
 function monthly(c: Content, s: State, p: Policy) {
   const b = c.balance; let rev = 0, users = 0;
   c.regions.forEach((r, ri) => c.industries.forEach((ind, ii) => { const md = s.mode[ri][ii]; if (!md) return; const u = r.pop * s.A[ri][ii] * s.S[ri][ii]; users += u; const R = s.R[ri][ii]; rev += stanceOf(c, s, ri, 'rev') * u * r.pay * ind.arpu * (0.4 + 0.6 * (md === 2 ? R + (1 - R) * b.coachEngage : R)) * (md === 2 ? b.coachRev : 1); }));
@@ -525,7 +525,7 @@ function monthly(c: Content, s: State, p: Policy) {
   if (s.negDays >= b.bankruptDays) { if (s.year < b.graceYear && !s.bridged) { s.bridged = true; s.money = b.bridge; s.pressure++; s.negDays = 0; log(s, 'bridge', ''); } else finish(c, s, 'fail_bankrupt'); }
 }
 function quarterly(c: Content, s: State, p: Policy) {
-  const b = c.balance; const tgt = b.qTarget0 + b.qTargetStep * s.pressure; const ok = s.D - s.qD >= tgt || s.D >= 60; s.qD = s.D;
+  const b = c.balance; const tgt = b.qTarget0 + b.qTargetStep * s.pressure; const ok = s.D - s.qD >= tgt || s.D >= 60; s.qD = s.D; s.qMissedLast = !ok && s.year >= b.qStartYear;
   if (ok || s.year < b.qStartYear) { s.qMiss = 0; if (ok) { s.money += 2; if (++s.qStreak >= b.patienceRegen) { s.qStreak = 0; s.patience = Math.min(patienceMax(c, s), s.patience + 1); } } return; } s.qStreak = 0; if (++s.qMiss < 2) return; s.qMiss = 0;
   if (!s.ind.some((m: number) => m === 2)) return; // 没有陪练行业，董事会没有可改的
   const canRefuse = s.patience >= 1; // 拒绝要消耗董事会的耐心；耐心用完就只能照办
