@@ -446,14 +446,16 @@ export function rivalShare(c: Content, s: State) { const al = rivalsAlive(c, s);
 export function rivalsAlive(c: Content, s: State) { return c.rivals.filter((r) => !s.rivalOut[r.id]); }
 function rivalExit(c: Content, s: State, id: string, how: string) {
   if (s.rivalOut[id]) return; const b = c.balance; const idx = c.rivals.findIndex((r) => r.id === id);
-  c.regions.forEach((_, ri) => { s.rivalReg[ri] *= 1 - b.rivalOutK * rivalSplit(c, s, ri)[idx]; }); s.rivalOut[id] = how; log(s, 'rival_out', id, { how });
+  c.regions.forEach((_, ri) => { s.rivalReg[ri] *= 1 - b.rivalOutK * rivalSplit(c, s, ri)[idx]; }); s.rivalOut[id] = how; log(s, 'rival_out', id, { how }); checkGiant(c, s);
 }
+// 一家对手占到对手总规模的多数（吞并了别人，或者别人退出了），就成为“一家独大”
+function checkGiant(c: Content, s: State) { if (s.giant) return; const sh = rivalShare(c, s); const g = rivalsAlive(c, s).find((r) => sh[r.id] >= c.balance.giantShare); if (g) { s.giant = g.id; s.rivalAttr *= c.balance.giantAttr; log(s, 'rival_giant', g.id); } }
 // 对手的格局会变：每年有一定可能，最大的一家吞并最小的一家（开源的那家和你的合作伙伴除外）。一家占到对手总规模的多数时，成为“一家独大”
 function consolidate(c: Content, s: State) { const b = c.balance; if (s.year < b.mergeFromYear || rng(s) >= b.mergeRate || HOOKS.noMerge?.(c, s)) return;
   const al = rivalsAlive(c, s).filter((r) => !r.open); if (al.length < 2) return; // 谁来吞并：按规模抽，越大越可能，但不一定是最大的那家；出过大事故的公司排在后面
   const ws = al.map((r) => rw(s, r) ** b.mergePow * (r.watched ?? 1) / (1 + (s.rivalHits[r.id] ?? 0))); /* watched：开局就是巨头的那家被监管方盯着，并购更难获批 */ let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const by = al[k]; if (rivalShare(c, s)[by.id] >= b.giantShare) return; /* 已经一家独大的对手被反垄断盯住，不能再吞并 */ const cand = al.filter((r) => r.id !== by.id && r.id !== s.partner?.id && rw(s, r) < rw(s, by)); /* 只能吞并比自己小的 */ if (!cand.length) return;
   const lo = cand.reduce((a, r) => (rw(s, r) < rw(s, a) ? r : a)); s.rivalW[by.id] = rw(s, by) + rw(s, lo) * b.mergeKeep; s.rivalOut[lo.id] = 'merged'; s.rivalBy[lo.id] = by.id; s.rivalAttr *= b.mergeAttr; log(s, 'rival_merge', lo.id, { by: by.id });
-  if (!s.giant && rivalShare(c, s)[by.id] >= b.giantShare) { s.giant = by.id; s.rivalAttr *= b.giantAttr; log(s, 'rival_giant', by.id); } }
+  checkGiant(c, s); }
 // 和一家对手合作：合作期内它在各地少抢你的用户，也不会被别家吞并；但它出事时你受的牵连加倍。同一时间只能有一个合作伙伴
 export function partnerReady(c: Content, s: State, id: string) { const b = c.balance; const r = c.rivals.find((x) => x.id === id); return { alive: !!r && !s.rivalOut[id], free: !s.partner, wait: Math.max(0, (s.partnerFree ?? 0) - s.day), money: s.money >= b.partnerCost }; }
 export function partner(c: Content, s: State, id: string) { const b = c.balance; const k = partnerReady(c, s, id); if (!k.alive || !k.free || k.wait > 0 || !k.money) return false; const r = c.rivals.find((x) => x.id === id);
