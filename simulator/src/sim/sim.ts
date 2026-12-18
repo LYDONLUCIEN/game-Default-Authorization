@@ -4,7 +4,7 @@ export type Policy = {
   name: string; techOrder: string[]; seal: string[]; mode: (ind: any, s: State) => 1 | 2; incident: 'hide' | 'confess';
   prefs: string[]; clauses: string[]; project?: string[]; lobby?: boolean; refuse?: boolean; enter?: (ind: any, reg: any, s: State) => boolean;
   home?: string; allies?: string[]; stance?: (reg: any, s: State) => string; borrow?: 'distill' | 'privacy' | 'any'; repay?: boolean;
-  random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean;
+  random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; banTag?: string; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean;
 };
 // 难度：只覆盖 balance 里的参数，事件内容和结局条件不变
 export function withMode(c: Content, mode: string): Content { return { ...c, balance: { ...c.balance, mode } }; }
@@ -493,7 +493,8 @@ function rivalIncidents(c: Content, s: State) {
 const slip = (p: Policy, s: State, ch = '') => !!p.random || (p.noise && (!p.noiseCh || p.noiseCh === ch) ? rng(s) < p.noise : false);
 export const riskyTech = (t: any) => { const e = t.effects; return !!(e.wOnce || e.auto || e.depMul > 1 || e.hMul > 1 || e.grab || (t.branch === 'eva' && t.tier >= 2) || (e.flags ?? []).some((f: string) => ['pander', 'selfImprove', 'agi', 'selfCopy', 'capture'].includes(f))); };
 function pick(c: Content, s: State, p: Policy, ev: any) {
-  const ok = ev.options.filter((o: any) => (!o.needUnd || s.und >= o.needUnd) && (!o.needFlag || s.flags[o.needFlag]));
+  let ok = ev.options.filter((o: any) => (!o.needUnd || s.und >= o.needUnd) && (!o.needFlag || s.flags[o.needFlag]));
+  if (p.banTag) { const rest = ok.filter((o: any) => o.tag !== p.banTag); if (rest.length) ok = rest; } // 监管模式：法规禁止的选项
   if (slip(p, s, 'event')) return ok[Math.floor(rng(s) * ok.length)];
   for (const t of p.prefs) { const o = ok.find((o: any) => o.tag === t); if (o) return o; }
   return ok[0];

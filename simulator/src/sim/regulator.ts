@@ -64,7 +64,8 @@ export function createRegGame(c: Content, seed: number): State { const R = c.bal
   s.reg.heavy0 = s.heavy; s.reg.logSeen = s.log.length; s.reg.day0 = s.day; s.queue = []; refresh(c, s); return s; }
 const cond = (c: Content, s: State, w: any[]) => { const v = getVar(c, s, w[0]); return w[1] === '>=' ? v >= w[2] : w[1] === '<' ? v < w[2] : w[1] === '<=' ? v <= w[2] : v > w[2]; };
 export function regStep(c: Content, s: State, rp?: RegPolicy) { const R = c.balance.reg, g = s.reg; if (s.ending) return;
-  const base = BOTS[g.leader]; const P = g.laws.report && g.eff >= 0.5 ? { ...base, incident: 'confess' as const } : base;
+  const base = BOTS[g.leader]; // 事故通报义务生效后，公司在随机事故和事件里都不能再选隐瞒
+  const P = g.laws.report && g.eff >= 0.5 ? { ...base, incident: 'confess' as const, prefs: ['open', ...base.prefs.filter((t) => t !== 'hide')], banTag: 'hide' } : base;
   step(c, s, P); if (s.ending) return;
   // 公司那边发生的事，传到监管方这里
   for (; g.logSeen < s.log.length; g.logSeen++) { const l = s.log[g.logSeen];
