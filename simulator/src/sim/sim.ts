@@ -485,7 +485,7 @@ function rivalIncidents(c: Content, s: State) {
   if (rng(s) >= lam) return; const sev = rng(s) < 0.75 ? 2 : rng(s) < 0.8 ? 3 : 4;
   // 出事的是哪一家：按规模和作风抽。已经退出的公司不会再出事
   const ws = c.rivals.map((r) => rw(s, r) * (r.incW ?? 1)); let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const rv = c.rivals[k]; if (s.rivalOut[rv.id]) return;
-  addW(s, b.incW[sev - 1] * b.rivalIncW * (rv.incMul ?? 1) * (s.partner?.id === rv.id ? b.partnerIncMul : 1)); // 合作伙伴出事，你受的牵连加倍 if (sev === 4) addK(c, s, 2); s.rivalIncidents++; log(s, 'rival_incident', 'sev' + sev, { who: rv.id });
+  addW(s, b.incW[sev - 1] * b.rivalIncW * (rv.incMul ?? 1) * (s.partner?.id === rv.id ? b.partnerIncMul : 1)); /* 合作伙伴出事，你受的牵连加倍 */ if (sev === 4) addK(c, s, 2); s.rivalIncidents++; log(s, 'rival_incident', 'sev' + sev, { who: rv.id });
   if (sev >= 3 && !rv.open) { s.rivalHits[rv.id] = (s.rivalHits[rv.id] ?? 0) + (sev - 2); if (s.rivalHits[rv.id] >= rv.tough && rivalsAlive(c, s).length > 2) { rivalExit(c, s, rv.id, 'bankrupt'); addW(s, 2); } }
 }
 // 这一次决策是否乱来：random 打法总是，noise 打法按比例（模拟知道目标但会犯错的玩家）
