@@ -15,6 +15,8 @@ HOOKS.mods = (c, s, m) => { if (!isReg(c) || !s.reg) return; const R = c.balance
     m.xMul *= lerp(e.xMul, k); m.dataMul *= lerp(e.dataMul, k); m.hMul *= lerp(e.hMul, k); m.h1 *= lerp(e.hGain, k); grow *= lerp(e.grow, 1); if (e.benefit) m.benefit += e.benefit * k; if (e.kPause) m.kNat *= lerp(0.6, k); }
   c.industries.forEach((ind, ii) => { const l = g.access[ii]; if (!l) return; m.depMulInd[ind.id] = (m.depMulInd[ind.id] ?? 1) * lerp(R.accessDep[l], k); m.riskMul[ind.id] = (m.riskMul[ind.id] ?? 1) * lerp(R.accessRisk[l], k); grow *= R.accessGrow[l]; });
   grow *= 1 + g.growAdj; g.lawGrow = grow; m.grow *= grow; m.benefit += g.benefitAdj; };
+// 准入设为“暂停”的行业，公司不能再新进入
+HOOKS.noUnlock = (c, s, ii) => isReg(c) && !!s.reg && s.reg.access[ii] >= 3 && s.reg.eff >= 0.5;
 HOOKS.noMerge = (c, s) => isReg(c) && !!s.reg?.laws.merger && s.reg.eff >= 0.5;
 HOOKS.finish = (c, s, id) => { if (!isReg(c) || id.startsWith('reg_')) return false;
   if (id === 'fail_shutdown') { finish(c, s, 'reg_ban'); return true; }

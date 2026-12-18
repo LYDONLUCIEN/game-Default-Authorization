@@ -11,7 +11,7 @@ export function withMode(c: Content, mode: string): Content { return { ...c, bal
 export function withDifficulty(c: Content, id: string): Content { const o = c.difficulty?.[id] ?? {}; return { ...c, balance: { ...c.balance, ...o, end: { ...c.balance.end, ...(o.end ?? {}) } } }; }
 export type State = any;
 // 监管模式（regulator.ts）通过这几个钩子接入，避免两个文件互相引用
-export const HOOKS: { mods?: (c: Content, s: State, m: any) => void; finish?: (c: Content, s: State, id: string) => boolean; noMerge?: (c: Content, s: State) => boolean } = {};
+export const HOOKS: { mods?: (c: Content, s: State, m: any) => void; finish?: (c: Content, s: State, id: string) => boolean; noMerge?: (c: Content, s: State) => boolean; noUnlock?: (c: Content, s: State, ii: number) => boolean } = {};
 
 const clamp = (x: number, a: number, b: number) => (x < a ? a : x > b ? b : x);
 export function rng(s: State) { let t = (s.seed += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
@@ -233,6 +233,7 @@ function openCell(c: Content, s: State, ri: number, ii: number) {
   s.mode[ri][ii] = s.ind[ii]; s.switchUntil[ri][ii] = s.indSwitchUntil[ii]; s.S[ri][ii] = Math.max(s.S[ri][ii], 0.05);
 }
 export function unlockIndustry(c: Content, s: State, ii: number, mode: 1 | 2) {
+  if (HOOKS.noUnlock?.(c, s, ii)) return false;
   if (s.ind[ii]) return false; const r = unlockReady(c, s, ii); if (!r.int || !r.tech || !r.money) return false;
   s.money -= unlockCost(c, s, ii); s.ind[ii] = mode; c.regions.forEach((_, ri) => { if (s.open[ri]) openCell(c, s, ri, ii); }); s.lastEnter = s.day; s.ops++; log(s, 'unlock', c.industries[ii].id, { mode }); return true;
 }
