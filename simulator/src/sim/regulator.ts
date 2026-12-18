@@ -7,7 +7,7 @@ const isReg = (c: Content) => c.balance.mode === 'regulator';
 const lerp = (v: number | undefined, k: number) => (v === undefined ? 1 : 1 + (v - 1) * k);
 const LEADERS = ['grow', 'grow', 'mixed', 'mixed', 'laborShare'];
 
-export type RegPolicy = { name: string; laws: string[]; access?: (ind: any) => number; train?: boolean; audit?: boolean; pick?: (ev: any) => string };
+export type RegPolicy = { save?: boolean; name: string; laws: string[]; access?: (ind: any) => number; train?: boolean; audit?: boolean; pick?: (ev: any) => string };
 
 // ---------- 法规怎么作用到世界上 ----------
 HOOKS.mods = (c, s, m) => { if (!isReg(c) || !s.reg) return; const R = c.balance.reg, g = s.reg, k = g.eff; let grow = 1;
@@ -34,7 +34,7 @@ export function regStaff(c: Content, s: State) { const R = c.balance.reg, g = s.
   g.access.forEach((l: number) => { used += R.accessStaff[l]; });
   const have = Math.max(0, (R.staff0 + bonus + g.staffBonus - g.staffLost) * clamp(s.H / R.staffH, 0.4, 1.2)); return { used, have, upkeep, capMul: Math.max(0.1, 1 + cap), eff: used > 0 ? clamp(have / used, 0, 1) : 1 }; }
 export function industryRev(s: State) { return (s.lastRev ?? 0) / Math.max(0.08, s.myShare / 100); }
-export function regIncome(c: Content, s: State) { const R = c.balance.reg; return R.budgetBase + R.budgetRev * industryRev(s) * (1 + 4 * s.reg.applied.tax) - regStaff(c, s).upkeep; }
+export function regIncome(c: Content, s: State) { const R = c.balance.reg; return R.budgetBase + R.budgetRev * industryRev(s) * (1 + 4 * s.reg.applied.tax) - regStaff(c, s).upkeep * R.upkeepMul; }
 export function lawReady(c: Content, s: State, id: string) { const g = s.reg; const L = (c as any).laws.find((x: any) => x.id === id); return { req: L.req.filter((r: string) => !g.laws[r]), opinion: g.opinion >= L.opinion, budget: g.budget >= L.budget }; }
 
 // ---------- 玩家的操作 ----------
@@ -87,8 +87,8 @@ export function regStep(c: Content, s: State, rp?: RegPolicy) { const R = c.bala
   if (rp) regAct(c, s, rp);
 }
 export function regFinal(c: Content, s: State) { const E = c.balance.reg.end, g = s.reg;
-  if (g.laws.model && s.SHARE >= E.publicShare && g.cred >= E.publicCred) return 'reg_public';
   if (g.laws.treaty && g.cred >= E.cogovCred && g.capture < E.cogovCapture && s.TRU >= E.cogovTru) return 'reg_cogov';
+  if (g.laws.model && s.SHARE >= E.publicShare && g.cred >= E.publicCred) return 'reg_public';
   if (s.D >= E.orderD && s.heavy - g.heavy0 <= E.orderHeavy && s.H >= E.orderH && s.U <= E.orderU) return 'reg_order';
   if (s.D >= E.lukeD && s.H < E.lukeH) return 'reg_lukewarm'; return 'reg_chase'; }
 // 结算页用：三个好结局各差什么
@@ -107,13 +107,14 @@ export const RBOTS: Record<string, RegPolicy> = {
   welfare: { name: '只管民生（分配、教育、公共模型）', laws: ['retrain', 'literacy', 'tax', 'exam', 'compute', 'share', 'model'], train: true, pick: (ev) => ev.options[0].id },
   open: { name: '先透明和问责，再谈国际协议', laws: ['report', 'whistle', 'merger', 'interop', 'liability', 'compute', 'model', 'treaty', 'test', 'retrain'], train: true, audit: true, pick: (ev) => ev.options[ev.options.length > 2 ? 1 : ev.options.length - 1].id },
   commons: { name: '先建公共能力和分配', laws: ['compute', 'retrain', 'tax', 'model', 'share', 'report', 'literacy'], train: true, audit: true, pick: (ev) => ev.options[ev.options.length > 2 ? 1 : 0].id },
+  cogov: { name: '直奔共治（先通报和收税，再问责、公共模型、国际协议；留着预算立法）', laws: ['report', 'retrain', 'tax', 'whistle', 'compute', 'liability', 'model', 'treaty', 'literacy', 'test'], save: true, train: true, audit: true, pick: (ev) => ev.options[ev.options.length > 2 ? 1 : 0].id },
   cozy: { name: '和公司走得近', laws: ['test', 'consent'], pick: (ev) => ev.options[0].id },
 };
 function regAct(c: Content, s: State, rp: RegPolicy) { const g = s.reg;
   if (s.queue[0]?.kind === 'reg') regResolve(c, s, rp.pick ? rp.pick((c as any).regEvents.find((x: any) => x.id === s.queue[0].id)) : 'x');
   if (s.day % 15) return; const st = regStaff(c, s);
   const nx = rp.laws.find((id) => !g.laws[id]); const need = nx ? (c as any).laws.find((x: any) => x.id === nx).staff : 0;
-  if (rp.train && (st.eff < 0.95 || st.have - st.used < need) && g.budget >= c.balance.reg.trainCost + 10) trainStaff(c, s); if (rp.audit && s.hidden.length) audit(c, s);
+  if (rp.train && (st.eff < 0.95 || st.have - st.used < need) && g.budget >= c.balance.reg.trainCost + (rp.save && nx ? (c as any).laws.find((x: any) => x.id === nx).budget : 10)) trainStaff(c, s); if (rp.audit && s.hidden.length) audit(c, s);
   const next = rp.laws.find((id) => !g.laws[id]); if (next && st.have - st.used >= (c as any).laws.find((x: any) => x.id === next).staff - 0.5) passLaw(c, s, next);
   if (rp.access) c.industries.forEach((ind, ii) => { const want = rp.access!(ind); if (s.ind[ii] && g.access[ii] < want) setAccess(c, s, ii, g.access[ii] + 1); });
 }

@@ -125,10 +125,10 @@
   "hint": "Let AI develop while keeping major incidents rare and holding on to skills and jobs."
  },
  "reg_cogov": {
-  "name": "Shared Governance",
-  "desc": "By the end of 2040 regulators in every region and the main AI companies follow one set of rules, and people believe those rules are fair.",
-  "more": "You did not set the rules alone. Companies, regulators and ordinary people were all at the table, and nobody was fully satisfied.",
-  "reflect": "Is a set of rules everyone helped write the same thing as a set of rules that is right?",
+  "name": "Co-governance",
+  "desc": "By the end of 2040, people and AI follow the same set of rules. Regulators in every region, the major AI companies and ordinary people wrote them together, and the AI itself sits at the table to explain what it did and why. People believe the rules are fair.",
+  "more": "In hospitals, schools and factories, AI and people work side by side: AI does what it is good at, people make the decisions and keep their own skills. When something goes wrong, it is clear who is responsible. Nobody is fully satisfied, but nobody is left out.",
+  "reflect": "For people and AI to live together for a long time, does one side have to control the other, or can both keep to the same rules?",
   "hint": "Reach an international agreement, keep trust in the regulator very high, and do not be won over by companies."
  },
  "reg_public": {

@@ -326,7 +326,7 @@
     8
    ]
   ],
-  "rate": 0.5,
+  "rate": 1,
   "max": 2,
   "id": "factory",
   "options": [
@@ -390,8 +390,7 @@
      }
     ]
    }
-  ],
-  "pressure": true
+  ]
  },
  {
   "when": [
@@ -401,7 +400,7 @@
     25
    ]
   ],
-  "rate": 0.5,
+  "rate": 1,
   "max": 1,
   "id": "cheap_goods",
   "options": [
@@ -462,8 +461,7 @@
      }
     ]
    }
-  ],
-  "pressure": true
+  ]
  },
  {
   "when": [
