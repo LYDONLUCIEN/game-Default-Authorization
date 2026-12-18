@@ -6,7 +6,9 @@ export type Size = 'small' | 'medium' | 'large';
 export type Move = { on: string; dir: 'up' | 'down'; size: Size };
 export type Verdict = { story: string; moves: Move[]; by?: 'model' | 'rules'; note?: string[] };
 export type JudgeRequest = { title: string; body: string; options: string[]; text: string; year: number; mode: string; state: Record<string, number> };
-export type JudgeConfig = { url: string; key: string; model: string };
+// mode：auto 用我们提供的接口（AUTO，现在还没有，为空时退回本地规则）；own 用玩家自己填的接口
+export type JudgeConfig = { mode?: 'auto' | 'own'; url: string; key: string; model: string };
+export const AUTO: { url: string; model: string } = { url: '', model: '' }; // 我们自己的转发地址。密钥放在服务器上，不写在这里
 
 // 裁判能动的指标。good 表示这个方向对玩家是好事；v 是小、中、大三档对应的数值
 export const TARGETS: Record<string, { good: 'up' | 'down'; v: [number, number, number]; fx: (dir: 1 | -1, v: number) => any }> = {
@@ -75,8 +77,11 @@ export function buildMessages(req: JudgeRequest, lang = 'zh') {
 export function parseVerdict(raw: string): Verdict | null { const i = raw.indexOf('{'), j = raw.lastIndexOf('}'); if (i < 0 || j <= i) return null; try { const o = JSON.parse(raw.slice(i, j + 1)); if (typeof o.story !== 'string' || !Array.isArray(o.moves)) return null; return sanitize({ ...o, by: 'model' }); } catch { return null; } }
 export async function modelJudge(req: JudgeRequest, cfg: JudgeConfig, lang = 'zh', fetcher: typeof fetch = fetch): Promise<Verdict | null> {
   const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 20000);
-  try { const r = await fetcher(cfg.url, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.key}` }, body: JSON.stringify({ model: cfg.model, messages: buildMessages(req, lang), temperature: 0.4, max_tokens: 400 }) });
+  try { const r = await fetcher(cfg.url, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', ...(cfg.key ? { Authorization: `Bearer ${cfg.key}` } : {}) }, body: JSON.stringify({ model: cfg.model, messages: buildMessages(req, lang), temperature: 0.4, max_tokens: 400 }) });
     if (!r.ok) return null; const j: any = await r.json(); return parseVerdict(j?.choices?.[0]?.message?.content ?? ''); } catch { return null; } finally { clearTimeout(timer); }
 }
 // 有配置就问模型；问不到（没联网、超时、回答不合格式）就退回本地规则
-export async function judge(req: JudgeRequest, cfg: JudgeConfig | null, lang = 'zh'): Promise<Verdict> { if (cfg?.url && cfg.key && cfg.model) { const v = await modelJudge(req, cfg, lang); if (v) return v; } return rulesJudge(req, lang); }
+export const usesModel = (cfg: JudgeConfig | null) => (cfg?.mode === 'own' ? !!(cfg.url && cfg.key && cfg.model) : !!AUTO.url);
+export async function judge(req: JudgeRequest, cfg: JudgeConfig | null, lang = 'zh'): Promise<Verdict> {
+  const use = cfg?.mode === 'own' ? cfg : AUTO.url ? { url: AUTO.url, model: AUTO.model, key: '' } : null;
+  if (use?.url && use.model && (use.key || cfg?.mode !== 'own')) { const v = await modelJudge(req, use, lang); if (v) return v; } return rulesJudge(req, lang); }
