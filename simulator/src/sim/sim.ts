@@ -510,7 +510,7 @@ export function fundAmount(c: Content, s: State) { const b = c.balance; return b
 export function fundReady(c: Content, s: State) { const b = c.balance; const wait = Math.ceil(b.fundGap * (s.phase === 0 ? b.honeyFund : 1) - (s.day - (s.lastFund ?? -9999)));
   return { rounds: s.funding < b.fundMax, wait: Math.max(0, wait), growth: s.D >= fundNeedD(c, s), frozen: Math.max(0, s.noFundingUntil - s.day) }; }
 export function raiseFunds(c: Content, s: State) { const r = fundReady(c, s); if (!r.rounds || r.wait > 0 || !r.growth || r.frozen > 0) return false;
-  s.money += fundAmount(c, s); s.funding++; s.pressure++; s.lastFund = s.day; s.fundD = s.D; s.ops++; log(s, 'funding', '', { n: s.funding }); return true; }
+  s.money += fundAmount(c, s); if (s.money >= 0) s.negDays = 0; s.funding++; s.pressure++; s.lastFund = s.day; s.fundD = s.D; s.ops++; log(s, 'funding', '', { n: s.funding }); return true; }
 // 压力：资金撑不了几个月、董事会指标没达到、或份额低到有被收购的危险。有些抉择只在这时出现
 export function underPressure(c: Content, s: State) { const b = c.balance; return s.money < (s.lastCost ?? 1) * b.pressMonths || s.qMiss >= 1 || s.lowShareDays > 0; }
 function monthly(c: Content, s: State, p: Policy) {
