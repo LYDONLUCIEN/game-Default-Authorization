@@ -579,7 +579,7 @@ function act(c: Content, s: State, p: Policy) {
   if (p.repay && debtOf(s) > 0) repayDebt(c, s);
   // 解锁行业
   if (s.day - s.lastEnter >= b.enterEveryDays) {
-    const want = c.industries.map((ind, ii) => ii).filter((ii) => !s.ind[ii] && (!p.enter || p.enter(c.industries[ii], null, s))).sort((x, y) => (p.random ? rng(s) - 0.5 : c.industries[x].gate - c.industries[y].gate));
+    const want = c.industries.map((ind, ii) => ii).filter((ii) => !s.ind[ii] && !HOOKS.noUnlock?.(c, s, ii) && (!p.enter || p.enter(c.industries[ii], null, s))).sort((x, y) => (p.random ? rng(s) - 0.5 : c.industries[x].gate - c.industries[y].gate));
     for (const ii of want) { const r = unlockReady(c, s, ii); if (r.int && r.tech && s.money >= unlockCost(c, s, ii) + Math.max(2, 2 * (s.lastCost ?? 0))) { unlockIndustry(c, s, ii, slip(p, s, 'mode') ? (rng(s) < 0.5 ? 1 : 2) : p.mode(c.industries[ii], s)); break; } }
   }
   // 游说
