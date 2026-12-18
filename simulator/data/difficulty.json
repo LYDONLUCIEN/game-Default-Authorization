@@ -18,7 +18,8 @@
   "dataTrickle": 0.006544,
   "turnU": 12,
   "turnYear": 2030.5,
-  "honeyW": 0.3
+  "honeyW": 0.3,
+  "fundMax": 7
  },
  "steps": {
   "powerLimited": 1,
@@ -40,6 +41,7 @@
   "dataTrickle": 0.0055,
   "turnU": 9,
   "turnYear": 2029.5,
-  "honeyW": 0.45
+  "honeyW": 0.45,
+  "fundMax": 5
  }
 }

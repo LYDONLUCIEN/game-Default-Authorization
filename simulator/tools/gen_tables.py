@@ -121,8 +121,8 @@ for e in en:
 o+=['## 17. “离你最近的其他结果”的提示语','','结算页和目标面板里用。只说方向，不出现数值。','','| 缺的条件 | 提示语 |','|---|---|']
 for k in sorted(UI):
     if k.startswith('h_'): o.append(f"| `{k[2:]}` | {UI[k]} |")
-o+=['','## 18. 引导卡（13 张，第一次遇到才出现，开局可关）','','| 顺序 | 标题 | 正文 |','|---|---|---|']
-for n,k in enumerate(['start','mode','tech','orb','spread','stance','window','incident','debt','terms','rivals','goals','hearing'],1): o.append(f"| {n} | {UI['g_'+k+'_t']} | {UI['g_'+k]} |")
+o+=['','## 18. 引导卡（15 张，第一次遇到才出现，开局可关）','','| 顺序 | 标题 | 正文 |','|---|---|---|']
+for n,k in enumerate(['start','mode','tech','orb','spread','stance','window','incident','debt','fund','board','terms','rivals','goals','hearing'],1): o.append(f"| {n} | {UI['g_'+k+'_t']} | {UI['g_'+k]} |")
 o+=['','## 19. 借贷（走近路）的文案','','`{g}` 是能拿到的数据量，`{r}` 是隐患的年涨幅，`{d}` 是当前隐患，`{p}` 是每年被发现的概率，`{m}` `{f}` 是金额。','','| 位置 | 文字 |','|---|---|']
 for k,n in [('offerHead','卡片抬头'),('offerTitle','第一次的标题'),('offerBody','第一次的正文'),('offerTitleAgain','再次出现的标题'),('offerBodyAgain','再次出现的正文'),('offerDebt','已有隐患时加的一行'),('offerDistill','选项一'),('offerDistillD','选项一的后果'),('offerPrivacy','选项二'),('offerPrivacyD','选项二的后果'),('offerDecline','选项三'),('offerDeclineD','选项三的后果'),('g_debt_t','说明卡标题'),('debt','顶部的指标名'),('debtTip','指标的悬停说明'),('repay','清理按钮'),('debtExposed','被发现（含蒸馏）'),('debtExposedPriv','被发现（只有用户数据）')]: o.append(f"| {n} | {UI[k]} |")
 o+=['','## 19b. 落入平庸结局时加的一句（“你走过的路”）','','玩家做过某条克制路线的关键一步，但最后落入温水、僵持或各过各的时，结算页在结局文字后面加上对应的一句。做过几步就加几句。','','后半句说的是最常见的原因。如果玩家实际差的不是这个原因，后半句换成第 17 节里对应的提示语。','','| 玩家做过的事 | 前半句 | 后半句（差的是括号里的原因时） |','|---|---|---|']
