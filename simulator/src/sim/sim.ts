@@ -303,6 +303,11 @@ export function resolve(c: Content, s: State, optId: string) {
   else if (q.kind === 'offer') takeOffer(c, s, optId, q.amount);
   else if (q.kind === 'override') { if (optId === 'refuse' && q.canRefuse !== false && s.patience >= 1) refuseBoard(c, s); else companyOverride(c, s); }
 }
+// aiself：玩家在事件里自己写的做法。effs 是裁判的判断经过 judge.ts 限制后换算出的效果，这里再按清单检查一遍
+const OTHER_OK = ['TRU', 'W', 'K', 'money', 'U', 'H', 'SHARE', 'growAll', 'riskAdd', 'UND'];
+export function resolveOther(c: Content, s: State, effs: any[], text = '', story = '') { const q = s.queue[0]; if (!q || q.kind !== 'event') return false; s.queue.shift();
+  const ok = (effs ?? []).filter((e: any) => OTHER_OK.includes(e.t) && !(e.t === 'K' && e.v < 0)).slice(0, 5); applyEffects(c, s, ok, q.ri); s.others = (s.others ?? 0) + 1;
+  log(s, 'other', q.id, { evType: q.type, text: String(text).slice(0, 200), story: String(story).slice(0, 400), effs: ok, region: q.ri >= 0 ? c.regions[q.ri].id : undefined }); return true; }
 // 董事会的耐心：拒绝一次董事会的要求用掉一点；连续达标一段时间恢复一点。社会信任高、或目标里有“以用户的真实意图为准”时，上限更高
 export function patienceMax(c: Content, s: State) { const b = c.balance; return b.patience0 + (s.TRU >= b.qRefuseTrust ? 1 : 0) + (s.goals.includes('intent') ? 1 : 0); }
 function refuseBoard(c: Content, s: State) { s.patience--; s.money -= Math.max(3, s.money * c.balance.refuseCost); log(s, 'refuse', '', { left: s.patience }); }
@@ -656,7 +661,7 @@ export function nearEndings(c: Content, s: State, n = 3) {
 export function finish(c: Content, s: State, id: string) { if (HOOKS.finish?.(c, s, id)) return; s.ending = id; s.endYear = s.year; log(s, 'ending', id); }
 
 // 玩家的每个操作都经过这里并记在 s.tape 里，结算后可以原样重放，用来做复盘
-const ACTIONS: Record<string, (c: Content, s: State, ...a: any[]) => any> = { raiseFunds, partner, unlockIndustry, setIndMode, setAlly, setStance, research, seal, appeal, buildPower, setTerms, acquire, priceWar, advocateBan, startProject, addGoal, repayDebt, resolve,
+const ACTIONS: Record<string, (c: Content, s: State, ...a: any[]) => any> = { resolveOther, raiseFunds, partner, unlockIndustry, setIndMode, setAlly, setStance, research, seal, appeal, buildPower, setTerms, acquire, priceWar, advocateBan, startProject, addGoal, repayDebt, resolve,
   orbSpawn: (_c, s) => { s.orbPool = 0; }, orbGet: (_c, s, v: number) => { s.data += v; } };
 export function doAct(c: Content, s: State, name: string, args: any[] = []) { (s.tape ??= []).push({ day: s.day, rt: Date.now(), name, args: JSON.parse(JSON.stringify(args)), q: name === 'resolve' && s.queue[0] ? { kind: s.queue[0].kind, id: s.queue[0].id, type: s.queue[0].type, sev: s.queue[0].sev } : undefined }); return ACTIONS[name](c, s, ...args); }
 export function run(c0: Content, seed: number, p: Policy, routeId = 'store'): State { const c = withMode(c0, p.play ?? c0.balance.mode ?? 'company'); const s = createGame(c, seed, routeId, p.home ? c.regions.findIndex((r) => r.id === p.home) : -1); let guard = 0; while (!s.ending && guard++ < 6000) step(c, s, p); if (!s.ending) finish(c, s, finalEnding(c, s)); return s; }
