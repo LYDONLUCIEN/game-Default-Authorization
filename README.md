@@ -16,7 +16,7 @@
 | `simulator/src/web/` | 推演工具（单文件网页）的源码 |
 | `simulator/tools/` | 批量推演、单局追踪、参数搜索、容错模拟、生成推演工具 |
 | `simulator/game/` | 灰盒可玩版（React + PixiJS），直接调用 `src/sim` |
-| `builds/` | 已生成的 `灰盒版_默认授权_v1.0.5.html` 和 `推演工具.html`，双击即可打开 |
+| `builds/` | 已生成的 `灰盒版_默认授权_v1.0.6.html` 和 `推演工具.html`，双击即可打开 |
 
 ## 先看哪些文档
 

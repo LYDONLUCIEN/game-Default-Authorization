@@ -66,3 +66,5 @@ table.hs{border-collapse:collapse;width:100%}table.hs th,table.hs td{border:1px 
 /* 英文的读数名字更长：窄屏不画条，只留名字和数字 */
 @media (max-width:1560px){.top.len .gauge i{display:none}.top.len .gauge b{width:auto}.top.len{gap:7px}.top.len .gauge{font-size:11px}.top.len .res{font-size:12px}.top.len button{padding-left:8px;padding-right:8px}}
 @media (max-width:1560px){.top.reg.len{flex-wrap:wrap;align-content:center;row-gap:0;column-gap:10px}.top.reg.len button{padding-top:3px;padding-bottom:3px}}
+.adminOn{color:#ffc857;border:1px dashed #ffc857;border-radius:8px;padding:6px 10px;display:inline-block}
+.adminAsk{display:inline-flex;gap:6px;align-items:center}.adminAsk .warn{color:#ff8c7a}
