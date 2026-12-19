@@ -1,0 +1,317 @@
+{
+ "seeds": 12,
+ "params": {
+  "difficulty.singularity.kRate": [
+   0.25,
+   0.6
+  ],
+  "difficulty.singularity.qTarget0": [
+   0.15,
+   0.35
+  ],
+  "difficulty.singularity.qTargetStep": [
+   0.08,
+   0.2
+  ],
+  "difficulty.singularity.fund0": [
+   25,
+   60
+  ],
+  "difficulty.singularity.rivalIntPerYear": [
+   3.5,
+   5.5
+  ],
+  "difficulty.steps.kRate": [
+   0.25,
+   0.6
+  ],
+  "difficulty.steps.qTarget0": [
+   0.15,
+   0.35
+  ],
+  "difficulty.steps.qTargetStep": [
+   0.08,
+   0.2
+  ],
+  "difficulty.steps.fund0": [
+   25,
+   60
+  ],
+  "difficulty.steps.rivalIntPerYear": [
+   3.5,
+   5.5
+  ],
+  "end.coTru": [
+   75,
+   90
+  ],
+  "end.standbyTru": [
+   75,
+   90
+  ],
+  "end.nbTru": [
+   50,
+   65
+  ],
+  "end.sharedTru": [
+   45,
+   60
+  ],
+  "end.shareHi": [
+   50,
+   65
+  ],
+  "end.mentorTru": [
+   70,
+   85
+  ],
+  "end.humTru": [
+   72,
+   85
+  ]
+ },
+ "targets": [
+  {
+   "bot": "care",
+   "metric": "ending_humane",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "coach",
+   "metric": "ending_mentor",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "brake",
+   "metric": "ending_signature",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "neighbor",
+   "metric": "ending_neighbor",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "laborShare",
+   "metric": "ending_shared",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "idle",
+   "metric": "ending_idle",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "grow",
+   "metric": "ending_dependent",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "standby",
+   "metric": "ending_standby",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "codec",
+   "metric": "ending_codecision",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "turnSkynet",
+   "metric": "ending_skynet",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "turnSymb",
+   "metric": "ending_symbiosis",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "turnMach",
+   "metric": "ending_machines",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "turnVoyage",
+   "metric": "ending_voyage",
+   "diff": "singularity",
+   "min": 40,
+   "max": 85
+  },
+  {
+   "bot": "grow",
+   "metric": "fail_bankrupt",
+   "diff": "singularity",
+   "max": 25
+  },
+  {
+   "bot": "care",
+   "metric": "fail_bankrupt",
+   "diff": "singularity",
+   "max": 10
+  },
+  {
+   "bot": "naiveCareful",
+   "metric": "win",
+   "diff": "singularity",
+   "max": 30
+  },
+  {
+   "bot": "naiveMoney",
+   "metric": "win",
+   "diff": "singularity",
+   "max": 10
+  },
+  {
+   "bot": "random",
+   "metric": "win",
+   "diff": "singularity",
+   "max": 5
+  },
+  {
+   "bot": "care",
+   "metric": "ending_humane",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "coach",
+   "metric": "ending_mentor",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "brake",
+   "metric": "ending_signature",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "neighbor",
+   "metric": "ending_neighbor",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "laborShare",
+   "metric": "ending_shared",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "idle",
+   "metric": "ending_idle",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "grow",
+   "metric": "ending_dependent",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "standby",
+   "metric": "ending_standby",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "codec",
+   "metric": "ending_codecision",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "turnSkynet",
+   "metric": "ending_skynet",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "turnSymb",
+   "metric": "ending_symbiosis",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "turnMach",
+   "metric": "ending_machines",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "turnVoyage",
+   "metric": "ending_voyage",
+   "diff": "steps",
+   "min": 15,
+   "max": 60
+  },
+  {
+   "bot": "grow",
+   "metric": "fail_bankrupt",
+   "diff": "steps",
+   "max": 25
+  },
+  {
+   "bot": "care",
+   "metric": "fail_bankrupt",
+   "diff": "steps",
+   "max": 10
+  },
+  {
+   "bot": "naiveCareful",
+   "metric": "win",
+   "diff": "steps",
+   "max": 30
+  },
+  {
+   "bot": "naiveMoney",
+   "metric": "win",
+   "diff": "steps",
+   "max": 10
+  },
+  {
+   "bot": "random",
+   "metric": "win",
+   "diff": "steps",
+   "max": 5
+  }
+ ]
+}

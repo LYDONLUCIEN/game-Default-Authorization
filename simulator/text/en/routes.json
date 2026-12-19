@@ -1,14 +1,14 @@
 {
-  "store": {
-    "name": "Corner Store (Mass Market)",
-    "desc": "Offers a free tier to gain users fast; wins on scale and ecosystem."
-  },
-  "olympus": {
-    "name": "Olympus (Flagship)",
-    "desc": "Leads on technology to land high-value finance and government contracts. Compute costs twice as much."
-  },
-  "river": {
-    "name": "Hidden River (Vertical)",
-    "desc": "Starts in one professional niche and quietly accumulates data. Very slow early growth."
-  }
+ "store": {
+  "name": "Corner Store (Mass Market)",
+  "desc": "Offers a free tier to gain many users fast and wins on scale. Starts with high Spread and little money. Technologies in the Spread, Specialisation and Perception directions cost 20% less; users produce 15% more training data each day. Suits bringing the AI into many industries, close to ordinary users."
+ },
+ "olympus": {
+  "name": "Olympus (Flagship)",
+  "desc": "Leads on technology and signs high-priced finance and government contracts. Starts with high Intelligence and more money. Revenue is 30% higher than the other types, and so are monthly running costs. Technologies in the Intelligence, Science and Reliability directions cost 20% less; unlocking industries costs a quarter less. Suits making the technology the strongest first, then entering demanding industries."
+ },
+ "river": {
+  "name": "Hidden River (Vertical)",
+  "desc": "Starts in one professional niche and builds up quietly. Starts with high Evasion; early growth is very slow. Technologies in the Evasion, Embodiment (robots) and Brain-Computer Interface directions cost 20% less; hidden incidents and liabilities from shortcuts are 30% less likely to be found out. Suits growing without drawing attention. Note: the higher Evasion is, the lower the ceiling on society's trust in the company, so endings that need very high trust are harder."
+ }
 }
