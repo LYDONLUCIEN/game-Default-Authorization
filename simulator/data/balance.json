@@ -421,6 +421,10 @@
    "publicCred": 50,
    "lukeD": 55,
    "lukeH": 45
-  }
- }
+  },
+  "upkeepMul": 0.5
+ },
+ "pressMax": 4,
+ "pressGap": 540,
+ "rivalScrutiny": 2
 }

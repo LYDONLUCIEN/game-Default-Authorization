@@ -4,7 +4,7 @@ export type Policy = {
   name: string; techOrder: string[]; seal: string[]; mode: (ind: any, s: State) => 1 | 2; incident: 'hide' | 'confess';
   prefs: string[]; clauses: string[]; project?: string[]; lobby?: boolean; refuse?: boolean; enter?: (ind: any, reg: any, s: State) => boolean;
   home?: string; allies?: string[]; stance?: (reg: any, s: State) => string; borrow?: 'distill' | 'privacy' | 'any'; repay?: boolean;
-  random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; banTag?: string; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean;
+  random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; banTag?: string; fundAt?: number; fundCap?: number; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean;
 };
 // 难度：只覆盖 balance 里的参数，事件内容和结局条件不变
 export function withMode(c: Content, mode: string): Content { return { ...c, balance: { ...c.balance, mode } }; }
@@ -451,14 +451,16 @@ export function rivalShare(c: Content, s: State) { const al = rivalsAlive(c, s);
 export function rivalsAlive(c: Content, s: State) { return c.rivals.filter((r) => !s.rivalOut[r.id]); }
 function rivalExit(c: Content, s: State, id: string, how: string) {
   if (s.rivalOut[id]) return; const b = c.balance; const idx = c.rivals.findIndex((r) => r.id === id);
-  c.regions.forEach((_, ri) => { s.rivalReg[ri] *= 1 - b.rivalOutK * rivalSplit(c, s, ri)[idx]; }); s.rivalOut[id] = how; log(s, 'rival_out', id, { how });
+  c.regions.forEach((_, ri) => { s.rivalReg[ri] *= 1 - b.rivalOutK * rivalSplit(c, s, ri)[idx]; }); s.rivalOut[id] = how; log(s, 'rival_out', id, { how }); checkGiant(c, s);
 }
+// 一家对手占到对手总规模的多数（吞并了别人，或者别人退出了），就成为“一家独大”
+function checkGiant(c: Content, s: State) { if (s.giant) return; const sh = rivalShare(c, s); const g = rivalsAlive(c, s).find((r) => sh[r.id] >= c.balance.giantShare); if (g) { s.giant = g.id; s.rivalAttr *= c.balance.giantAttr; log(s, 'rival_giant', g.id); } }
 // 对手的格局会变：每年有一定可能，最大的一家吞并最小的一家（开源的那家和你的合作伙伴除外）。一家占到对手总规模的多数时，成为“一家独大”
 function consolidate(c: Content, s: State) { const b = c.balance; if (s.year < b.mergeFromYear || rng(s) >= b.mergeRate || HOOKS.noMerge?.(c, s)) return;
   const al = rivalsAlive(c, s).filter((r) => !r.open); if (al.length < 2) return; // 谁来吞并：按规模抽，越大越可能，但不一定是最大的那家；出过大事故的公司排在后面
-  const ws = al.map((r) => rw(s, r) ** b.mergePow / (1 + (s.rivalHits[r.id] ?? 0))); let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const by = al[k]; const cand = al.filter((r) => r.id !== by.id && r.id !== s.partner?.id && rw(s, r) < rw(s, by)); /* 只能吞并比自己小的 */ if (!cand.length) return;
+  const ws = al.map((r) => rw(s, r) ** b.mergePow * (r.watched ?? 1) / (1 + (s.rivalHits[r.id] ?? 0))); /* watched：开局就是巨头的那家被监管方盯着，并购更难获批 */ let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const by = al[k]; if (rivalShare(c, s)[by.id] >= b.giantShare) return; /* 已经一家独大的对手被反垄断盯住，不能再吞并 */ const cand = al.filter((r) => r.id !== by.id && r.id !== s.partner?.id && rw(s, r) < rw(s, by)); /* 只能吞并比自己小的 */ if (!cand.length) return;
   const lo = cand.reduce((a, r) => (rw(s, r) < rw(s, a) ? r : a)); s.rivalW[by.id] = rw(s, by) + rw(s, lo) * b.mergeKeep; s.rivalOut[lo.id] = 'merged'; s.rivalBy[lo.id] = by.id; s.rivalAttr *= b.mergeAttr; log(s, 'rival_merge', lo.id, { by: by.id });
-  if (!s.giant && rivalShare(c, s)[by.id] >= b.giantShare) { s.giant = by.id; s.rivalAttr *= b.giantAttr; log(s, 'rival_giant', by.id); } }
+  checkGiant(c, s); }
 // 和一家对手合作：合作期内它在各地少抢你的用户，也不会被别家吞并；但它出事时你受的牵连加倍。同一时间只能有一个合作伙伴
 export function partnerReady(c: Content, s: State, id: string) { const b = c.balance; const r = c.rivals.find((x) => x.id === id); return { alive: !!r && !s.rivalOut[id], free: !s.partner, wait: Math.max(0, (s.partnerFree ?? 0) - s.day), money: s.money >= b.partnerCost }; }
 export function partner(c: Content, s: State, id: string) { const b = c.balance; const k = partnerReady(c, s, id); if (!k.alive || !k.free || k.wait > 0 || !k.money) return false; const r = c.rivals.find((x) => x.id === id);
@@ -490,7 +492,7 @@ function rivalIncidents(c: Content, s: State) {
   const b = c.balance; const yr = b.startYear + s.day / 365 - b.startYear; const lam = b.rivalInc0 * (0.3 + yr / 6) * (1 - s.myShare / 100) * Math.max(0.3, 1 - b.rivalIncPact * s.pact);
   if (rng(s) >= lam) return; const sev = rng(s) < 0.75 ? 2 : rng(s) < 0.8 ? 3 : 4;
   // 出事的是哪一家：按规模和作风抽。已经退出的公司不会再出事
-  const ws = c.rivals.map((r) => rw(s, r) * (r.incW ?? 1)); let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const rv = c.rivals[k]; if (s.rivalOut[rv.id]) return;
+  const shr = rivalShare(c, s); /* 树大招风：规模越大的对手越受关注，出了事越容易被追究 */ const ws = c.rivals.map((r) => rw(s, r) * (r.incW ?? 1) * (1 + b.rivalScrutiny * (shr[r.id] ?? 0))); let x = rng(s) * ws.reduce((a, v) => a + v, 0), k = 0; for (; k < ws.length - 1; k++) { x -= ws[k]; if (x <= 0) break; } const rv = c.rivals[k]; if (s.rivalOut[rv.id]) return;
   addW(s, b.incW[sev - 1] * b.rivalIncW * (rv.incMul ?? 1) * (s.partner?.id === rv.id ? b.partnerIncMul : 1)); /* 合作伙伴出事，你受的牵连加倍 */ if (sev === 4) addK(c, s, 2); s.rivalIncidents++; log(s, 'rival_incident', 'sev' + sev, { who: rv.id });
   if (sev >= 3 && !rv.open) { s.rivalHits[rv.id] = (s.rivalHits[rv.id] ?? 0) + (sev - 2); if (s.rivalHits[rv.id] >= rv.tough && rivalsAlive(c, s).length > 2) { rivalExit(c, s, rv.id, 'bankrupt'); addW(s, 2); } }
 }
@@ -524,8 +526,8 @@ function events(c: Content, s: State, p: Policy) {
     if (ev.scope === 'region') { const ri = Math.floor(rng(s) * c.regions.length); let has = false; for (let k = 0; k < c.industries.length; k++) if (s.mode[ri][k]) has = true; if (has) tryAt(ri, 4); } else tryAt(-1);
   }
   for (const ev of c.choice) { if (ev.mode && ev.mode !== c.balance.mode) continue; if ((s.evCount[ev.id] ?? 0) >= ev.max) continue; const last = s.evLast[ev.id]; if (last !== undefined && s.day - last < 540) continue;
-    if (ev.pressure && !underPressure(c, s)) continue;
-    if (rng(s) < (ev.rate * (ev.pressure ? c.balance.pressBoost : 1)) / 365 && ev.when.every((w: any) => cond(c, s, w))) fire(c, s, p, ev, 'choice'); }
+    if (ev.pressure && (!underPressure(c, s) || (s.pressN ?? 0) >= c.balance.pressMax || s.day - (s.pressLast ?? -9999) < c.balance.pressGap)) continue; // 压力抉择：一局有上限，两次之间有间隔
+    if (rng(s) < (ev.rate * (ev.pressure ? c.balance.pressBoost : 1)) / 365 && ev.when.every((w: any) => cond(c, s, w))) { if (ev.pressure) { s.pressN = (s.pressN ?? 0) + 1; s.pressLast = s.day; } fire(c, s, p, ev, 'choice'); } }
 }
 
 // 融资：投资人买的是增长。轮数有上限；两轮之间有最短间隔；依赖度必须比上一轮明显更高
@@ -545,7 +547,7 @@ function monthly(c: Content, s: State, p: Policy) {
   s.money += rev - cost; s.lastRev = rev; s.lastCost = cost;
   if (s.money < 0) s.negDays += 30; else s.negDays = 0;
   // 融资：资金不足一年开支时自动融资，每年最多一次
-  if (!p.human && s.money < cost * b.fundMonths) raiseFunds(c, s); // 自动打法：钱不够半年开支时去融资；真人要自己点
+  if (!p.human && s.money < cost * (p.fundAt ?? b.fundMonths) && s.funding < (p.fundCap ?? 99)) raiseFunds(c, s); // 自动打法：钱不够半年开支时去融资；真人要自己点
   if (s.negDays >= b.bankruptDays) { if (s.year < b.graceYear && !s.bridged) { s.bridged = true; s.money = b.bridge; s.pressure++; s.negDays = 0; log(s, 'bridge', ''); } else finish(c, s, 'fail_bankrupt'); }
 }
 function quarterly(c: Content, s: State, p: Policy) {
