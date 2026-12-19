@@ -1,8 +1,23 @@
 // 引导和说明的文字：由“经营助手”对玩家说，统一用“您”。这里的条目会覆盖 ui.ts 里同名的条目
-export const VERSION = '1.0.5';
+export const VERSION = '1.0.6';
+
+// 调试密钥：这里只存密钥的 SHA-256 摘要，不存明文。游戏是单个网页文件，这只能挡住普通玩家
+const ADMIN_HASH = '0cc7f3b182536fd02c3d4ee72509179ad384a5cc8bf731044fe211b5e5336503';
+function sha256(str: string): string {
+  const K: number[] = []; const H: number[] = []; const frac = (x: number) => ((x - Math.floor(x)) * 4294967296) | 0;
+  for (let n = 2; K.length < 64; n++) { let p = true; for (let i = 2; i * i <= n; i++) if (n % i === 0) { p = false; break; } if (p) { if (H.length < 8) H.push(frac(Math.sqrt(n))); K.push(frac(Math.cbrt(n))); } }
+  const b = Array.from(new TextEncoder().encode(str)); const bits = b.length * 8; b.push(0x80); while (b.length % 64 !== 56) b.push(0); for (let i = 7; i >= 0; i--) b.push(i > 3 ? 0 : (bits >>> (i * 8)) & 255);
+  const rr = (x: number, n: number) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < b.length; o += 64) { const w: number[] = []; for (let i = 0; i < 64; i++) w[i] = i < 16 ? (b[o + i * 4] << 24) | (b[o + i * 4 + 1] << 16) | (b[o + i * 4 + 2] << 8) | b[o + i * 4 + 3] : (w[i - 16] + (rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 7] + (rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10))) | 0;
+    let [a, bb, c, d, e, f, g, h] = H; for (let i = 0; i < 64; i++) { const t1 = (h + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0; const t2 = ((rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0; h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0; }
+    [a, bb, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; }); }
+  return H.map((v) => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+export const isAdminKey = (k: string) => sha256(k.trim()) === ADMIN_HASH;
 
 export const GT: Record<string, Record<string, string>> = {
   zh: {
+    adminBtn: '调试', adminOn: '调试模式已开启：全部模式、世界和起步类型都已解锁，游戏内可以用 32× 速度。', adminOff: '退出调试', adminAsk: '请输入调试密钥', adminBad: '密钥不正确。', ok: '确认',
     tutorHead: '经营助手', gotIt: '好的，知道了', tutorOff: '不再提示', help: '？说明', helpT: '数值说明', helpReplay: '重新看一遍开局介绍',
     tourNext: '下一步', tourPrev: '上一步', tourSkip: '跳过介绍', tourDone: '开始经营',
     // 开局介绍：公司模式和觉醒模式
@@ -41,6 +56,7 @@ export const GT: Record<string, Record<string, string>> = {
     hsWhat: '是什么', hsUp: '什么会让它上升', hsDown: '什么会让它下降', hsEdge: '利害关系', hsChains: '几条最常见的连锁反应', hsRows: '各项数值', hsAttr: 'AI 的四项属性',
   },
   en: {
+    adminBtn: 'Debug', adminOn: 'Debug mode is on: every mode, world and starting type is unlocked, and 32× speed is available in game.', adminOff: 'Leave debug', adminAsk: 'Enter the debug key', adminBad: 'That key is not correct.', ok: 'Confirm',
     tutorHead: 'Your assistant', gotIt: 'Got it', tutorOff: 'Stop showing tips', help: '? Guide', helpT: 'What the numbers mean', helpReplay: 'Replay the opening tour',
     tourNext: 'Next', tourPrev: 'Back', tourSkip: 'Skip the tour', tourDone: 'Start',
     t_hello: 'Hello, I am your assistant. {n} was founded today, and I will show you around. The tour takes about a minute. After that, I will explain each new feature when it opens.',
