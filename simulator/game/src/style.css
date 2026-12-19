@@ -39,9 +39,28 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.55}.
 @media (max-width:1560px){.top{gap:6px;padding:0 8px}.top .gauge i{width:22px}.top .gauge{gap:3px;font-size:11px}.top .res.dim{display:none}.top .res b{font-size:14px}.date{font-size:15px}}
 button.mini{padding:1px 8px;font-size:12px}
 .why{color:#e58fb0;font-size:12px}p.why{margin:4px 0}
-.disc{width:100%;height:calc(100% - 30px);display:block}.disc text{font-size:11px;pointer-events:none;paint-order:stroke;stroke:#07101f;stroke-width:3px}.disc text.on{font-size:13px;font-weight:600}.disc .bl{font-size:15px;fill:#8ca0b8}.disc .bl.done{fill:#3fe0ff}.disc .dn{cursor:pointer}.disc .dn:hover circle{stroke:#fff}.ind a{cursor:pointer;text-decoration:underline dotted}.ind select{background:#0c1a30;color:inherit;border:1px solid #2a4c9a;border-radius:4px;padding:2px 4px}
+.disc{width:100%;height:calc(100% - 30px);display:block}.disc text{font-size:11px;pointer-events:none;paint-order:stroke;stroke:#07101f;stroke-width:3px}.disc text.on{font-size:13px;font-weight:600}.disc .dn{cursor:pointer}.disc .dn:hover circle{stroke:#fff}.ind a{cursor:pointer;text-decoration:underline dotted}.ind select{background:#0c1a30;color:inherit;border:1px solid #2a4c9a;border-radius:4px;padding:2px 4px}
 .road{border-left:2px solid #ffc857;padding-left:10px;color:#e8d9a8}
 
 /* 监管模式的读数多：窄屏只显示名字和数字，不画条 */
 @media (max-width:1700px){.top.reg .gauge i{display:none}.top.reg .gauge b{width:auto}.top.reg{gap:6px}.top.reg .gauge{font-size:10.5px}.top.reg .res{font-size:12px}.top.reg .res b{font-size:13px}.top.reg .logo{font-size:14px}}
 .ind.acc select{display:block;width:100%;margin:4px 0}.ind.acc small{display:block}
+
+/* 开局介绍、助手头像、数值说明 */
+.tRes,.tGauges{display:inline-flex;align-items:center;gap:inherit;border-radius:6px}
+.tour{position:fixed;inset:0;z-index:30}.tourDim{position:absolute;inset:0;background:rgba(3,6,18,.78)}
+.spot{position:absolute;border:2px solid #3fe0ff;border-radius:10px;box-shadow:0 0 0 9999px rgba(3,6,18,.78),0 0 22px #3fe0ff88;pointer-events:none;transition:all .25s}
+.bubble{position:absolute;background:#0b1533;border:1px solid #3fe0ff;border-radius:12px;padding:14px 16px;box-shadow:0 8px 40px #000a;line-height:1.75;font-size:14.5px}.bubble p{margin:8px 0 12px}
+.bhead{display:flex;align-items:center;gap:8px}.bhead small{margin-left:auto}.bubble .bhead b{color:#3fe0ff;font-size:15px}button.ghost{background:none;border-color:transparent;color:#8ca0b8;margin-left:auto}
+.modal.guide{border-color:#3fe0ff}.modal.guide .body p{line-height:1.8;font-size:14.5px}
+.ver{font-size:14px;letter-spacing:0;color:#8ca0b8;margin-left:12px;font-weight:400}
+.helpP h4{margin:14px 0 8px;color:#3fe0ff}.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:6px 0}.chain span{border:1px solid #2a4c9a;border-radius:8px;padding:5px 10px;background:#0e1b40}.chain span+span{margin-left:26px;position:relative}.chain span+span::before{content:"→";position:absolute;left:-21px;color:#8ca0b8}.chain .c0{border-color:#3fe0ff;color:#3fe0ff}.chain .c9{border-color:#ffc857;color:#ffc857}
+table.hs{border-collapse:collapse;width:100%}table.hs th,table.hs td{border:1px solid #1b2f63;padding:7px 9px;text-align:left;vertical-align:top;line-height:1.6}table.hs thead th{color:#8ca0b8;font-weight:400;font-size:12px}table.hs tbody th{white-space:nowrap;color:#e8f1fa}table.hs td.up{color:#9be8c0}table.hs td.down{color:#ffb38a}
+/* 科技圆盘：每个方向一种颜色 */
+.tree{overflow:auto}.disc{width:100%;height:auto;aspect-ratio:1280/840;min-width:880px;max-height:calc(100% - 34px)}.disc text{font-size:13px}.disc text.on{font-size:14.5px}.disc .bl{font-size:19px;font-weight:600}.disc .bc{font-size:13px;fill:#8ca0b8;stroke-width:0}.disc text.faint{font-size:12px}.techwrap{grid-template-columns:1fr 300px}
+*{scrollbar-color:#2a4c9a #0b1533;scrollbar-width:thin}.disc .pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}.disc g{transition:opacity .15s}
+.node{border-left:3px solid var(--bc,#2a4c9a)}.node.ready{border-color:var(--bc,#ffc857);color:#fff;box-shadow:0 0 0 1px var(--bc,#ffc857) inset}.node.owned{background:color-mix(in srgb,var(--bc,#3fe0ff) 28%,#0b1533);border-color:var(--bc,#3fe0ff)}.node.sealed{border-color:#ff4fa3;color:#ff4fa3}.branch{grid-template-columns:96px repeat(6,1fr)}.bname{display:flex;gap:4px;align-items:center}
+@media (max-height:820px),(max-width:1400px){.modal.wide{width:100vw;height:100vh;max-height:100vh;border-radius:0}}
+/* 英文的读数名字更长：窄屏不画条，只留名字和数字 */
+@media (max-width:1560px){.top.len .gauge i{display:none}.top.len .gauge b{width:auto}.top.len{gap:7px}.top.len .gauge{font-size:11px}.top.len .res{font-size:12px}.top.len button{padding-left:8px;padding-right:8px}}
+@media (max-width:1560px){.top.reg.len{flex-wrap:wrap;align-content:center;row-gap:0;column-gap:10px}.top.reg.len button{padding-top:3px;padding-bottom:3px}}
