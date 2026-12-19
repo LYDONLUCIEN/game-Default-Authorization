@@ -1,4 +1,4 @@
-*{box-sizing:border-box}html,body,#root{height:100%;margin:0}body{background:#060a1c;color:#e8f1fa;font:14px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",Inter,sans-serif;overflow:hidden}
+*{box-sizing:border-box}html,body,#root{height:100%;margin:0}body{background:#060a1c;color:#e8f1fa;font:14px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",Inter,sans-serif;overflow-x:auto;overflow-y:hidden}
 .num{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}.dim{color:#8ca0b8}.amber{color:#ffc857}.pink{color:#ff4fa3}.green{color:#5be8a0}
 button{background:#13224d;color:#e8f1fa;border:1px solid #2a4c9a;border-radius:6px;padding:5px 12px;font:inherit;cursor:pointer}button:hover:not(:disabled){border-color:#3fe0ff}button:disabled{opacity:.4;cursor:default}button.sel{background:#124a66;border-color:#3fe0ff}button.sel.green{background:#14523a;border-color:#5be8a0}button.primary{background:#0f5a78;border-color:#3fe0ff}
 h1,h3,h4{margin:.4em 0}h4{color:#8ca0b8;font-weight:500;font-size:12px;margin-top:12px}small{font-size:12px}a{color:#3fe0ff;cursor:pointer}
@@ -20,7 +20,7 @@ h1,h3,h4{margin:.4em 0}h4{color:#8ca0b8;font-weight:500;font-size:12px;margin-to
 .detail{border-left:1px solid #2a4c9a;padding-left:12px;overflow:auto}.term{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #152352;cursor:pointer}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cell{border:1px solid #2a4c9a;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:3px;margin:6px 0}.cell.lockd{opacity:.4}.cell.dominant{border-color:#ff4fa3}.cell.coexist{border-color:#3fe0ff}.cell.fail{border-color:#ff4d4d}
 .chip{display:inline-block;border:1px solid #2a4c9a;border-radius:999px;padding:2px 10px;margin:2px}.toast{position:fixed;left:50%;top:150px;transform:translateX(-50%);background:#13224d;border:1px solid #ffc857;border-radius:999px;padding:6px 16px;z-index:20}
-.title{max-width:980px;margin:6vh auto;padding:0 24px}.title h1{font-size:56px;color:#3fe0ff;letter-spacing:6px;margin:0}.card{display:flex;flex-direction:column;gap:4px;text-align:left;width:300px;padding:12px}
+.titleWrap{height:100%;overflow-y:auto}.title{max-width:980px;margin:0 auto;padding:3vh 24px 0}.title h3{margin:12px 0 6px}.title p{margin:4px 0}.startBar{position:sticky;bottom:0;margin-top:16px;padding:12px 0 16px;background:#060a1c;border-top:1px solid #2a4c9a;z-index:2}.title .row{align-items:stretch}.startBar{align-items:center}.startBar .primary{min-width:160px}.title h1{font-size:44px;color:#3fe0ff;letter-spacing:6px;margin:0}.card{display:flex;flex-direction:column;gap:4px;text-align:left;width:300px;padding:12px}
 .result h1.dominant{color:#ff4fa3}.result h1.coexist{color:#3fe0ff}.result h1.fail,.result h1.bad{color:#ff4d4d}.chain{max-height:38vh;overflow:auto;border:1px solid #152352;border-radius:8px;padding:8px;font-size:13px}
 .top .row{flex-wrap:nowrap;flex-shrink:0}.top>*{flex-shrink:0}.top .res.dim{flex-shrink:1;overflow:hidden;text-overflow:ellipsis}.top{gap:10px}.gauge i{width:44px}
 
@@ -41,3 +41,7 @@ button.mini{padding:1px 8px;font-size:12px}
 .why{color:#e58fb0;font-size:12px}p.why{margin:4px 0}
 .disc{width:100%;height:calc(100% - 30px);display:block}.disc text{font-size:11px;pointer-events:none;paint-order:stroke;stroke:#07101f;stroke-width:3px}.disc text.on{font-size:13px;font-weight:600}.disc .bl{font-size:15px;fill:#8ca0b8}.disc .bl.done{fill:#3fe0ff}.disc .dn{cursor:pointer}.disc .dn:hover circle{stroke:#fff}.ind a{cursor:pointer;text-decoration:underline dotted}.ind select{background:#0c1a30;color:inherit;border:1px solid #2a4c9a;border-radius:4px;padding:2px 4px}
 .road{border-left:2px solid #ffc857;padding-left:10px;color:#e8d9a8}
+
+/* 监管模式的读数多：窄屏只显示名字和数字，不画条 */
+@media (max-width:1700px){.top.reg .gauge i{display:none}.top.reg .gauge b{width:auto}.top.reg{gap:6px}.top.reg .gauge{font-size:10.5px}.top.reg .res{font-size:12px}.top.reg .res b{font-size:13px}.top.reg .logo{font-size:14px}}
+.ind.acc select{display:block;width:100%;margin:4px 0}.ind.acc small{display:block}
