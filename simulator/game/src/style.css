@@ -41,13 +41,9 @@ button.mini{padding:1px 8px;font-size:12px}
 .why{color:#e58fb0;font-size:12px}p.why{margin:4px 0}
 .disc{width:100%;height:calc(100% - 30px);display:block}.disc text{font-size:11px;pointer-events:none;paint-order:stroke;stroke:#07101f;stroke-width:3px}.disc text.on{font-size:13px;font-weight:600}.disc .bl{font-size:15px;fill:#8ca0b8}.disc .bl.done{fill:#3fe0ff}.disc .dn{cursor:pointer}.disc .dn:hover circle{stroke:#fff}.ind a{cursor:pointer;text-decoration:underline dotted}.ind select{background:#0c1a30;color:inherit;border:1px solid #2a4c9a;border-radius:4px;padding:2px 4px}
 .road{border-left:2px solid #ffc857;padding-left:10px;color:#e8d9a8}
-<<<<<<< HEAD
 
 .opts button.other{border-style:dashed;opacity:.9}.otherBox{margin-top:10px;padding:10px;border:1px dashed #3a5a80;border-radius:8px}.otherBox textarea{width:100%;box-sizing:border-box;background:#0a1220;color:#cfe;border:1px solid #2a4060;border-radius:6px;padding:8px;font:inherit;resize:vertical}.otherBox ul{margin:6px 0 10px 18px;padding:0}.judgeSet{margin:6px 0}.judgeSet a{cursor:pointer;color:#8ab}
-||||||| 7273a71
-=======
 
 /* 监管模式的读数多：窄屏只显示名字和数字，不画条 */
 @media (max-width:1700px){.top.reg .gauge i{display:none}.top.reg .gauge b{width:auto}.top.reg{gap:6px}.top.reg .gauge{font-size:10.5px}.top.reg .res{font-size:12px}.top.reg .res b{font-size:13px}.top.reg .logo{font-size:14px}}
 .ind.acc select{display:block;width:100%;margin:4px 0}.ind.acc small{display:block}
->>>>>>> devin/1797436461-global-industries
