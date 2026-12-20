@@ -50,7 +50,7 @@
    64.0
   ],
   "difficulty.steps.shutdownThreshold": [
-   60,
+   50,
    90
   ],
   "difficulty.steps.kRate": [
@@ -82,8 +82,8 @@
    6
   ],
   "difficulty.steps.h0": [
-   0.1,
-   0.16
+   0.07,
+   0.12
   ],
   "difficulty.steps.qTarget0": [
    0.12,
@@ -184,6 +184,38 @@
   "truClean": [
    0,
    4
+  ],
+  "difficulty.steps.dataTrickle": [
+   0.003,
+   0.008
+  ],
+  "difficulty.singularity.dataTrickle": [
+   0.005,
+   0.011
+  ],
+  "difficulty.steps.honeyW": [
+   0.3,
+   0.7
+  ],
+  "difficulty.steps.turnU": [
+   6,
+   12
+  ],
+  "honeyGrow": [
+   1.6,
+   2.6
+  ],
+  "costScale": [
+   0.06,
+   0.1
+  ],
+  "h1": [
+   0.06,
+   0.1
+  ],
+  "end.laborH": [
+   12,
+   30
   ]
  },
  "targets": [

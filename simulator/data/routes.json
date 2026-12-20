@@ -1,35 +1,54 @@
 [
-  {
-    "id": "store",
-    "attrs": {
-      "int": 15,
-      "spr": 35,
-      "eva": 10
-    },
-    "money": 30,
-    "computeMul": 1.0,
-    "mvp": true
+ {
+  "id": "store",
+  "attrs": {
+   "int": 15,
+   "spr": 35,
+   "eva": 10
   },
-  {
-    "id": "olympus",
-    "attrs": {
-      "int": 35,
-      "spr": 10,
-      "eva": 5
-    },
-    "money": 80,
-    "computeMul": 2.0,
-    "mvp": false
+  "money": 30,
+  "computeMul": 1.0,
+  "mvp": true,
+  "disc": {
+   "spr": 0.8,
+   "spec": 0.8,
+   "sense": 0.8
   },
-  {
-    "id": "river",
-    "attrs": {
-      "int": 20,
-      "spr": 5,
-      "eva": 35
-    },
-    "money": 50,
-    "computeMul": 1.0,
-    "mvp": false
-  }
+  "dataMul": 1.15
+ },
+ {
+  "id": "olympus",
+  "attrs": {
+   "int": 35,
+   "spr": 10,
+   "eva": 5
+  },
+  "money": 80,
+  "computeMul": 1.3,
+  "mvp": false,
+  "disc": {
+   "int": 0.8,
+   "sci": 0.8,
+   "safe": 0.8
+  },
+  "unlockMul": 0.75,
+  "revMul": 1.3
+ },
+ {
+  "id": "river",
+  "attrs": {
+   "int": 20,
+   "spr": 5,
+   "eva": 35
+  },
+  "money": 50,
+  "computeMul": 1.0,
+  "mvp": false,
+  "disc": {
+   "eva": 0.8,
+   "robot": 0.8,
+   "bci": 0.8
+  },
+  "exposeMul": 0.7
+ }
 ]

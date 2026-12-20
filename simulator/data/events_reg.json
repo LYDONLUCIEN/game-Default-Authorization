@@ -1,0 +1,297 @@
+[
+ {
+  "id": "r_lobby",
+  "rate": 0.5,
+  "when": [],
+  "options": [
+   {
+    "id": "meet",
+    "fx": {
+     "capture": 8,
+     "budget": 15
+    }
+   },
+   {
+    "id": "public",
+    "fx": {
+     "cred": 3,
+     "capture": -3
+    }
+   },
+   {
+    "id": "refuse",
+    "fx": {
+     "opinion": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_poach",
+  "rate": 0.5,
+  "when": [
+   [
+    "year",
+    ">=",
+    2032
+   ]
+  ],
+  "options": [
+   {
+    "id": "raise",
+    "fx": {
+     "budget": -20
+    }
+   },
+   {
+    "id": "let",
+    "fx": {
+     "staffLoss": 2
+    }
+   },
+   {
+    "id": "cool",
+    "fx": {
+     "opinion": -5,
+     "capture": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_leak",
+  "rate": 0.4,
+  "when": [
+   [
+    "hidden",
+    ">=",
+    1
+   ]
+  ],
+  "options": [
+   {
+    "id": "probe",
+    "fx": {
+     "audit": 1,
+     "budget": -10
+    }
+   },
+   {
+    "id": "wait",
+    "fx": {
+     "cred": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_protest",
+  "rate": 0.5,
+  "when": [
+   [
+    "U",
+    ">=",
+    25
+   ]
+  ],
+  "options": [
+   {
+    "id": "relief",
+    "fx": {
+     "budget": -25,
+     "uRelief": 4,
+     "cred": 3
+    }
+   },
+   {
+    "id": "promise",
+    "fx": {
+     "opinion": 6,
+     "cred": -3
+    }
+   },
+   {
+    "id": "ignore",
+    "fx": {
+     "cred": -5,
+     "opinion": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_panic",
+  "rate": 0.4,
+  "when": [
+   [
+    "W",
+    ">=",
+    40
+   ]
+  ],
+  "options": [
+   {
+    "id": "calm",
+    "fx": {
+     "cred": -2,
+     "W": -6
+    }
+   },
+   {
+    "id": "ride",
+    "fx": {
+     "opinion": 12,
+     "grow": -0.03
+    }
+   },
+   {
+    "id": "hearing",
+    "fx": {
+     "cred": 3,
+     "budget": -10,
+     "opinion": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_exempt",
+  "rate": 0.4,
+  "when": [
+   [
+    "year",
+    ">=",
+    2032
+   ]
+  ],
+  "options": [
+   {
+    "id": "grant",
+    "fx": {
+     "benefit": 0.05,
+     "xAdd": 0.1,
+     "capture": 3
+    }
+   },
+   {
+    "id": "trial",
+    "fx": {
+     "benefit": 0.02,
+     "budget": -10
+    }
+   },
+   {
+    "id": "deny",
+    "fx": {
+     "opinion": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_minister",
+  "rate": 0.3,
+  "when": [
+   [
+    "year",
+    ">=",
+    2033
+   ]
+  ],
+  "options": [
+   {
+    "id": "defend",
+    "fx": {
+     "cred": 2,
+     "opinion": -6
+    }
+   },
+   {
+    "id": "yield",
+    "fx": {
+     "grow": 0.04,
+     "cred": -5,
+     "capture": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_abroad",
+  "rate": 0.3,
+  "when": [
+   [
+    "year",
+    ">=",
+    2032
+   ]
+  ],
+  "options": [
+   {
+    "id": "join",
+    "fx": {
+     "budget": -20,
+     "cred": 4,
+     "xAdd": -0.05
+    }
+   },
+   {
+    "id": "alone",
+    "fx": {}
+   }
+  ]
+ },
+ {
+  "id": "r_selfreg",
+  "rate": 0.4,
+  "when": [
+   [
+    "TRU",
+    ">=",
+    35
+   ]
+  ],
+  "options": [
+   {
+    "id": "accept",
+    "fx": {
+     "xAdd": -0.05,
+     "capture": 5,
+     "staffFree": 1
+    }
+   },
+   {
+    "id": "law",
+    "fx": {
+     "opinion": -4,
+     "cred": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_school",
+  "rate": 0.4,
+  "when": [
+   [
+    "H",
+    "<=",
+    55
+   ]
+  ],
+  "options": [
+   {
+    "id": "fund",
+    "fx": {
+     "budget": -20,
+     "hBoost": 3,
+     "cred": 2
+    }
+   },
+   {
+    "id": "later",
+    "fx": {}
+   }
+  ]
+ }
+]

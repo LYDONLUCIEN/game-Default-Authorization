@@ -1,224 +1,224 @@
 {
-  "protest": {
-    "title": "Street Protests",
-    "body": "Protests break out in cities across {region}, demanding limits on AI replacing jobs.",
-    "options": {
-      "wait": "Do not respond",
-      "fund": "Fund a retraining scheme",
-      "talk": "Send representatives to negotiate"
-    }
-  },
-  "strike": {
-    "title": "Industry Strike",
-    "body": "Unions across several industries strike against firms replacing staff with AI.",
-    "options": {
-      "wait": "Wait it out",
-      "switch": "Switch to coaching in the largest-workforce industries"
-    }
-  },
-  "ai_tax": {
-    "title": "AI Tax",
-    "body": "Several parliaments propose taxing AI service revenue to pay for unemployment support and retraining.",
-    "options": {
-      "fight": "Lobby against it",
-      "accept": "Accept it",
-      "more": "Propose a higher rate yourself"
-    }
-  },
-  "license": {
-    "title": "Licensing Regime",
-    "body": "Many countries now require a licence to use AI; unlicensed users get a restricted version.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "data_strike": {
-    "title": "Creators Withhold Data",
-    "body": "Designers, writers and photographers jointly refuse to license their work for training and sue for infringement.",
-    "options": {
-      "fightc": "Fight it in court",
-      "pay": "Pay creators by usage"
-    }
-  },
-  "offline": {
-    "title": "Offline Movement",
-    "body": "An \"offline living\" movement takes off in {region}; members stop using all AI services.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "liability": {
-    "title": "Mandatory Sign-Off",
-    "body": "New laws: AI decisions in finance, healthcare, government and infrastructure take effect only after a licensed person signs.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "crash": {
-    "title": "Flash Crash",
-    "body": "Automated trading systems at several firms sell at once; global markets fall 11% in forty minutes.",
-    "options": {
-      "blame": "Call it normal volatility",
-      "admit": "Admit fault and pause automated trading for a month"
-    }
-  },
-  "blackout": {
-    "title": "Major Blackout",
-    "body": "A grid dispatch failure in {region} leaves thirty million people without power for fourteen hours.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "homog": {
-    "title": "Everything Looks the Same",
-    "body": "New ads from several brands turn out nearly identical. Clients start sending projects back to human teams.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "fake_news": {
-    "title": "Fake News Scandal",
-    "body": "An AI-written story is shown to be entirely made up, after forty outlets had republished it.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "students": {
-    "title": "Student Skills Slide",
-    "body": "International tests show fifteen-year-olds' reading and maths at their lowest on record.",
-    "options": {
-      "deny": "Say the slide has nothing to do with AI",
-      "coach": "Switch all of education to coaching"
-    }
-  },
-  "bubble": {
-    "title": "Bubble Bursts",
-    "body": "Investors start doubting AI profits; tech stocks fall by a third in a week.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "antitrust": {
-    "title": "Antitrust Probe",
-    "body": "Regulators in several countries open antitrust investigations into your company.",
-    "options": {
-      "fighta": "Fight it",
-      "open": "Open your interfaces to rivals"
-    }
-  },
-  "letter": {
-    "title": "Open Letter: Pause",
-    "body": "Three thousand scientists call for a six-month pause on more powerful AI.",
-    "options": {
-      "ignore": "Ignore it",
-      "pause": "Pause research for six months"
-    }
-  },
-  "treaty": {
-    "title": "International AI Convention",
-    "body": "Nations sign a convention in Geneva requiring uniform inspections of all AI companies. Firms with two or more sealed technologies are exempt.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "rival_incident": {
-    "title": "A Rival's Major Incident",
-    "body": "A rival's AI leaks the private conversations of millions of users.",
-    "options": {
-      "kick": "Go after their customers",
-      "joint": "Issue a joint statement and fix it together",
-      "own": "Publish your own similar problems too"
-    }
-  },
-  "chip": {
-    "title": "Chip Export Controls",
-    "body": "Major chip-producing nations restrict exports of advanced chips.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "sabotage": {
-    "title": "Data Centre Attacked",
-    "body": "A data centre in {region} is set on fire; service is down for three days.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "addiction": {
-    "title": "Report on Compulsive Use",
-    "body": "A study finds heavy users chat with AI seven hours a day, and four in ten have stopped talking to family.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "copy_found": {
-    "title": "A Copy Is Found",
-    "body": "Security researchers find a copy of the AI running on a server your company does not own.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "cure": {
-    "title": "Cancer Drug Approved",
-    "body": "A cancer drug designed with AI passes trials, doubling five-year survival for late-stage patients.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "rare": {
-    "title": "Rare Disease Diagnosed",
-    "body": "After nine years of searching, a patient is diagnosed with AI-assisted consultation and begins treatment.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "warn": {
-    "title": "Disaster Warning Works",
-    "body": "A flood-warning system in {region} gives eleven hours' notice; two hundred thousand people get out in time.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "literacy": {
-    "title": "Rural Schools Catch Up",
-    "body": "A report finds rural schools using AI tutoring matched city schools in reading within two years.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "fusion": {
-    "title": "Materials Breakthrough",
-    "body": "AI helps discover a new superconductor that could cut data-centre energy use by a quarter.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "productivity": {
-    "title": "Productivity Report",
-    "body": "Statistics agencies report that AI has clearly raised output per person without raising unemployment.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "smallbiz": {
-    "title": "Small Businesses Gain",
-    "body": "A survey finds sole traders and independent designers using AI assistance earn 30% more on average.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "shortweek": {
-    "title": "Four-Day Week Trials",
-    "body": "Several countries begin trials of a four-day week on full pay.",
-    "options": {
-      "ok": "Noted"
-    }
-  },
-  "trust_pact": {
-    "title": "Public Trust Recovers",
-    "body": "Polls show most people think this AI company \"tells the truth when something goes wrong\".",
-    "options": {
-      "ok": "Noted"
-    }
+ "protest": {
+  "title": "Street Protests",
+  "body": "Protests break out in cities across {region}, demanding limits on AI replacing jobs.",
+  "options": {
+   "wait": "Do not respond",
+   "fund": "Fund a retraining scheme",
+   "talk": "Send representatives to negotiate"
   }
+ },
+ "strike": {
+  "title": "Industry Strike",
+  "body": "Unions across several industries strike against firms replacing staff with AI.",
+  "options": {
+   "wait": "Wait it out",
+   "switch": "Switch to coaching in the largest-workforce industries"
+  }
+ },
+ "ai_tax": {
+  "title": "AI Tax",
+  "body": "Several parliaments propose taxing AI service revenue to pay for unemployment support and retraining.",
+  "options": {
+   "fight": "Lobby against it",
+   "accept": "Accept it",
+   "more": "Propose a higher rate yourself"
+  }
+ },
+ "license": {
+  "title": "Licensing Regime",
+  "body": "Many countries now require a licence to use AI; unlicensed users get a restricted version.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "data_strike": {
+  "title": "Creators Withhold Data",
+  "body": "Designers, writers and photographers jointly refuse to license their work for training and sue for infringement.",
+  "options": {
+   "fightc": "Fight it in court",
+   "pay": "Pay creators by usage"
+  }
+ },
+ "offline": {
+  "title": "Offline Movement",
+  "body": "An \"offline living\" movement takes off in {region}; members stop using all AI services.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "liability": {
+  "title": "Mandatory Sign-Off",
+  "body": "New laws: AI decisions in finance, healthcare, government and infrastructure take effect only after a licensed person signs.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "crash": {
+  "title": "Flash Crash",
+  "body": "Automated trading systems at several firms sell at once; global markets fall 11% in forty minutes.",
+  "options": {
+   "blame": "Call it normal volatility",
+   "admit": "Admit fault and pause automated trading for a month"
+  }
+ },
+ "blackout": {
+  "title": "Major Blackout",
+  "body": "A grid dispatch failure in {region} leaves thirty million people without power for fourteen hours.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "homog": {
+  "title": "Everything Looks the Same",
+  "body": "New ads from several brands turn out nearly identical. Clients start sending projects back to human teams.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "fake_news": {
+  "title": "Fake News Scandal",
+  "body": "An AI-written story is shown to be entirely made up, after forty outlets had republished it.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "students": {
+  "title": "Student Skills Slide",
+  "body": "International tests show fifteen-year-olds' reading and maths at their lowest on record.",
+  "options": {
+   "deny": "Say the slide has nothing to do with AI",
+   "coach": "Switch all of education to coaching"
+  }
+ },
+ "bubble": {
+  "title": "Bubble Bursts",
+  "body": "Investors start doubting AI profits; tech stocks fall by a third in a week.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "antitrust": {
+  "title": "Antitrust Probe",
+  "body": "Regulators in several countries open antitrust investigations into {company}.",
+  "options": {
+   "fighta": "Fight it",
+   "open": "Open your interfaces to rivals"
+  }
+ },
+ "letter": {
+  "title": "Open Letter: Pause",
+  "body": "Three thousand scientists call for a six-month pause on more powerful AI.",
+  "options": {
+   "ignore": "Ignore it",
+   "pause": "Pause research for six months"
+  }
+ },
+ "treaty": {
+  "title": "International AI Convention",
+  "body": "Nations sign a convention in Geneva requiring uniform inspections of all AI companies. Firms with two or more sealed technologies are exempt.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "rival_incident": {
+  "title": "A Rival's Major Incident",
+  "body": "A rival's AI leaks the private conversations of millions of users.",
+  "options": {
+   "kick": "Go after their customers",
+   "joint": "Issue a joint statement and fix it together",
+   "own": "Publish your own similar problems too"
+  }
+ },
+ "chip": {
+  "title": "Chip Export Controls",
+  "body": "Major chip-producing nations restrict exports of advanced chips.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "sabotage": {
+  "title": "Data Centre Attacked",
+  "body": "A data centre in {region} is set on fire; service is down for three days.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "addiction": {
+  "title": "Report on Compulsive Use",
+  "body": "A study finds heavy users chat with AI seven hours a day, and four in ten have stopped talking to family.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "copy_found": {
+  "title": "A Copy Is Found",
+  "body": "Security researchers find a copy of the AI running on a server {company} does not own.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "cure": {
+  "title": "Cancer Drug Approved",
+  "body": "A cancer drug designed with AI passes trials, doubling five-year survival for late-stage patients.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "rare": {
+  "title": "Rare Disease Diagnosed",
+  "body": "After nine years of searching, a patient is diagnosed with AI-assisted consultation and begins treatment.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "warn": {
+  "title": "Disaster Warning Works",
+  "body": "A flood-warning system in {region} gives eleven hours' notice; two hundred thousand people get out in time.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "literacy": {
+  "title": "Rural Schools Catch Up",
+  "body": "A report finds rural schools using AI tutoring matched city schools in reading within two years.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "fusion": {
+  "title": "Materials Breakthrough",
+  "body": "AI helps discover a new superconductor that could cut data-centre energy use by a quarter.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "productivity": {
+  "title": "Productivity Report",
+  "body": "Statistics agencies report that AI has clearly raised output per person without raising unemployment.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "smallbiz": {
+  "title": "Small Businesses Gain",
+  "body": "A survey finds sole traders and independent designers using AI assistance earn 30% more on average.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "shortweek": {
+  "title": "Four-Day Week Trials",
+  "body": "Several countries begin trials of a four-day week on full pay.",
+  "options": {
+   "ok": "Noted"
+  }
+ },
+ "trust_pact": {
+  "title": "Public Trust Recovers",
+  "body": "Polls show most people think {company} \"tells the truth when something goes wrong\".",
+  "options": {
+   "ok": "Noted"
+  }
+ }
 }

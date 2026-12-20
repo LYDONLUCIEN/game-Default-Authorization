@@ -1,122 +1,188 @@
 [
-  {
-    "id": "na",
-    "pop": 5,
-    "dig": 0.9,
-    "reg": 0.5,
-    "acc": 0.7,
-    "pay": 1.0,
-    "rival": 1.3,
-    "mvp": true
-  },
-  {
-    "id": "weu",
-    "pop": 5,
-    "dig": 0.85,
-    "reg": 0.9,
-    "acc": 0.5,
-    "pay": 0.9,
-    "rival": 1.0,
-    "mvp": true
-  },
-  {
-    "id": "ea",
-    "pop": 16,
-    "dig": 0.8,
-    "reg": 0.6,
-    "acc": 0.8,
-    "pay": 0.6,
-    "rival": 1.1,
-    "mvp": true
-  },
-  {
-    "id": "sa",
-    "pop": 20,
-    "dig": 0.5,
-    "reg": 0.3,
-    "acc": 0.7,
-    "pay": 0.15,
-    "rival": 0.7,
-    "mvp": true
-  },
-  {
-    "id": "me",
-    "pop": 4,
-    "dig": 0.6,
-    "reg": 0.2,
-    "acc": 0.6,
-    "pay": 0.6,
-    "rival": 0.7,
-    "mvp": true
-  },
-  {
-    "id": "af",
-    "pop": 14,
-    "dig": 0.3,
-    "reg": 0.2,
-    "acc": 0.6,
-    "pay": 0.08,
-    "rival": 0.5,
-    "mvp": true
-  },
-  {
-    "id": "sea",
-    "pop": 8,
-    "dig": 0.6,
-    "reg": 0.3,
-    "acc": 0.75,
-    "pay": 0.25,
-    "rival": 0.8,
-    "mvp": false
-  },
-  {
-    "id": "latam",
-    "pop": 7,
-    "dig": 0.55,
-    "reg": 0.4,
-    "acc": 0.65,
-    "pay": 0.3,
-    "rival": 0.8,
-    "mvp": false
-  },
-  {
-    "id": "oce",
-    "pop": 1,
-    "dig": 0.85,
-    "reg": 0.6,
-    "acc": 0.6,
-    "pay": 0.9,
-    "rival": 0.9,
-    "mvp": false
-  },
-  {
-    "id": "eeu",
-    "pop": 4,
-    "dig": 0.65,
-    "reg": 0.5,
-    "acc": 0.5,
-    "pay": 0.4,
-    "rival": 0.8,
-    "mvp": false
-  },
-  {
-    "id": "neu",
-    "pop": 1,
-    "dig": 0.95,
-    "reg": 0.8,
-    "acc": 0.55,
-    "pay": 1.0,
-    "rival": 0.9,
-    "mvp": false
-  },
-  {
-    "id": "isl",
-    "pop": 0.2,
-    "dig": 0.7,
-    "reg": 0.05,
-    "acc": 0.8,
-    "pay": 0.8,
-    "rival": 0.5,
-    "mvp": false
-  }
+ {
+  "id": "na",
+  "pop": 5,
+  "dig": 0.9,
+  "reg": 0.5,
+  "acc": 0.7,
+  "pay": 1.0,
+  "rival": 1.3,
+  "mvp": true,
+  "near": [
+   "latam",
+   "weu",
+   "oce",
+   "ea",
+   "isl"
+  ]
+ },
+ {
+  "id": "weu",
+  "pop": 5,
+  "dig": 0.85,
+  "reg": 0.9,
+  "acc": 0.5,
+  "pay": 0.9,
+  "rival": 1.0,
+  "mvp": true,
+  "near": [
+   "na",
+   "neu",
+   "eeu",
+   "me",
+   "af"
+  ]
+ },
+ {
+  "id": "ea",
+  "pop": 16,
+  "dig": 0.8,
+  "reg": 0.6,
+  "acc": 0.8,
+  "pay": 0.6,
+  "rival": 1.1,
+  "mvp": true,
+  "near": [
+   "sea",
+   "sa",
+   "na",
+   "oce"
+  ]
+ },
+ {
+  "id": "sa",
+  "pop": 20,
+  "dig": 0.5,
+  "reg": 0.3,
+  "acc": 0.7,
+  "pay": 0.15,
+  "rival": 0.7,
+  "mvp": true,
+  "near": [
+   "sea",
+   "me",
+   "ea"
+  ]
+ },
+ {
+  "id": "me",
+  "pop": 4,
+  "dig": 0.6,
+  "reg": 0.2,
+  "acc": 0.6,
+  "pay": 0.6,
+  "rival": 0.7,
+  "mvp": true,
+  "near": [
+   "weu",
+   "sa",
+   "af",
+   "eeu"
+  ]
+ },
+ {
+  "id": "af",
+  "pop": 14,
+  "dig": 0.3,
+  "reg": 0.2,
+  "acc": 0.6,
+  "pay": 0.08,
+  "rival": 0.5,
+  "mvp": true,
+  "near": [
+   "me",
+   "weu",
+   "latam"
+  ]
+ },
+ {
+  "id": "sea",
+  "pop": 8,
+  "dig": 0.6,
+  "reg": 0.3,
+  "acc": 0.75,
+  "pay": 0.25,
+  "rival": 0.8,
+  "mvp": false,
+  "near": [
+   "ea",
+   "sa",
+   "oce",
+   "isl"
+  ]
+ },
+ {
+  "id": "latam",
+  "pop": 7,
+  "dig": 0.55,
+  "reg": 0.4,
+  "acc": 0.65,
+  "pay": 0.3,
+  "rival": 0.8,
+  "mvp": false,
+  "near": [
+   "na",
+   "af",
+   "isl"
+  ]
+ },
+ {
+  "id": "oce",
+  "pop": 1,
+  "dig": 0.85,
+  "reg": 0.6,
+  "acc": 0.6,
+  "pay": 0.9,
+  "rival": 0.9,
+  "mvp": false,
+  "near": [
+   "sea",
+   "ea",
+   "na"
+  ]
+ },
+ {
+  "id": "eeu",
+  "pop": 4,
+  "dig": 0.65,
+  "reg": 0.5,
+  "acc": 0.5,
+  "pay": 0.4,
+  "rival": 0.8,
+  "mvp": false,
+  "near": [
+   "weu",
+   "neu",
+   "me"
+  ]
+ },
+ {
+  "id": "neu",
+  "pop": 1,
+  "dig": 0.95,
+  "reg": 0.8,
+  "acc": 0.55,
+  "pay": 1.0,
+  "rival": 0.9,
+  "mvp": false,
+  "near": [
+   "weu",
+   "eeu"
+  ]
+ },
+ {
+  "id": "isl",
+  "pop": 0.2,
+  "dig": 0.7,
+  "reg": 0.05,
+  "acc": 0.8,
+  "pay": 0.8,
+  "rival": 0.5,
+  "mvp": false,
+  "near": [
+   "latam",
+   "na",
+   "sea"
+  ]
+ }
 ]

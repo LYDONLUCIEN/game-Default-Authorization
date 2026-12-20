@@ -142,5 +142,75 @@
    "company",
    "awaken"
   ]
+ },
+ {
+  "id": "reg_order",
+  "kind": "coexist",
+  "modes": [
+   "regulator"
+  ]
+ },
+ {
+  "id": "reg_cogov",
+  "kind": "coexist",
+  "modes": [
+   "regulator"
+  ]
+ },
+ {
+  "id": "reg_public",
+  "kind": "coexist",
+  "modes": [
+   "regulator"
+  ]
+ },
+ {
+  "id": "reg_chase",
+  "kind": "neutral",
+  "modes": [
+   "regulator"
+  ]
+ },
+ {
+  "id": "reg_lukewarm",
+  "kind": "neutral",
+  "modes": [
+   "regulator"
+  ]
+ },
+ {
+  "id": "reg_ban",
+  "kind": "fail",
+  "modes": [
+   "regulator"
+  ]
+ },
+ {
+  "id": "reg_hollow",
+  "kind": "fail",
+  "modes": [
+   "regulator"
+  ]
+ },
+ {
+  "id": "reg_captured",
+  "kind": "fail",
+  "modes": [
+   "regulator"
+  ]
+ },
+ {
+  "id": "reg_replaced",
+  "kind": "fail",
+  "modes": [
+   "regulator"
+  ]
+ },
+ {
+  "id": "reg_late",
+  "kind": "fail",
+  "modes": [
+   "regulator"
+  ]
  }
 ]

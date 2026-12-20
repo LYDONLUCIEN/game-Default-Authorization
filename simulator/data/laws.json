@@ -1,0 +1,260 @@
+[
+ {
+  "id": "test",
+  "branch": "safety",
+  "opinion": 8,
+  "budget": 10,
+  "staff": 1,
+  "effects": {
+   "xMul": 0.85,
+   "grow": 0.96
+  },
+  "req": []
+ },
+ {
+  "id": "redteam",
+  "branch": "safety",
+  "opinion": 12,
+  "budget": 20,
+  "staff": 2,
+  "effects": {
+   "xMul": 0.8,
+   "grow": 0.95
+  },
+  "req": [
+   "test"
+  ]
+ },
+ {
+  "id": "halt",
+  "branch": "safety",
+  "opinion": 20,
+  "budget": 30,
+  "staff": 2,
+  "effects": {
+   "xMul": 0.85,
+   "kPause": 1,
+   "grow": 0.97
+  },
+  "req": [
+   "redteam"
+  ]
+ },
+ {
+  "id": "cap",
+  "branch": "safety",
+  "opinion": 35,
+  "budget": 40,
+  "staff": 3,
+  "effects": {
+   "xMul": 0.6,
+   "grow": 0.7
+  },
+  "req": [
+   "halt"
+  ]
+ },
+ {
+  "id": "consent",
+  "branch": "privacy",
+  "opinion": 8,
+  "budget": 5,
+  "staff": 1,
+  "effects": {
+   "dataMul": 0.85,
+   "cred": 3
+  },
+  "req": []
+ },
+ {
+  "id": "notrain",
+  "branch": "privacy",
+  "opinion": 15,
+  "budget": 10,
+  "staff": 1,
+  "effects": {
+   "dataMul": 0.7,
+   "grow": 0.97,
+   "cred": 3
+  },
+  "req": [
+   "consent"
+  ]
+ },
+ {
+  "id": "report",
+  "branch": "open",
+  "opinion": 10,
+  "budget": 10,
+  "staff": 1,
+  "effects": {
+   "noHide": 1
+  },
+  "req": []
+ },
+ {
+  "id": "whistle",
+  "branch": "open",
+  "opinion": 12,
+  "budget": 10,
+  "staff": 1,
+  "effects": {
+   "expose": 2,
+   "capture": -0.3
+  },
+  "req": [
+   "report"
+  ]
+ },
+ {
+  "id": "liability",
+  "branch": "open",
+  "opinion": 22,
+  "budget": 15,
+  "staff": 2,
+  "effects": {
+   "xMul": 0.9,
+   "capture": -0.4,
+   "grow": 0.97
+  },
+  "req": [
+   "whistle"
+  ]
+ },
+ {
+  "id": "retrain",
+  "branch": "labor",
+  "opinion": 8,
+  "budget": 0,
+  "staff": 1,
+  "effects": {
+   "uRelief": 6,
+   "upkeep": 3
+  },
+  "req": []
+ },
+ {
+  "id": "tax",
+  "branch": "labor",
+  "opinion": 18,
+  "budget": 0,
+  "staff": 1,
+  "effects": {
+   "tax": 0.1,
+   "grow": 0.94
+  },
+  "req": [
+   "retrain"
+  ]
+ },
+ {
+  "id": "share",
+  "branch": "labor",
+  "opinion": 25,
+  "budget": 0,
+  "staff": 2,
+  "effects": {
+   "share": 12,
+   "upkeep": 4,
+   "grow": 0.96
+  },
+  "req": [
+   "tax"
+  ]
+ },
+ {
+  "id": "literacy",
+  "branch": "edu",
+  "opinion": 6,
+  "budget": 10,
+  "staff": 1,
+  "effects": {
+   "hMul": 0.85,
+   "upkeep": 1
+  },
+  "req": []
+ },
+ {
+  "id": "exam",
+  "branch": "edu",
+  "opinion": 14,
+  "budget": 15,
+  "staff": 2,
+  "effects": {
+   "hMul": 0.7,
+   "hGain": 1.5,
+   "grow": 0.97
+  },
+  "req": [
+   "literacy"
+  ]
+ },
+ {
+  "id": "merger",
+  "branch": "market",
+  "opinion": 12,
+  "budget": 10,
+  "staff": 2,
+  "effects": {
+   "noMerge": 1
+  },
+  "req": []
+ },
+ {
+  "id": "interop",
+  "branch": "market",
+  "opinion": 18,
+  "budget": 15,
+  "staff": 2,
+  "effects": {
+   "rivalAttr": 1.15,
+   "capture": -0.2
+  },
+  "req": [
+   "merger"
+  ]
+ },
+ {
+  "id": "compute",
+  "branch": "public",
+  "opinion": 10,
+  "budget": 40,
+  "staff": 0,
+  "effects": {
+   "staff": 3,
+   "upkeep": 3
+  },
+  "req": []
+ },
+ {
+  "id": "model",
+  "branch": "public",
+  "opinion": 22,
+  "budget": 60,
+  "staff": 2,
+  "effects": {
+   "benefit": 0.25,
+   "share": 8,
+   "upkeep": 5
+  },
+  "req": [
+   "compute"
+  ]
+ },
+ {
+  "id": "treaty",
+  "branch": "public",
+  "opinion": 30,
+  "budget": 30,
+  "staff": 3,
+  "effects": {
+   "cred": 6,
+   "xMul": 0.9,
+   "capture": -0.3
+  },
+  "req": [
+   "model",
+   "liability"
+  ]
+ }
+]
