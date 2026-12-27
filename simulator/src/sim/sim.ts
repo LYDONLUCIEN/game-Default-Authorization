@@ -6,7 +6,8 @@ export type Policy = {
   random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean; route?: string; think?: 'ai' | 'human'; duty?: 'ai' | 'human'; share?: boolean;
 };
 // 难度：只覆盖 balance 里的参数，事件内容和结局条件不变
-export function withMode(c: Content, mode: string): Content { return { ...c, balance: { ...c.balance, mode } }; }
+// 三问规则（balance.v6）只用于公司模式；觉醒模式沿用旧规则
+export function withMode(c: Content, mode: string): Content { return { ...c, balance: { ...c.balance, mode, ...(mode === 'awaken' ? { v6: undefined } : {}) } }; }
 export function withDifficulty(c: Content, id: string): Content { const o = c.difficulty?.[id] ?? {}; return { ...c, balance: { ...c.balance, ...o, end: { ...c.balance.end, ...(o.end ?? {}) } } }; }
 export type State = any;
 
