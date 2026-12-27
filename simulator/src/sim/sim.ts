@@ -294,8 +294,8 @@ export function step(c: Content, s: State, p: Policy) {
     if (!s.think && (s.tech.selfimp || (p.think === 'ai' && s.int >= v.thr))) { s.think = 'ai'; log(s, 'stance', '谁来思考：AI 自我演进'); }
     if (!s.duty && p.duty === 'ai' && s.ctlMax >= v.thr) { s.duty = 'ai'; log(s, 'stance', '谁来负责：放权给 AI'); }
     if (p.share !== undefined && s.spr >= v.thr) { if (!s.shareOn) { s.shareOn = true; log(s, 'stance', p.share ? '成果归谁：共享' : '成果归谁：独占'); } s.SHARE += ((p.share ? v.shareHi : v.shareLo) - s.SHARE) * v.shareSpeed; }
-    s.ERR = clamp((s.ERR ?? 0) + (s.duty === 'ai' ? v.errK * (s.D / 50) * (v.errBase + gap) : -v.errDown) / 365, 0, 100);
     if (s.ERR >= 100) { s.money -= v.crashCost * (s.lastRev ?? 0); addW(s, v.crashW); s.TRU = Math.max(0, s.TRU - v.crashTru); s.ERR = v.crashTo; s.crashes = (s.crashes ?? 0) + 1; log(s, 'crash', '错误累积爆发：系统崩溃'); }
+    s.ERR = clamp((s.ERR ?? 0) + (s.duty === 'ai' ? v.errK * (s.D / 50) * (v.errBase + gap) : -v.errDown) / 365, 0, 100);
     s.AUTH = clamp((s.AUTH ?? 0) + (v.authGap * Math.max(0, gap - v.authFree) + v.authEva * s.eva / 100 + v.authHidden * s.hidden.length - v.authDown * s.ctl / 100) / 365, 0, 100);   } s.W = Math.max(0, s.W - (s.W * b.wDecay) / 365);
   if (!s.unstoppable) {
     if (s.W > b.kFloor) { if (TT(c, s) < b.kTrustStop) s.K += (b.kRate * (s.W - b.kFloor) * m.kNat) / 365; } else s.K -= b.kDecay / 365;
