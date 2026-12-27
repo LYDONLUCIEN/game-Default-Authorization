@@ -506,7 +506,7 @@ export function routeStatus(c: Content, s: State) {
 export function triState(c: Content, s: State) { const v = c.balance.v6; const f = (a: number, d: number, t: number) => (a < v.thr ? 0 : d >= t ? 2 : 1);
   return { int: f(s.int, 100 - s.H, v.dmgH), spr: f(s.spr, s.U, v.dmgU), ctl: f(s.ctlMax ?? s.ctl ?? 0, s.ERR ?? 0, v.dmgE), loss: 100 - s.H, U: s.U, ERR: s.ERR ?? 0 }; }
 export function triEnding(c: Content, s: State) { const t = triState(c, s); const I = t.int === 2, C = t.ctl === 2;
-  if (t.int === 1 && t.spr === 1 && t.ctl === 1) return 'ending_humane';
+  const v = c.balance.v6; const hf = v.humFrac ?? 1; if (t.int === 1 && t.spr === 1 && t.ctl === 1 && t.loss < v.dmgH * hf && t.U < v.dmgU * hf && t.ERR < v.dmgE * hf) return 'ending_humane';
   if (t.spr === 0) return I ? (C ? 'ending_skynet' : 'ending_dependent') : C ? 'ending_walled' : 'ending_ebb';
   if (t.spr === 1) return I ? (C ? 'ending_kept' : 'ending_signutopia') : C ? 'ending_neighbor' : 'ending_freed';
   return I ? (C ? 'ending_silicon' : 'ending_scapegoat') : C ? 'ending_apart' : 'ending_privilege'; }
