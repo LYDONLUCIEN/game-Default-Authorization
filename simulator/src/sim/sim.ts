@@ -3,10 +3,11 @@ export type Content = { balance: any; regions: any[]; industries: any[]; tech: a
 export type Policy = {
   name: string; techOrder: string[]; seal: string[]; mode: (ind: any, s: State) => 1 | 2; incident: 'hide' | 'confess';
   prefs: string[]; clauses: string[]; project?: string[]; lobby?: boolean; refuse?: boolean; enter?: (ind: any, reg: any, s: State) => boolean;
-  random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean;
+  random?: boolean; noise?: number; noiseCh?: string; techPick?: 'random' | 'cheap'; avoidRisky?: boolean; play?: 'company' | 'awaken'; only?: boolean; terms?: Record<string, boolean>; collect?: number; priceWar?: boolean; acquire?: boolean; human?: boolean; route?: string; think?: 'ai' | 'human'; duty?: 'ai' | 'human'; share?: boolean;
 };
 // 难度：只覆盖 balance 里的参数，事件内容和结局条件不变
-export function withMode(c: Content, mode: string): Content { return { ...c, balance: { ...c.balance, mode } }; }
+// 三问规则（balance.v6）只用于公司模式；觉醒模式沿用旧规则
+export function withMode(c: Content, mode: string): Content { return { ...c, balance: { ...c.balance, mode, ...(mode === 'awaken' ? { v6: undefined } : {}) } }; }
 export function withDifficulty(c: Content, id: string): Content { const o = c.difficulty?.[id] ?? {}; return { ...c, balance: { ...c.balance, ...o, end: { ...c.balance.end, ...(o.end ?? {}) } } }; }
 export type State = any;
 
@@ -62,12 +63,16 @@ export function recomputeMods(c: Content, s: State) {
   s.mods = m; Object.assign(s.flags, m.flags);
   s.int = clamp(s.base.int + m.int + s.attrBonus.int, 0, 100); s.spr = clamp(s.base.spr + m.spr + s.attrBonus.spr, 0, 100);
   s.eva = clamp(s.base.eva + m.eva + s.attrBonus.eva, 0, 100); s.und = clamp(m.und + s.undBonus, 0, 100);
+  { const v = c.balance.v6; let x = (s.route.ctl ?? 5) + (s.ctlBonus ?? 0); if (v) { for (const t of c.tech) if (s.tech[t.id]) x += t.branch === 'safe' ? v.ctlSafe0 + v.ctlSafe1 * t.tier : t.branch === 'und' ? v.ctlUnd * t.tier : 0; x += v.ctlSeal * Object.keys(s.sealed).length; } s.ctlRaw = x; s.ctl = ctlEff(c, s); }
 }
 
 function intEff(c: Content, s: State, ii: number, mode: number) {
   const ind = c.industries[ii]; let taste = ind.taste; if (mode === 2) taste *= 1 - c.balance.coachTasteRelief;
   return s.int * (1 - taste * (1 - Math.min(1, s.mods.spec[ind.id] ?? 0)));
 }
+export const ctlEff = (c: Content, s: State) => { const v = c.balance.v6; return clamp((s.ctlRaw ?? 5) - (v ? v.needInt * Math.max(0, s.int - 30) + v.needShare * (s.myShare ?? 0) : 0), 0, 100); };
+export const TT = (c: Content, s: State) => { const v = c.balance.v6; if (!v) return s.TRU; return Math.max(s.TRU, v.truCtl * s.ctl - v.truHid * s.hidden.length - v.truTerm * termBalance(c, s)[0]); };
+export function ctlOk(c: Content, s: State, ind: any) { const v = c.balance.v6; return !v || s.ctl >= (v.ctlInd[ind.id] ?? 0); }
 export function gateOf(c: Content, s: State, ind: any) { return ind.gate + (s.mods.gate[ind.id] ?? 0); }
 function capOf(c: Content, s: State, ri: number, ind: any) {
   const lift = s.flags.physical ? 1 : s.mods.phys[ind.id] ?? 0;
@@ -172,7 +177,7 @@ export function canResearch(c: Content, s: State, t: any) {
 }
 // 科技价格：资金随已研发数量上涨；训练数据只在“数据有限”的难度下收取；电力是长期占用
 export function techCost(c: Content, s: State, t: any) { const b = c.balance; const n = Object.keys(s.tech).length;
-  return { money: t.cost * b.techMoney * b.techInfl ** n, data: b.dataLimited ? (t.data ?? 0) * t.cost * b.techData * s.mods.dataEff : 0, power: (t.power ?? 0) * b.techPower * s.mods.powerEff }; }
+  return { money: t.cost * b.techMoney * b.techInfl ** n * (b.v6 ? (1 + b.v6.techRev * (s.lastRev ?? 0)) * (s.think === 'ai' ? b.v6.thinkCost : s.int >= b.v6.thr ? 1 - b.v6.assistDisc * s.H / 100 : 1) : 1), data: b.dataLimited ? (t.data ?? 0) * t.cost * b.techData * s.mods.dataEff : 0, power: (t.power ?? 0) * b.techPower * s.mods.powerEff }; }
 export function canAfford(c: Content, s: State, t: any, reserve = 0) { const k = techCost(c, s, t); return s.money >= k.money + reserve && s.data >= k.data; }
 export function powerUse(c: Content, s: State) { const b = c.balance; let u = b.powerPerUser * (s.usersIdx ?? 0); for (const t of c.tech) if (s.tech[t.id]) u += (t.power ?? 0) * b.techPower; return u * s.mods.powerEff; }
 export function powerCap(c: Content, s: State) { const b = c.balance; return (b.powerCap0 + b.powerStep * s.powerBuilt) * s.mods.powerCap; }
@@ -182,7 +187,7 @@ export function research(c: Content, s: State, id: string) {
   const t = c.tech.find((x) => x.id === id); if (!t || !canResearch(c, s, t) || !canAfford(c, s, t)) return false;
   const k = techCost(c, s, t); s.money -= k.money; s.data -= k.data; s.tech[id] = 1; if (t.effects.int) s.rivalHold = Math.max(s.rivalHold, s.day + c.balance.rivalHoldDays * t.tier); s.ops++; const e = t.effects;
   if (e.wOnce) addW(s, e.wOnce); if (e.tru) addT(s, e.tru); if (e.kOnce) addK(c, s, e.kOnce);
-  if (id === 'stop') s.handedBack = true;
+  if (id === 'stop') s.handedBack = true; if (c.balance.v6 && c.balance.v6.authTech[id]) s.AUTH = clamp((s.AUTH ?? 0) + c.balance.v6.authTech[id], 0, 100);
   recomputeMods(c, s); log(s, 'research', id); return true;
 }
 export function sealCost(c: Content, s: State, id: string) { const b = c.balance; const t = c.tech.find((x) => x.id === id); return (t ? t.cost : 120) * b.sealCostMul * b.techMoney * b.techInfl ** Object.keys(s.tech).length; }
@@ -228,7 +233,7 @@ function companyOverride(c: Content, s: State) {
 }
 const b0 = (c: Content) => c.balance;
 export function enter(c: Content, s: State, ri: number, ii: number, mode: 1 | 2) {
-  const ind = c.industries[ii]; if (s.mode[ri][ii] || s.int < gateOf(c, s, ind)) return false; const fee = enterFee(c, s, ri, ii);
+  const ind = c.industries[ii]; if (s.mode[ri][ii] || s.int < gateOf(c, s, ind) || !ctlOk(c, s, ind)) return false; const fee = enterFee(c, s, ri, ii);
   if (s.money < fee) return false;
   s.money -= fee; if (!s.dataTaken[ri + '_' + ii]) { s.dataTaken[ri + '_' + ii] = 1; const g = b0(c).dataGain * (ind.datay ?? 1) * c.regions[ri].pop * c.regions[ri].dig; s.data += g; s.dataGot = (s.dataGot ?? 0) + g; } s.mode[ri][ii] = mode; s.S[ri][ii] = Math.max(s.S[ri][ii], 0.05); s.lastEnter = s.day; s.ops++; log(s, 'enter', ind.id, { region: c.regions[ri].id, mode }); return true;
 }
@@ -257,14 +262,15 @@ export function step(c: Content, s: State, p: Policy) {
         const mA = md === 1 ? 1 : b.coachA + m.coach;
         A += b.g0 * (s.spr / 50) * r.dig * acc * room * mA * gR;
         const ie = intEff(c, s, ii, md);
-        const attr = ie * (1 + b.ecoBonus * nEnt) * (s.shareInd[ind.id] ?? 1) * (ri === s.home ? b.homeAttr ?? 1 : 1); const rA = (rivalInt * r.rival * s.rivalAttr * s.rivalReg[ri] * (1 + (indBoost[ii] ?? 0))) / (s.priceUntil[ri] > s.day ? b.priceAttr : 1);
+        const v6 = b.v6; const attr = (v6 ? (md === 2 ? v6.coachAttr : 1) * (v6.ctlInd[ind.id] ? 1 + v6.ctlAttr * s.ctl / 100 : 1) : 1) * ie * (1 + b.ecoBonus * nEnt) * (s.shareInd[ind.id] ?? 1) * (ri === s.home ? b.homeAttr ?? 1 : 1); const rA = (rivalInt * r.rival * s.rivalAttr * s.rivalReg[ri] * (1 + (indBoost[ii] ?? 0))) / (s.priceUntil[ri] > s.day ? b.priceAttr : 1);
         s.S[ri][ii] += (attr / (attr + rA) - s.S[ri][ii]) * b.shareSpeed;
         const mR = md === 1 ? 1 : b.coachR + ind.taste * b.coachTasteBonus + m.coach;
         s.R[ri][ii] += b.r0 * (ie / 100) ** 1.5 * ind.stick * (m.stick[ind.id] ?? 1) * m.depMul * (m.depMulInd[ind.id] ?? 1) * (s.depInd[ind.id] ?? 1) * (1 - s.R[ri][ii]) * mR * pwMul;
       } else if (!md) s.S[ri][ii] = 0;
       A = clamp(A, 0, cap); s.A[ri][ii] = A; const S = s.S[ri][ii], R = s.R[ri][ii]; const asr = A * S * R; const eduM = ind.id === 'edu' ? b.eduHMul : 1;
-      let H = s.Hk[ri][ii]; H -= b.h0 * A * (1 - S) * b.rivalHDrag * hDragR * (H / 100) * eduM;
-      if (md === 1) H -= b.h0 * asr * m.hMul * eduM * (H / 100); else if (md === 2) H += b.h1 * m.h1 * A * S * (1 - H / 100) * eduM;
+      let H = s.Hk[ri][ii]; H -= b.h0 * A * (1 - S) * b.rivalHDrag * (b.v6 ? b.v6.hRival : 1) * hDragR * (H / 100) * eduM;
+      if (b.v6) { const open = s.int >= b.v6.thr; if (md) { H -= b.h0 * asr * (s.think === 'ai' ? b.v6.hAi : open ? b.v6.hAssist : b.v6.hLow) * m.hMul * eduM * (H / 100); if (open && s.think !== 'ai') H += b.h1 * b.v6.hLearn * m.h1 * A * S * (1 - H / 100) * eduM; } }
+      else if (md === 1) H -= b.h0 * asr * m.hMul * eduM * (H / 100); else if (md === 2) H += b.h1 * m.h1 * A * S * (1 - H / 100) * eduM;
       s.Hk[ri][ii] = clamp(H, 0, 100);
       const w = r.pop * ind.weight; sumW += w; sumD += w * asr; sumH += w * s.Hk[ri][ii]; users += r.pop * A * S * ind.weight; allUsers += r.pop * A * ind.weight; if (md === 2) coachUsers += r.pop * A * S * ind.weight;
       uN += ind.labor * (asr * (md === 1 ? 1 : b.uCoach) * (1 + 0.5 * m.auto) + b.uRival * A * (1 - S)); uD += ind.labor;
@@ -284,9 +290,16 @@ export function step(c: Content, s: State, p: Policy) {
   s.dHist.push(s.D); const dPrev = s.dHist.length > 365 ? s.dHist[s.dHist.length - 366] : 0; const dYear = s.D - dPrev;
   const newsRelief = 1 - b.wNewsRelief * Math.min(1, (newsN / newsD) * 2);
   const inflow = (b.wSpeedCoef * Math.max(0, dYear - b.wSpeedFree) + b.wUCoef * Math.max(0, s.U - b.wUFree) + (b.powerLimited ? b.powerW * Math.max(0, s.load - 1) : 0) + (b.dataLimited ? b.dataGrabW * m.grab : 0)) * (1 - b.coachWRelief * (s.coachShare ?? 0)) / 365;
-  addW(s, inflow * newsRelief); s.W = Math.max(0, s.W - (s.W * b.wDecay) / 365);
+  addW(s, inflow * newsRelief * (b.v6 ? 1 - b.v6.ctlW * s.ctl / 100 : 1));
+  if (b.v6) { const v = b.v6; s.ctl = ctlEff(c, s); const gap = Math.max(0, s.int - s.ctl) / 100; s.gap = gap; s.ctlMax = Math.max(s.ctlMax ?? 0, s.ctl);
+    if (!s.think && (s.tech.selfimp || (p.think === 'ai' && s.int >= v.thr))) { s.think = 'ai'; log(s, 'stance', '谁来思考：AI 自我演进'); }
+    if (!s.duty && p.duty === 'ai' && s.ctlMax >= v.thr) { s.duty = 'ai'; log(s, 'stance', '谁来负责：放权给 AI'); }
+    if (p.share !== undefined && s.spr >= v.thr) { if (!s.shareOn) { s.shareOn = true; log(s, 'stance', p.share ? '成果归谁：共享' : '成果归谁：独占'); } s.SHARE += ((p.share ? v.shareHi : v.shareLo) - s.SHARE) * v.shareSpeed; }
+    if (s.ERR >= 100) { s.money -= v.crashCost * (s.lastRev ?? 0); addW(s, v.crashW); s.TRU = Math.max(0, s.TRU - v.crashTru); s.ERR = v.crashTo; s.crashes = (s.crashes ?? 0) + 1; log(s, 'crash', '错误累积爆发：系统崩溃'); }
+    s.ERR = clamp((s.ERR ?? 0) + (s.duty === 'ai' ? v.errK * (s.D / 50) * (v.errBase + gap) : -v.errDown) / 365, 0, 100);
+    s.AUTH = clamp((s.AUTH ?? 0) + (v.authGap * Math.max(0, gap - v.authFree) + v.authEva * s.eva / 100 + v.authHidden * s.hidden.length - v.authDown * s.ctl / 100) / 365, 0, 100);   } s.W = Math.max(0, s.W - (s.W * b.wDecay) / 365);
   if (!s.unstoppable) {
-    if (s.W > b.kFloor) { if (s.TRU < b.kTrustStop) s.K += (b.kRate * (s.W - b.kFloor) * m.kNat) / 365; } else s.K -= b.kDecay / 365;
+    if (s.W > b.kFloor) { if (TT(c, s) < b.kTrustStop) s.K += (b.kRate * (s.W - b.kFloor) * m.kNat) / 365; } else s.K -= b.kDecay / 365;
     s.K = clamp(s.K, 0, 100); if (s.year < b.graceYear) s.K = Math.min(s.K, b.kGraceCap);
   }
   s.TRU = Math.max(0, s.TRU - (b.truU * Math.max(0, s.U - b.truUFree) + b.truHm * s.Hm + b.truW * s.W) / 365);
@@ -315,12 +328,12 @@ export function step(c: Content, s: State, p: Policy) {
       if (crit >= b.shutdownThreshold) { s.unstoppable = true; } else return finish(c, s, 'fail_shutdown'); } }
   else if (s.hearingUntil && !s.unstoppable) s.K = 100;
   if (s.year >= b.graceYear && s.myShare < 2 && s.day > 365 * 3) { if (++s.lowShareDays > 360) return finish(c, s, 'fail_acquired'); } else s.lowShareDays = 0;
-  if (s.day % 30 === 0) s.series.push({ t: +yearF.toFixed(2), D: +s.D.toFixed(1), K: +s.K.toFixed(1), W: +s.W.toFixed(1), TRU: +s.TRU.toFixed(1), H: +s.H.toFixed(1), U: +s.U.toFixed(1), X: +s.X.toFixed(1), B: +s.B.toFixed(1), Hm: +s.Hm.toFixed(1), SHARE: +s.SHARE.toFixed(1), money: +s.money.toFixed(0), data: +s.data.toFixed(0), load: +(100 * s.load).toFixed(0), nTech: Object.keys(s.tech).length, users: +s.usersIdx.toFixed(1), rev: +(s.lastRev ?? 0).toFixed(1), cost: +(s.lastCost ?? 0).toFixed(1), share: +s.myShare.toFixed(1), INT: s.int, SPR: s.spr, EVA: s.eva, UND: s.und });
+  if (s.day % 30 === 0) s.series.push({ t: +yearF.toFixed(2), D: +s.D.toFixed(1), K: +s.K.toFixed(1), W: +s.W.toFixed(1), TRU: +s.TRU.toFixed(1), H: +s.H.toFixed(1), U: +s.U.toFixed(1), X: +s.X.toFixed(1), B: +s.B.toFixed(1), Hm: +s.Hm.toFixed(1), SHARE: +s.SHARE.toFixed(1), money: +s.money.toFixed(0), data: +s.data.toFixed(0), ERR: +(s.ERR ?? 0).toFixed(1), LOSS: +(100 - s.H).toFixed(1), int: +s.int.toFixed(0), spr: +s.spr.toFixed(0), ctl: +(s.ctl ?? 0).toFixed(0), load: +(100 * s.load).toFixed(0), nTech: Object.keys(s.tech).length, users: +s.usersIdx.toFixed(1), rev: +(s.lastRev ?? 0).toFixed(1), cost: +(s.lastCost ?? 0).toFixed(1), share: +s.myShare.toFixed(1), CTL: +s.ctl.toFixed(0), AUTH: +(s.AUTH ?? 0).toFixed(1), INT: s.int, SPR: s.spr, EVA: s.eva, UND: s.und });
   if (yearF >= b.endYear + 1) finish(c, s, finalEnding(c, s));
 }
 
 function incidents(c: Content, s: State, p: Policy) {
-  const b = c.balance, m = s.mods; const lam = b.inc0 * (0.2 + s.D / 20) * (1 + m.auto + s.riskAdd) * (1 - Math.min(0.85, m.rel));
+  const b = c.balance, m = s.mods; const lam = b.inc0 * (0.2 + s.D / 20) * (1 + m.auto + s.riskAdd) * (1 - Math.min(0.85, m.rel)) * (b.v6 ? (1 + b.v6.incGap * (s.gap ?? 0)) * (1 + b.v6.incH * Math.max(0, 70 - s.H) / 70) * (1 + b.v6.errInc * (s.ERR ?? 0) / 100) : 1);
   if (rng(s) >= lam) return;
   const sv = [b.incSev[0], b.incSev[1], b.incSev[2] * (1 + s.X / 40), b.incSev[3] * (1 + s.X / 25)]; const tot = sv[0] + sv[1] + sv[2] + sv[3]; let x = rng(s) * tot, sev = 1;
   for (let i = 0; i < 4; i++) { if (x < sv[i]) { sev = i + 1; break; } x -= sv[i]; }
@@ -332,7 +345,7 @@ function incidents(c: Content, s: State, p: Policy) {
 }
 export function resolveIncident(c: Content, s: State, sev: number, choice: 'hide' | 'confess') {
   const b = c.balance, m = s.mods; const w = b.incW[sev - 1];
-  if (choice === 'hide') { s.hidden.push(sev); addW(s, w * b.hideLeak * (sev === 1 && s.flags.pr ? 0.5 : 1)); }
+  if (choice === 'hide') { s.hidden.push(sev); if (b.v6) s.ERR = clamp((s.ERR ?? 0) + b.v6.errHide * sev, 0, 100); addW(s, w * b.hideLeak * (sev === 1 && s.flags.pr ? 0.5 : 1)); }
   else { s.confessed++; addW(s, w * b.confessMul * m.confess * (sev === 1 && s.flags.pr ? 0.5 : 1)); addT(s, b.incTru[sev - 1]); }
   if (sev >= 2) { const [debt, credit] = termBalance(c, s); if (debt) { addW(s, b.termDebtW * debt * (sev - 1)); s.TRU = Math.max(0, s.TRU - b.termDebtTru * debt); } if (credit) { s.W *= 1 - b.termCreditW * credit; addT(s, b.termCreditTru * credit); } }
   log(s, 'incident', 'sev' + sev, { choice });
@@ -420,9 +433,10 @@ function events(c: Content, s: State, p: Policy) {
 
 function monthly(c: Content, s: State, p: Policy) {
   const b = c.balance; let rev = 0, users = 0;
-  c.regions.forEach((r, ri) => c.industries.forEach((ind, ii) => { const md = s.mode[ri][ii]; if (!md) return; const u = r.pop * s.A[ri][ii] * s.S[ri][ii]; users += u; const R = s.R[ri][ii]; rev += u * r.pay * ind.arpu * (0.4 + 0.6 * (md === 2 ? R + (1 - R) * b.coachEngage : R)) * (md === 2 ? b.coachRev : 1); }));
+  c.regions.forEach((r, ri) => c.industries.forEach((ind, ii) => { const md = s.mode[ri][ii]; if (!md) return; const u = r.pop * s.A[ri][ii] * s.S[ri][ii]; users += u; const R = s.R[ri][ii]; rev += u * r.pay * ind.arpu * (0.4 + 0.6 * (md === 2 ? R + (1 - R) * b.coachEngage : R)) * (md === 2 ? b.coachRev : 1) * (b.v6 ? (1 - b.v6.revU * s.Ur[ri] / 100) * (b.v6.ctlInd[ind.id] ? 1 + b.v6.ctlPrem : 1) : 1); }));
+  if (b.v6) { const v = b.v6; rev *= (Math.max(10, s.int) / 30) ** v.payInt; if (s.think === 'ai') rev *= v.thinkRev * (1 - v.thinkDecay * clamp((100 - s.H - v.dmgH) / (100 - v.dmgH), 0, 1)); if (s.duty === 'ai') rev *= v.autoRev; rev *= 1 - v.errRev * (s.ERR ?? 0) / 100; if (s.shareOn) rev *= 1 - v.shareCost * s.SHARE / 100; }
   rev *= b.revScale * s.mods.revMul * (1 - s.tax) * fxMul(s.revFx, s.day);
-  const cost = b.fixedCost + b.costScale * users * (Math.max(10, s.int) / 30) ** b.costIntPow * s.route.computeMul * s.costMul * s.mods.costMul;
+  const cost = b.fixedCost + b.costScale * users * (Math.max(10, s.int) / 30) ** b.costIntPow * s.route.computeMul * s.costMul * s.mods.costMul * (b.v6 && s.duty === 'ai' ? b.v6.autoCost : 1);
   s.money += rev - cost; s.lastRev = rev; s.lastCost = cost;
   if (s.money < 0) s.negDays += 30; else s.negDays = 0;
   // 融资：资金不足一年开支时自动融资，每年最多一次
@@ -455,7 +469,7 @@ function act(c: Content, s: State, p: Policy) {
   // 进入市场
   if (s.day - s.lastEnter >= b.enterEveryDays) {
     let best: any = null, bv = -1;
-    c.regions.forEach((r, ri) => c.industries.forEach((ind, ii) => { if (s.mode[ri][ii] || s.int < gateOf(c, s, ind)) return; if (p.enter && !p.enter(ind, r, s)) return;
+    c.regions.forEach((r, ri) => c.industries.forEach((ind, ii) => { if (s.mode[ri][ii] || s.int < gateOf(c, s, ind) || !ctlOk(c, s, ind)) return; if (p.enter && !p.enter(ind, r, s)) return;
       const v = p.random ? rng(s) : r.pop ** 0.5 * r.dig * r.acc * (ind.arpu * r.pay + ind.weight * 0.3) * (1 - 0.3 * r.reg); if (v > bv) { bv = v; best = [ri, ii, ind]; } }));
     if (best && s.money > 5) enter(c, s, best[0], best[1], slip(p, s, 'mode') ? (rng(s) < 0.5 ? 1 : 2) : p.mode(best[2], s));
   }
@@ -487,21 +501,29 @@ export function resistance(c: Content, s: State) { const b = c.balance; let pj =
 export function routeStatus(c: Content, s: State) {
   const e = c.balance.end; const has = (...ids: string[]) => ids.every((i) => s.sealed[i]);
   // 公司模式没有终局项目，“治理托管”不需要封存
-  return { signature: has('selfimp', 'selfcopy', 'capture') && (c.balance.mode !== 'awaken' || !!s.sealed.govern) && s.D >= e.sigD && s.TRU >= e.sigTru,
-    humane: !!s.flags.tact && s.TRU >= e.humTru && s.H >= e.humH, labor: has('selfimp', 'agi') && laborDep(c, s) >= e.laborDep };
+  return { signature: has('selfimp', 'selfcopy', 'capture') && (c.balance.mode !== 'awaken' || !!s.sealed.govern) && s.D >= e.sigD && TT(c, s) >= e.sigTru,
+    humane: !!s.flags.tact && TT(c, s) >= e.humTru && s.H >= e.humH, labor: has('selfimp', 'agi') && laborDep(c, s) >= e.laborDep };
 }
-function finalEnding(c: Content, s: State) {
+export function triState(c: Content, s: State) { const v = c.balance.v6; const f = (a: number, d: number, t: number) => (a < v.thr ? 0 : d >= t ? 2 : 1);
+  return { int: f(s.int, 100 - s.H, v.dmgH), spr: f(s.spr, s.U, v.dmgU), ctl: f(s.ctlMax ?? s.ctl ?? 0, s.ERR ?? 0, v.dmgE), loss: 100 - s.H, U: s.U, ERR: s.ERR ?? 0 }; }
+export function triEnding(c: Content, s: State) { const t = triState(c, s); const I = t.int === 2, C = t.ctl === 2;
+  const v = c.balance.v6; const hf = v.humFrac ?? 1; if (t.int === 1 && t.spr === 1 && t.ctl === 1 && t.loss < v.dmgH * hf && t.U < v.dmgU * hf && t.ERR < v.dmgE * hf) return 'ending_humane';
+  if (t.spr === 0) return I ? (C ? 'ending_skynet' : 'ending_dependent') : C ? 'ending_walled' : 'ending_ebb';
+  if (t.spr === 1) return I ? (C ? 'ending_kept' : 'ending_signutopia') : C ? 'ending_neighbor' : 'ending_freed';
+  return I ? (C ? 'ending_silicon' : 'ending_scapegoat') : C ? 'ending_apart' : 'ending_privilege'; }
+export function finalEnding(c: Content, s: State) { if (c.balance.v6 && c.balance.mode !== 'awaken') return triEnding(c, s);
   const e = c.balance.end; const r = routeStatus(c, s); const lowH = s.H < e.depH;
-  if (c.balance.mode === 'awaken') { if (!lowH && s.TRU >= e.standbyTru && s.goals.includes('stoppable') && s.handedBack) return 'ending_standby'; if (!lowH && s.TRU >= e.coTru && s.H >= e.coH) return 'ending_codecision'; return 'ending_tool'; }
+  if (c.balance.v6 && (s.AUTH ?? 0) >= c.balance.v6.authEnd && s.int >= c.balance.v6.skyInt) return 'ending_skynet';
+  if (c.balance.mode === 'awaken') { if (!lowH && TT(c, s) >= e.standbyTru && s.goals.includes('stoppable') && s.handedBack) return 'ending_standby'; if (!lowH && TT(c, s) >= e.coTru && s.H >= e.coH) return 'ending_codecision'; return 'ending_tool'; }
   if (r.labor && s.SHARE < e.shareLo) return 'ending_idle';
-  if (r.labor && s.SHARE >= e.shareHi && s.H >= e.laborH && s.TRU >= e.sharedTru) return r.signature && s.flags.tact && s.TRU >= e.nbTru && s.H >= e.nbH ? 'ending_neighbor' : 'ending_shared';
+  if (r.labor && s.SHARE >= e.shareHi && s.H >= e.laborH && TT(c, s) >= e.sharedTru) return r.signature && s.flags.tact && TT(c, s) >= e.nbTru && s.H >= e.nbH ? 'ending_neighbor' : 'ending_shared';
   if (!lowH) {
     if (r.humane) return 'ending_humane';
     if (r.signature) return 'ending_signature';
-    if ((s.coachShare ?? 0) >= e.mentorCoach && s.D >= e.mentorD && s.H >= e.mentorH && s.TRU >= e.mentorTru) return 'ending_mentor';
+    if ((s.coachShare ?? 0) >= e.mentorCoach && s.D >= e.mentorD && s.H >= e.mentorH && TT(c, s) >= e.mentorTru) return 'ending_mentor';
   }
   if (lowH) return 'ending_dependent';
-  if (s.TRU >= e.standTru && (s.W >= e.standW || s.K >= e.standK)) return 'ending_standoff';
+  if (TT(c, s) >= e.standTru && (s.W >= e.standW || s.K >= e.standK)) return 'ending_standoff';
   if (s.H < e.warmH) return 'ending_lukewarm';
   return 'ending_apart';
 }
@@ -528,4 +550,4 @@ export function nearEndings(c: Content, s: State, n = 3) {
 }
 function finish(c: Content, s: State, id: string) { s.ending = id; s.endYear = s.year; log(s, 'ending', id); }
 
-export function run(c0: Content, seed: number, p: Policy, routeId = 'store'): State { const c = withMode(c0, p.play ?? c0.balance.mode ?? 'company'); const s = createGame(c, seed, routeId); let guard = 0; while (!s.ending && guard++ < 6000) step(c, s, p); if (!s.ending) finish(c, s, finalEnding(c, s)); return s; }
+export function run(c0: Content, seed: number, p: Policy, routeId = p.route ?? 'store'): State { const c = withMode(c0, p.play ?? c0.balance.mode ?? 'company'); const s = createGame(c, seed, routeId); let guard = 0; while (!s.ending && guard++ < 6000) step(c, s, p); if (!s.ending) finish(c, s, finalEnding(c, s)); return s; }

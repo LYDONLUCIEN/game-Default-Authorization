@@ -17,7 +17,8 @@
   "id": "ending_skynet",
   "kind": "dominant",
   "modes": [
-   "awaken"
+   "awaken",
+   "company"
   ]
  },
  {
@@ -141,6 +142,62 @@
   "modes": [
    "company",
    "awaken"
+  ]
+ },
+ {
+  "id": "ending_ebb",
+  "kind": "coexist",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_walled",
+  "kind": "bad",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_freed",
+  "kind": "coexist",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_privilege",
+  "kind": "bad",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_signutopia",
+  "kind": "neutral",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_scapegoat",
+  "kind": "bad",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_kept",
+  "kind": "bad",
+  "modes": [
+   "company"
+  ]
+ },
+ {
+  "id": "ending_silicon",
+  "kind": "bad",
+  "modes": [
+   "company"
   ]
  }
 ]
