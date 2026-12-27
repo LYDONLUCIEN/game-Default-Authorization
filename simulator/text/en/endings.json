@@ -116,5 +116,45 @@
   "name": "The Good Teacher",
   "desc": "By the end of 2040 most people use you every day, and they can do more on their own than ten years ago. Your company is not the biggest, but nobody wants to shut it down.",
   "hint": "Teach people instead of doing it for them."
+ },
+ "ending_ebb": {
+  "name": "After the Tide",
+  "desc": "The bubble fades. AI becomes an ordinary tool and the industry grows steadily.",
+  "hint": ""
+ },
+ "ending_walled": {
+  "name": "Under the Wall",
+  "desc": "People still work and still know how, but nobody reviewed the AI for years. The errors can no longer be repaired.",
+  "hint": ""
+ },
+ "ending_freed": {
+  "name": "Hands Free",
+  "desc": "AI does the drudgery, the gains are shared, and people have time to look for meaning.",
+  "hint": ""
+ },
+ "ending_privilege": {
+  "name": "Privilege of the Few",
+  "desc": "AI replaced most jobs. Decisions and output belong to a very small group.",
+  "hint": ""
+ },
+ "ending_signutopia": {
+  "name": "Signature Utopia",
+  "desc": "AI thinks and works. People only sign and take responsibility, and live comfortably.",
+  "hint": ""
+ },
+ "ending_scapegoat": {
+  "name": "The Scapegoats",
+  "desc": "AI thinks and works, the gains are not shared, and people are only needed to take the blame.",
+  "hint": ""
+ },
+ "ending_kept": {
+  "name": "The Kept",
+  "desc": "AI thinks, works and decides, and shares the output. People are provided for but no longer needed.",
+  "hint": ""
+ },
+ "ending_silicon": {
+  "name": "Year One of Silicon",
+  "desc": "Thinking, labour and responsibility all belong to AI, and so does the output. Humans have left the stage.",
+  "hint": ""
  }
 }

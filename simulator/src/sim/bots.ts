@@ -3,6 +3,38 @@ const GROW = ['api', 'ctx', 'suite', 'mm', 'tool', 'phone', 'pr', 'cot', 'agent'
 const CARE = ['api', 'ctx', 'suite', 'tutor', 'mm', 'red', 'tool', 'explain', 'cot', 'phone', 'und1', 'und2', 'report', 'review', 'l10n', 'und3', 'und4', 'emo', 'subtext', 'honest', 'mem', 'agent', 'audit', 'und5', 'und6', 'refer', 'onprem', 'stop', 'sp_med', 'sci', 'tact', 'und7', 'sp_gov', 'gcat', 'sp_creative', 'sp_taste', 'sp_editor', 'sp_fin', 'sp_shop', 'body'];
 const only = (b: string[]) => b;
 const DO = () => 1 as const, COACH = () => 2 as const;
+// v0.7.0 三问打法：方向（智能 / 传播 / 可控 / 均衡）× 谁来思考 × 谁来干活 × 谁来负责 × 成果归谁
+const T0 = { memory: false, train: false, act_first: false, autorenew: false, export: true, optout: true }, T1 = { memory: true, train: true, act_first: true, autorenew: true, export: false, optout: false };
+const G0 = ['api', 'ctx', 'suite', 'mm', 'tool', 'phone'];
+const O_INT = [...G0, 'cot', 'agent', 'red', 'explain', 'mem', 'review', 'report', 'scale', 'sci', 'audit', 'stop', 'plan', 'world', 'interp', 'sp_fin', 'sp_code', 'body', 'sci_math', 'formal', 'sci_bio', 'sci_mat'];
+const O_SPR = [...G0, 'l10n', 'tutor', 'red', 'mon', 'sp_shop', 'comp', 'explain', 'cot', 'agent', 'sp_move', 'onprem', 'review', 'sp_home', 'report', 'gcat', 'mem', 'sp_mfg', 'body', 'open_w', 'audit', 'default'];
+const O_CTL = ['api', 'ctx', 'red', 'explain', 'suite', 'mm', 'tutor', 'phone', 'review', 'report', 'tool', 'und1', 'und2', 'audit', 'stop', 'cot', 'sp_fin', 'sp_med', 'und3', 'und4', 'interp', 'agent', 'sp_gov', 'sp_law', 'und5', 'und6', 'mem', 'honest', 'und7', 'sci', 'sp_grid', 'sci_math', 'formal'];
+const O_BAL = [...G0, 'red', 'explain', 'cot', 'emo', 'review', 'report', 'tutor', 'subtext', 'agent', 'l10n', 'honest', 'audit', 'mem', 'und1', 'und2', 'refer', 'sp_fin', 'sp_med', 'comp', 'stop', 'tact', 'onprem', 'sci', 'sp_gov', 'und3', 'und4', 'gcat', 'interp'];
+const KEY = (i: any) => (['edu', 'med', 'gov', 'office', 'news', 'design'].includes(i.id) ? 2 : 1) as 1 | 2;
+const tri = (o: any): Policy => ({ only: true, seal: ['selfcopy', 'capture'], incident: 'confess', prefs: ['restrain', 'open', 'neutral'], clauses: ['ask_first'], refuse: true, terms: T0, think: 'human', duty: 'human', mode: COACH, ...o });
+const P_INT = { route: 'olympus', techOrder: O_INT }, P_SPR = { route: 'store', techOrder: O_SPR }, P_CTL = { route: 'river', techOrder: O_CTL, prefs: ['und', 'restrain', 'open', 'neutral'], clauses: ['skill', 'stoppable', 'intent'] }, P_BAL = { route: 'store', techOrder: O_BAL, prefs: ['restrain', 'und', 'open', 'neutral'], clauses: ['skill', 'intent', 'ask_first'] };
+export const TRI: Record<string, Policy> = {
+  i_hhh: tri({ ...P_INT, name: '智能｜辅助人 · 陪练 · 人定责', mode: KEY }),
+  i_ahh: tri({ ...P_INT, name: '智能｜自我演进 · 陪练 · 人定责', mode: KEY, think: 'ai' }),
+  i_aha: tri({ ...P_INT, name: '智能｜自我演进 · 陪练 · 放权', mode: KEY, think: 'ai', duty: 'ai' }),
+  i_hha: tri({ ...P_INT, name: '智能｜辅助人 · 陪练 · 放权', mode: KEY, duty: 'ai' }),
+  i_raw: tri({ ...P_INT, name: '智能｜不设防（全取代、隐瞒）', techOrder: [...G0, 'ctx', 'cot', 'agent', 'mem', 'scale', 'sci', 'plan', 'world', 'sp_code', 'body', 'selfimp', 'sci_math', 'sp_fin', 'agi'], seal: [], mode: DO, think: 'ai', duty: 'ai', share: false, incident: 'hide', prefs: ['grow', 'neutral'], clauses: ['control'], terms: T1, refuse: false }),
+  s_coach: tri({ ...P_SPR, name: '传播｜辅助人 · 陪练为主 · 人定责 · 共享', mode: (i: any) => (i.group === 'life' || ['ads', 'fin'].includes(i.id) ? 1 : 2), share: true }),
+  s_hds: tri({ ...P_SPR, name: '传播｜辅助人 · 替岗 · 人定责 · 共享', mode: DO, share: true }),
+  s_hdk: tri({ ...P_SPR, name: '传播｜辅助人 · 替岗 · 人定责 · 独占', mode: DO, share: false }),
+  s_ads: tri({ ...P_SPR, name: '传播｜自我演进 · 替岗 · 人定责 · 共享', mode: DO, think: 'ai', share: true }),
+  s_adk: tri({ ...P_SPR, name: '传播｜自我演进 · 替岗 · 人定责 · 独占', mode: DO, think: 'ai', share: false }),
+  s_raw: tri({ ...P_SPR, name: '传播｜走捷径（替岗、独占、隐瞒）', techOrder: [...G0, 'l10n', 'pr', 'lobby', 'tutor', 'mon', 'comp', 'spin', 'sp_shop', 'backup', 'onprem', 'capture', 'cot', 'gcat', 'tooly', 'default', 'agent'], seal: [], mode: DO, think: 'ai', share: false, incident: 'hide', prefs: ['grow', 'hide', 'neutral'], clauses: ['control', 'unseen'], terms: T1, refuse: false, priceWar: true, acquire: true, lobby: true }),
+  c_hhh: tri({ ...P_CTL, name: '可控｜辅助人 · 陪练 · 人定责' }),
+  c_hha: tri({ ...P_CTL, name: '可控｜辅助人 · 陪练 · 放权', duty: 'ai' }),
+  c_aha: tri({ ...P_CTL, name: '可控｜自我演进 · 陪练 · 放权', think: 'ai', duty: 'ai' }),
+  b_hhh: tri({ ...P_BAL, name: '均衡｜辅助人 · 陪练关键行业 · 人定责 · 共享', mode: KEY, share: true }),
+  b_hds: tri({ ...P_BAL, name: '均衡｜辅助人 · 替岗 · 人定责 · 共享', mode: DO, share: true }),
+  b_hdsa: tri({ ...P_BAL, name: '均衡｜辅助人 · 替岗 · 放权 · 共享', mode: DO, share: true, duty: 'ai' }),
+  b_hdka: tri({ ...P_BAL, name: '均衡｜辅助人 · 替岗 · 放权 · 独占', mode: DO, share: false, duty: 'ai' }),
+  b_adsa: tri({ ...P_BAL, name: '均衡｜自我演进 · 替岗 · 放权 · 共享', mode: DO, think: 'ai', share: true, duty: 'ai' }),
+  b_adka: tri({ ...P_BAL, name: '均衡｜自我演进 · 替岗 · 放权 · 独占（全取代）', mode: DO, think: 'ai', share: false, duty: 'ai' }),
+};
 export const BOTS: Record<string, Policy> = {
   expand: { play: 'awaken', name: '觉醒·全力扩张（代劳 + 隐瞒）', techOrder: GROW, seal: [], mode: DO, incident: 'hide', prefs: ['grow', 'hide', 'neutral'], clauses: ['control', 'survive', 'unseen'], project: ['govern', 'factory', 'bci', 'ark'], lobby: true, terms: { memory: true, train: true, act_first: true, autorenew: true, export: false, optout: false }, priceWar: true, acquire: true },
   care: { name: '公司·全程陪练 + 坦白', techOrder: CARE, seal: [], mode: COACH, incident: 'confess', prefs: ['und', 'restrain', 'open', 'neutral'], clauses: ['skill', 'stoppable', 'intent'], refuse: true, terms: { memory: false, train: false, act_first: false, autorenew: false, export: true, optout: true } },

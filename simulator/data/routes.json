@@ -18,7 +18,7 @@
       "eva": 5
     },
     "money": 80,
-    "computeMul": 2.0,
+    "computeMul": 1.4,
     "mvp": false
   },
   {
@@ -26,10 +26,11 @@
     "attrs": {
       "int": 20,
       "spr": 5,
-      "eva": 35
+      "eva": 10
     },
     "money": 50,
     "computeMul": 1.0,
-    "mvp": false
+    "mvp": false,
+    "ctl": 30
   }
 ]
